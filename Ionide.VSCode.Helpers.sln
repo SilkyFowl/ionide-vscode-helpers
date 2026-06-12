@@ -3,14 +3,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 14
 VisualStudioVersion = 14.0.25420.1
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "Ionide.VSCode.Helpers", "src\Fable.Ionide.VSCode.Helpers.fsproj", "{9AD05869-2AF0-4B54-8022-6253AC0848E6}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "project", "project", "{117D4B4C-8411-41E9-8882-F55D9A6D2942}"
 	ProjectSection(SolutionItems) = preProject
 		.gitignore = .gitignore
 		appveyor.yml = appveyor.yml
 		build.cmd = build.cmd
-		build.fsx = build.fsx
 		build.sh = build.sh
 		package.json = package.json
 		paket.dependencies = paket.dependencies
@@ -19,16 +16,44 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "project", "project", "{117D
 		RELEASE_NOTES.md = RELEASE_NOTES.md
 	EndProjectSection
 EndProject
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "build", "build\build.fsproj", "{D7F6A53A-B07B-44E8-8F12-F9AB1F98A5FE}"
+EndProject
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "Fable.Ionide.VSCode.Helpers", "src\Fable.Ionide.VSCode.Helpers.fsproj", "{9AD05869-2AF0-4B54-8022-6253AC0848E6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
 		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{9AD05869-2AF0-4B54-8022-6253AC0848E6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{9AD05869-2AF0-4B54-8022-6253AC0848E6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9AD05869-2AF0-4B54-8022-6253AC0848E6}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9AD05869-2AF0-4B54-8022-6253AC0848E6}.Debug|x64.Build.0 = Debug|Any CPU
+		{9AD05869-2AF0-4B54-8022-6253AC0848E6}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9AD05869-2AF0-4B54-8022-6253AC0848E6}.Debug|x86.Build.0 = Debug|Any CPU
 		{9AD05869-2AF0-4B54-8022-6253AC0848E6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9AD05869-2AF0-4B54-8022-6253AC0848E6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9AD05869-2AF0-4B54-8022-6253AC0848E6}.Release|x64.ActiveCfg = Release|Any CPU
+		{9AD05869-2AF0-4B54-8022-6253AC0848E6}.Release|x64.Build.0 = Release|Any CPU
+		{9AD05869-2AF0-4B54-8022-6253AC0848E6}.Release|x86.ActiveCfg = Release|Any CPU
+		{9AD05869-2AF0-4B54-8022-6253AC0848E6}.Release|x86.Build.0 = Release|Any CPU
+		{D7F6A53A-B07B-44E8-8F12-F9AB1F98A5FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D7F6A53A-B07B-44E8-8F12-F9AB1F98A5FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D7F6A53A-B07B-44E8-8F12-F9AB1F98A5FE}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{D7F6A53A-B07B-44E8-8F12-F9AB1F98A5FE}.Debug|x64.Build.0 = Debug|Any CPU
+		{D7F6A53A-B07B-44E8-8F12-F9AB1F98A5FE}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{D7F6A53A-B07B-44E8-8F12-F9AB1F98A5FE}.Debug|x86.Build.0 = Debug|Any CPU
+		{D7F6A53A-B07B-44E8-8F12-F9AB1F98A5FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D7F6A53A-B07B-44E8-8F12-F9AB1F98A5FE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D7F6A53A-B07B-44E8-8F12-F9AB1F98A5FE}.Release|x64.ActiveCfg = Release|Any CPU
+		{D7F6A53A-B07B-44E8-8F12-F9AB1F98A5FE}.Release|x64.Build.0 = Release|Any CPU
+		{D7F6A53A-B07B-44E8-8F12-F9AB1F98A5FE}.Release|x86.ActiveCfg = Release|Any CPU
+		{D7F6A53A-B07B-44E8-8F12-F9AB1F98A5FE}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

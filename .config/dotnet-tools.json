@@ -3,28 +3,25 @@
   "isRoot": true,
   "tools": {
     "paket": {
-      "version": "5.257.0",
+      "version": "10.3.1",
       "commands": [
         "paket"
-      ]
-    },
-    "fake-cli": {
-      "version": "5.20.3",
-      "commands": [
-        "fake"
-      ]
+      ],
+      "rollForward": false
     },
     "fable": {
-      "version": "3.7.22",
+      "version": "5.2.0",
       "commands": [
         "fable"
-      ]
+      ],
+      "rollForward": false
     },
-    "fantomas-tool": {
-      "version": "4.7.5",
+    "fantomas": {
+      "version": "7.0.5",
       "commands": [
         "fantomas"
-      ]
+      ],
+      "rollForward": false
     }
   }
 }
