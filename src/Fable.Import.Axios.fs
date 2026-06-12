@@ -27,8 +27,12 @@ module Axios =
         abstract responseType: string option with get, set
         abstract xsrfCookieName: string option with get, set
         abstract xsrfHeaderName: string option with get, set
-        abstract transformRequest: U2<('T -> 'U), ('T -> 'U)> option with get, set
-        abstract transformResponse: ('T -> 'U) option with get, set
+        // abstract transformRequest<'U>: U2<('T -> 'U), ('T -> 'U)> option with get, set
+        abstract get_transformRequest<'U>: unit -> U2<('T -> 'U), ('T -> 'U)> option
+        abstract set_transformRequest<'U>: U2<('T -> 'U), ('T -> 'U)> option -> unit
+        // abstract transformResponse: ('T -> 'U) option
+        abstract get_transformResponse<'U>: unit -> ('T -> 'U) option
+        abstract set_transformResponse<'U>: ('T -> 'U) option -> unit
         abstract proxy: U2<AxiosProxyConfig, bool> option with get, set
 
     and AxiosXHRConfig<'T> =

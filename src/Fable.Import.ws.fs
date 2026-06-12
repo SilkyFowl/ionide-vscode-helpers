@@ -2,6 +2,7 @@ namespace Fable.Import
 open System
 open Fable.Core
 open Node
+open Node.Stream
 
 module rec ws =
     // type Error = System.Exception
@@ -52,7 +53,7 @@ module rec ws =
             member __.path with get(): string = jsNative and set(v: string): unit = jsNative
             member __.clients with get(): ResizeArray<WebSocket> = jsNative and set(v: ResizeArray<WebSocket>): unit = jsNative
             member __.close(?cb: (unit -> obj)): unit = jsNative
-            member __.handleUpgrade(request: obj, socket: Net.Sockets.Socket, upgradeHead: Buffer, callback: (WebSocket -> unit)): unit = jsNative
+            member __.handleUpgrade(request: obj, socket: Duplex<obj,obj>, upgradeHead: Buffer, callback: (WebSocket -> unit)): unit = jsNative
             [<Emit("$0.on('error',$1...)")>] member __.on_error(cb: (Exception -> unit)): obj = jsNative
             [<Emit("$0.on('headers',$1...)")>] member __.on_headers(cb: (ResizeArray<string> -> unit)): obj = jsNative
             [<Emit("$0.on('connection',$1...)")>] member __.on_connection(cb: (WebSocket -> unit)): obj = jsNative
