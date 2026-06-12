@@ -1,17 +1,17 @@
 source https://api.nuget.org/v3/index.json
-framework:netstandard2.0
-storage:none
+storage: none
+framework: net10.0
 
-nuget Fable.Core ~> 3.2.2
-nuget Fable.Promise ~> 2.1.0
-nuget Fable.Node ~> 1.0.2
-nuget Fable.Browser.Dom ~> 2.2.0
+nuget Fable.Core
+nuget Fable.Promise
+nuget Fable.Node
+nuget Fable.Browser.Dom
 
 
 group build
   source https://api.nuget.org/v3/index.json
-  framework:netstandard2.0
-  storage:none
+  storage: none
+  framework: net8.0
 
   nuget Fake.Core.Target
   nuget Fake.Core.Process
@@ -27,3 +27,7 @@ group build
   nuget Fake.Api.GitHub
   nuget Fake.Tools.Git
   nuget Fake.JavaScript.Yarn
+
+  // on an old sdk version.
+  // ref: https://github.com/fsprojects/FAKE/issues/2744
+  nuget MSBuild.StructuredLogger >= 2.2
