@@ -17,7 +17,8 @@ type RegExp = System.Text.RegularExpressions.Regex
 /// Type Definition for Visual Studio Code 1.66 Extension API
 /// See <see href="https://code.visualstudio.com/api" /> for more information
 /// </summary>
-let [<ImportAll("vscode")>] vscode: Vscode.IExports = jsNative
+[<ImportAll("vscode")>]
+let vscode: Vscode.IExports = jsNative
 
 /// <summary>
 /// Type Definition for Visual Studio Code 1.66 Extension API
@@ -25,9 +26,13 @@ let [<ImportAll("vscode")>] vscode: Vscode.IExports = jsNative
 /// </summary>
 module Vscode =
     /// Namespace for tasks functionality.
-    let [<Import("tasks","vscode")>] tasks: Tasks.IExports = jsNative
+    [<Import("tasks", "vscode")>]
+    let tasks: Tasks.IExports = jsNative
+
     /// Namespace describing the environment the editor runs in.
-    let [<Import("env","vscode")>] env: Env.IExports = jsNative
+    [<Import("env", "vscode")>]
+    let env: Env.IExports = jsNative
+
     /// <summary>
     /// Namespace for dealing with commands. In short, a command is a function with a
     /// unique identifier. The function is sometimes also called _command handler_.
@@ -64,11 +69,15 @@ module Vscode =
     /// }
     /// </code>
     /// </summary>
-    let [<Import("commands","vscode")>] commands: Commands.IExports = jsNative
+    [<Import("commands", "vscode")>]
+    let commands: Commands.IExports = jsNative
+
     /// Namespace for dealing with the current window of the editor. That is visible
     /// and active editors, as well as, UI elements to show messages, selections, and
     /// asking for user input.
-    let [<Import("window","vscode")>] window: Window.IExports = jsNative
+    [<Import("window", "vscode")>]
+    let window: Window.IExports = jsNative
+
     /// <summary>
     /// Namespace for dealing with the current workspace. A workspace is the collection of one
     /// or more folders that are opened in an editor window (instance).
@@ -85,7 +94,9 @@ module Vscode =
     /// events and for <see cref="workspace.findFiles">finding</see> files. Both perform well and run _outside_
     /// the editor-process so that they should be always used instead of nodejs-equivalents.
     /// </summary>
-    let [<Import("workspace","vscode")>] workspace: Workspace.IExports = jsNative
+    [<Import("workspace", "vscode")>]
+    let workspace: Workspace.IExports = jsNative
+
     /// <summary>
     /// Namespace for participating in language-specific editor <see href="https://code.visualstudio.com/docs/editor/editingevolved">features</see>,
     /// like IntelliSense, code actions, diagnostics etc.
@@ -114,7 +125,9 @@ module Vscode =
     /// the score is only checked to be <c>&gt;0</c>, for other features, like <see cref="languages.registerCompletionItemProvider">IntelliSense</see> the
     /// score is used for determining the order in which providers are asked to participate.
     /// </summary>
-    let [<Import("languages","vscode")>] languages: Languages.IExports = jsNative
+    [<Import("languages", "vscode")>]
+    let languages: Languages.IExports = jsNative
+
     /// <summary>
     /// Namespace for notebooks.
     ///
@@ -124,10 +137,16 @@ module Vscode =
     /// 2. <see cref="NotebookController" /> own the execution of notebooks, e.g they create output from code cells.
     /// 3. NotebookRenderer present notebook output in the editor. They run in a separate context.
     /// </summary>
-    let [<Import("notebooks","vscode")>] notebooks: Notebooks.IExports = jsNative
-    let [<Import("scm","vscode")>] scm: Scm.IExports = jsNative
+    [<Import("notebooks", "vscode")>]
+    let notebooks: Notebooks.IExports = jsNative
+
+    [<Import("scm", "vscode")>]
+    let scm: Scm.IExports = jsNative
+
     /// Namespace for debug functionality.
-    let [<Import("debug","vscode")>] debug: Debug.IExports = jsNative
+    [<Import("debug", "vscode")>]
+    let debug: Debug.IExports = jsNative
+
     /// <summary>
     /// Namespace for dealing with installed extensions. Extensions are represented
     /// by an <see cref="Extension" />-interface which enables reflection on them.
@@ -160,19 +179,27 @@ module Vscode =
     /// console.log(importedApi.mul(42, 1));
     /// </code>
     /// </summary>
-    let [<Import("extensions","vscode")>] extensions: Extensions.IExports = jsNative
-    let [<Import("comments","vscode")>] comments: Comments.IExports = jsNative
+    [<Import("extensions", "vscode")>]
+    let extensions: Extensions.IExports = jsNative
+
+    [<Import("comments", "vscode")>]
+    let comments: Comments.IExports = jsNative
+
     /// Namespace for authentication.
-    let [<Import("authentication","vscode")>] authentication: Authentication.IExports = jsNative
+    [<Import("authentication", "vscode")>]
+    let authentication: Authentication.IExports = jsNative
+
     /// <summary>
     /// Namespace for testing functionality. Tests are published by registering
     /// <see cref="TestController" /> instances, then adding <see cref="TestItem">TestItems</see>.
     /// Controllers may also describe how to run tests by creating one or more
     /// <see cref="TestRunProfile" /> instances.
     /// </summary>
-    let [<Import("tests","vscode")>] tests: Tests.IExports = jsNative
+    [<Import("tests", "vscode")>]
+    let tests: Tests.IExports = jsNative
 
-    type [<AllowNullLiteral>] IExports =
+    [<AllowNullLiteral>]
+    type IExports =
         /// The version of the editor.
         abstract version: string
         /// <summary>
@@ -527,7 +554,8 @@ module Vscode =
     /// will be used to represent a command in the UI and, optionally,
     /// an array of arguments which will be passed to the command handler
     /// function when invoked.
-    type [<AllowNullLiteral>] Command =
+    [<AllowNullLiteral>]
+    type Command =
         /// <summary>Title of the command, like <c>save</c>.</summary>
         abstract title: string with get, set
         /// <summary>The identifier of the actual command handler.</summary>
@@ -545,7 +573,8 @@ module Vscode =
     /// TextLine objects are __immutable__. When a <see cref="TextDocument">document</see> changes,
     /// previously retrieved lines will not represent the latest state.
     /// </summary>
-    type [<AllowNullLiteral>] TextLine =
+    [<AllowNullLiteral>]
+    type TextLine =
         /// The zero-based line number.
         abstract lineNumber: float
         /// The text of this line without the line separator characters.
@@ -569,7 +598,8 @@ module Vscode =
     /// Represents a text document, such as a source file. Text documents have
     /// <see cref="TextLine">lines</see> and knowledge about an underlying resource like a file.
     /// </summary>
-    type [<AllowNullLiteral>] TextDocument =
+    [<AllowNullLiteral>]
+    type TextDocument =
         /// <summary>
         /// The associated uri for this document.
         ///
@@ -688,7 +718,8 @@ module Vscode =
     /// <see cref="Position.translate">translate</see> methods to derive new positions
     /// from an existing position.
     /// </summary>
-    type [<AllowNullLiteral>] Position =
+    [<AllowNullLiteral>]
+    type Position =
         /// The zero-based line value.
         abstract line: float
         /// The zero-based character value.
@@ -744,25 +775,40 @@ module Vscode =
         /// character and the corresponding deltas.
         /// </returns>
         abstract translate: ?lineDelta: float * ?characterDelta: float -> Position
+
         /// <summary>Derived a new position relative to this position.</summary>
         /// <param name="change">An object that describes a delta to this position.</param>
         /// <returns>
         /// A position that reflects the given delta. Will return <c>this</c> position if the change
         /// is not changing anything.
         /// </returns>
-        abstract translate: change: {| lineDelta: float option; characterDelta: float option |} -> Position
+        abstract translate:
+            change:
+                {|
+                    lineDelta: float option
+                    characterDelta: float option
+                |} ->
+                Position
+
         /// <summary>Create a new position derived from this position.</summary>
         /// <param name="line">Value that should be used as line value, default is the <see cref="Position.line">existing value</see></param>
         /// <param name="character">Value that should be used as character value, default is the <see cref="Position.character">existing value</see></param>
         /// <returns>A position where line and character are replaced by the given values.</returns>
         abstract ``with``: ?line: float * ?character: float -> Position
+
         /// <summary>Derived a new position from this position.</summary>
         /// <param name="change">An object that describes a change to this position.</param>
         /// <returns>
         /// A position that reflects the given change. Will return <c>this</c> position if the change
         /// is not changing anything.
         /// </returns>
-        abstract ``with``: change: {| line: float option; character: float option |} -> Position
+        abstract ``with``:
+            change:
+                {|
+                    line: float option
+                    character: float option
+                |} ->
+                Position
 
     /// <summary>
     /// Represents a line and character position, such as
@@ -772,10 +818,12 @@ module Vscode =
     /// <see cref="Position.translate">translate</see> methods to derive new positions
     /// from an existing position.
     /// </summary>
-    type [<AllowNullLiteral>] PositionStatic =
+    [<AllowNullLiteral>]
+    type PositionStatic =
         /// <param name="line">A zero-based line value.</param>
         /// <param name="character">A zero-based character value.</param>
-        [<EmitConstructor>] abstract Create: line: float * character: float -> Position
+        [<EmitConstructor>]
+        abstract Create: line: float * character: float -> Position
 
     /// <summary>
     /// A range represents an ordered pair of two positions.
@@ -785,7 +833,8 @@ module Vscode =
     /// <see cref="Range.intersection">intersection</see>, or <see cref="Range.union">union</see> methods
     /// to derive new ranges from an existing range.
     /// </summary>
-    type [<AllowNullLiteral>] Range =
+    [<AllowNullLiteral>]
+    type Range =
         /// <summary>The start position. It is before or equal to <see cref="Range.end">end</see>.</summary>
         abstract start: Position
         /// <summary>The end position. It is after or equal to <see cref="Range.start">start</see>.</summary>
@@ -830,13 +879,20 @@ module Vscode =
         /// If start and end are not different <c>this</c> range will be returned.
         /// </returns>
         abstract ``with``: ?start: Position * ?``end``: Position -> Range
+
         /// <summary>Derived a new range from this range.</summary>
         /// <param name="change">An object that describes a change to this range.</param>
         /// <returns>
         /// A range that reflects the given change. Will return <c>this</c> range if the change
         /// is not changing anything.
         /// </returns>
-        abstract ``with``: change: {| start: Position option; ``end``: Position option |} -> Range
+        abstract ``with``:
+            change:
+                {|
+                    start: Position option
+                    ``end``: Position option
+                |} ->
+                Range
 
     /// <summary>
     /// A range represents an ordered pair of two positions.
@@ -846,14 +902,17 @@ module Vscode =
     /// <see cref="Range.intersection">intersection</see>, or <see cref="Range.union">union</see> methods
     /// to derive new ranges from an existing range.
     /// </summary>
-    type [<AllowNullLiteral>] RangeStatic =
+    [<AllowNullLiteral>]
+    type RangeStatic =
         /// <summary>
         /// Create a new range from two positions. If <c>start</c> is not
         /// before or equal to <c>end</c>, the values will be swapped.
         /// </summary>
         /// <param name="start">A position.</param>
         /// <param name="end">A position.</param>
-        [<EmitConstructor>] abstract Create: start: Position * ``end``: Position -> Range
+        [<EmitConstructor>]
+        abstract Create: start: Position * ``end``: Position -> Range
+
         /// <summary>
         /// Create a new range from number coordinates. It is a shorter equivalent of
         /// using <c>new Range(new Position(startLine, startCharacter), new Position(endLine, endCharacter))</c>
@@ -862,10 +921,12 @@ module Vscode =
         /// <param name="startCharacter">A zero-based character value.</param>
         /// <param name="endLine">A zero-based line value.</param>
         /// <param name="endCharacter">A zero-based character value.</param>
-        [<EmitConstructor>] abstract Create: startLine: float * startCharacter: float * endLine: float * endCharacter: float -> Range
+        [<EmitConstructor>]
+        abstract Create: startLine: float * startCharacter: float * endLine: float * endCharacter: float -> Range
 
     /// Represents a text selection in an editor.
-    type [<AllowNullLiteral>] Selection =
+    [<AllowNullLiteral>]
+    type Selection =
         inherit Range
         /// <summary>
         /// The position at which the selection starts.
@@ -881,20 +942,25 @@ module Vscode =
         abstract isReversed: bool with get, set
 
     /// Represents a text selection in an editor.
-    type [<AllowNullLiteral>] SelectionStatic =
+    [<AllowNullLiteral>]
+    type SelectionStatic =
         /// <summary>Create a selection from two positions.</summary>
         /// <param name="anchor">A position.</param>
         /// <param name="active">A position.</param>
-        [<EmitConstructor>] abstract Create: anchor: Position * active: Position -> Selection
+        [<EmitConstructor>]
+        abstract Create: anchor: Position * active: Position -> Selection
+
         /// <summary>Create a selection from four coordinates.</summary>
         /// <param name="anchorLine">A zero-based line value.</param>
         /// <param name="anchorCharacter">A zero-based character value.</param>
         /// <param name="activeLine">A zero-based line value.</param>
         /// <param name="activeCharacter">A zero-based character value.</param>
-        [<EmitConstructor>] abstract Create: anchorLine: float * anchorCharacter: float * activeLine: float * activeCharacter: float -> Selection
+        [<EmitConstructor>]
+        abstract Create:
+            anchorLine: float * anchorCharacter: float * activeLine: float * activeCharacter: float -> Selection
 
     /// <summary>Represents sources that can cause <see cref="window.onDidChangeTextEditorSelection">selection change events</see>.</summary>
-    type [<RequireQualifiedAccess>] TextEditorSelectionChangeKind =
+    type TextEditorSelectionChangeKind =
         /// Selection changed due to typing in the editor.
         | Keyboard = 1
         /// Selection change due to clicking in the editor.
@@ -903,7 +969,8 @@ module Vscode =
         | Command = 3
 
     /// <summary>Represents an event describing the change in a <see cref="TextEditor.selections">text editor's selections</see>.</summary>
-    type [<AllowNullLiteral>] TextEditorSelectionChangeEvent =
+    [<AllowNullLiteral>]
+    type TextEditorSelectionChangeEvent =
         /// <summary>The <see cref="TextEditor">text editor</see> for which the selections have changed.</summary>
         abstract textEditor: TextEditor
         /// <summary>The new value for the <see cref="TextEditor.selections">text editor's selections</see>.</summary>
@@ -915,28 +982,31 @@ module Vscode =
         abstract kind: TextEditorSelectionChangeKind option
 
     /// <summary>Represents an event describing the change in a <see cref="TextEditor.visibleRanges">text editor's visible ranges</see>.</summary>
-    type [<AllowNullLiteral>] TextEditorVisibleRangesChangeEvent =
+    [<AllowNullLiteral>]
+    type TextEditorVisibleRangesChangeEvent =
         /// <summary>The <see cref="TextEditor">text editor</see> for which the visible ranges have changed.</summary>
         abstract textEditor: TextEditor
         /// <summary>The new value for the <see cref="TextEditor.visibleRanges">text editor's visible ranges</see>.</summary>
         abstract visibleRanges: ResizeArray<Range>
 
     /// <summary>Represents an event describing the change in a <see cref="TextEditor.options">text editor's options</see>.</summary>
-    type [<AllowNullLiteral>] TextEditorOptionsChangeEvent =
+    [<AllowNullLiteral>]
+    type TextEditorOptionsChangeEvent =
         /// <summary>The <see cref="TextEditor">text editor</see> for which the options have changed.</summary>
         abstract textEditor: TextEditor
         /// <summary>The new value for the <see cref="TextEditor.options">text editor's options</see>.</summary>
         abstract options: TextEditorOptions
 
     /// <summary>Represents an event describing the change of a <see cref="TextEditor.viewColumn">text editor's view column</see>.</summary>
-    type [<AllowNullLiteral>] TextEditorViewColumnChangeEvent =
+    [<AllowNullLiteral>]
+    type TextEditorViewColumnChangeEvent =
         /// <summary>The <see cref="TextEditor">text editor</see> for which the view column has changed.</summary>
         abstract textEditor: TextEditor
         /// <summary>The new value for the <see cref="TextEditor.viewColumn">text editor's view column</see>.</summary>
         abstract viewColumn: ViewColumn
 
     /// Rendering style of the cursor.
-    type [<RequireQualifiedAccess>] TextEditorCursorStyle =
+    type TextEditorCursorStyle =
         /// Render the cursor as a vertical thick line.
         | Line = 1
         /// Render the cursor as a block filled.
@@ -951,7 +1021,7 @@ module Vscode =
         | UnderlineThin = 6
 
     /// Rendering style of the line numbers.
-    type [<RequireQualifiedAccess>] TextEditorLineNumbersStyle =
+    type TextEditorLineNumbersStyle =
         /// Do not render the line numbers.
         | Off = 0
         /// Render the line numbers.
@@ -960,7 +1030,8 @@ module Vscode =
         | Relative = 2
 
     /// <summary>Represents a <see cref="TextEditor">text editor</see>'s <see cref="TextEditor.options">options</see>.</summary>
-    type [<AllowNullLiteral>] TextEditorOptions =
+    [<AllowNullLiteral>]
+    type TextEditorOptions =
         /// <summary>
         /// The size in spaces a tab takes. This is used for two purposes:
         ///   - the rendering width of a tab character;
@@ -992,14 +1063,15 @@ module Vscode =
     /// To get an instance of a <c>TextEditorDecorationType</c> use
     /// <see cref="window.createTextEditorDecorationType">createTextEditorDecorationType</see>.
     /// </summary>
-    type [<AllowNullLiteral>] TextEditorDecorationType =
+    [<AllowNullLiteral>]
+    type TextEditorDecorationType =
         /// Internal representation of the handle.
         abstract key: string
         /// Remove this decoration type and all decorations on all text editors using it.
         abstract dispose: unit -> unit
 
     /// <summary>Represents different <see cref="TextEditor.revealRange">reveal</see> strategies in a text editor.</summary>
-    type [<RequireQualifiedAccess>] TextEditorRevealType =
+    type TextEditorRevealType =
         /// The range will be revealed with as little scrolling as possible.
         | Default = 0
         /// The range will always be revealed in the center of the viewport.
@@ -1014,14 +1086,14 @@ module Vscode =
     /// Represents different positions for rendering a decoration in an <see cref="DecorationRenderOptions.overviewRulerLane">overview ruler</see>.
     /// The overview ruler supports three lanes.
     /// </summary>
-    type [<RequireQualifiedAccess>] OverviewRulerLane =
+    type OverviewRulerLane =
         | Left = 1
         | Center = 2
         | Right = 4
         | Full = 7
 
     /// Describes the behavior of decorations when typing/editing at their edges.
-    type [<RequireQualifiedAccess>] DecorationRangeBehavior =
+    type DecorationRangeBehavior =
         /// The decoration's range will widen when edits occur at the start or end.
         | OpenOpen = 0
         /// The decoration's range will not widen when edits occur at the start of end.
@@ -1032,7 +1104,8 @@ module Vscode =
         | ClosedOpen = 3
 
     /// <summary>Represents options to configure the behavior of showing a <see cref="TextDocument">document</see> in an <see cref="TextEditor">editor</see>.</summary>
-    type [<AllowNullLiteral>] TextDocumentShowOptions =
+    [<AllowNullLiteral>]
+    type TextDocumentShowOptions =
         /// <summary>
         /// An optional view column in which the <see cref="TextEditor">editor</see> should be shown.
         /// The default is the <see cref="ViewColumn.Active">active</see>, other values are adjusted to
@@ -1056,17 +1129,19 @@ module Vscode =
     /// A reference to one of the workbench colors as defined in <see href="https://code.visualstudio.com/docs/getstarted/theme-color-reference." />
     /// Using a theme color is preferred over a custom color as it gives theme authors and users the possibility to change the color.
     /// </summary>
-    type [<AllowNullLiteral>] ThemeColor =
-        interface end
+    [<AllowNullLiteral>]
+    type ThemeColor = interface end
 
     /// <summary>
     /// A reference to one of the workbench colors as defined in <see href="https://code.visualstudio.com/docs/getstarted/theme-color-reference." />
     /// Using a theme color is preferred over a custom color as it gives theme authors and users the possibility to change the color.
     /// </summary>
-    type [<AllowNullLiteral>] ThemeColorStatic =
+    [<AllowNullLiteral>]
+    type ThemeColorStatic =
         /// <summary>Creates a reference to a theme color.</summary>
         /// <param name="id">of the color. The available colors are listed in <see href="https://code.visualstudio.com/docs/getstarted/theme-color-reference." /></param>
-        [<EmitConstructor>] abstract Create: id: string -> ThemeColor
+        [<EmitConstructor>]
+        abstract Create: id: string -> ThemeColor
 
     /// <summary>
     /// A reference to a named icon. Currently, <see cref="ThemeIcon.File">File</see>, <see cref="ThemeIcon.Folder">Folder</see>,
@@ -1076,7 +1151,8 @@ module Vscode =
     /// *Note* that theme icons can also be rendered inside labels and descriptions. Places that support theme icons spell this out
     /// and they use the <c>$(&lt;name&gt;)</c>-syntax, for instance <c>quickPick.label = "Hello World $(globe)"</c>.
     /// </summary>
-    type [<AllowNullLiteral>] ThemeIcon =
+    [<AllowNullLiteral>]
+    type ThemeIcon =
         /// <summary>The id of the icon. The available icons are listed in <see href="https://code.visualstudio.com/api/references/icons-in-labels#icon-listing." /></summary>
         abstract id: string
         /// <summary>The optional ThemeColor of the icon. The color is currently only used in <see cref="TreeItem" />.</summary>
@@ -1090,18 +1166,22 @@ module Vscode =
     /// *Note* that theme icons can also be rendered inside labels and descriptions. Places that support theme icons spell this out
     /// and they use the <c>$(&lt;name&gt;)</c>-syntax, for instance <c>quickPick.label = "Hello World $(globe)"</c>.
     /// </summary>
-    type [<AllowNullLiteral>] ThemeIconStatic =
+    [<AllowNullLiteral>]
+    type ThemeIconStatic =
         /// Reference to an icon representing a file. The icon is taken from the current file icon theme or a placeholder icon is used.
         abstract File: ThemeIcon
         /// Reference to an icon representing a folder. The icon is taken from the current file icon theme or a placeholder icon is used.
         abstract Folder: ThemeIcon
+
         /// <summary>Creates a reference to a theme icon.</summary>
         /// <param name="id">id of the icon. The available icons are listed in <see href="https://code.visualstudio.com/api/references/icons-in-labels#icon-listing." /></param>
         /// <param name="color">optional <c>ThemeColor</c> for the icon. The color is currently only used in <see cref="TreeItem" />.</param>
-        [<EmitConstructor>] abstract Create: id: string * ?color: ThemeColor -> ThemeIcon
+        [<EmitConstructor>]
+        abstract Create: id: string * ?color: ThemeColor -> ThemeIcon
 
     /// <summary>Represents theme specific rendering styles for a <see cref="TextEditorDecorationType">text editor decoration</see>.</summary>
-    type [<AllowNullLiteral>] ThemableDecorationRenderOptions =
+    [<AllowNullLiteral>]
+    type ThemableDecorationRenderOptions =
         /// <summary>
         /// Background color of the decoration. Use rgba() and define transparent background colors to play well with other decorations.
         /// Alternatively a color from the color registry can be <see cref="ThemeColor">referenced</see>.
@@ -1164,7 +1244,8 @@ module Vscode =
         /// Defines the rendering options of the attachment that is inserted after the decorated text.
         abstract after: ThemableDecorationAttachmentRenderOptions option with get, set
 
-    type [<AllowNullLiteral>] ThemableDecorationAttachmentRenderOptions =
+    [<AllowNullLiteral>]
+    type ThemableDecorationAttachmentRenderOptions =
         /// Defines a text content that is shown in the attachment. Either an icon or a text can be shown, but not both.
         abstract contentText: string option with get, set
         /// An **absolute path** or an URI to an image to be rendered in the attachment. Either an icon
@@ -1192,7 +1273,8 @@ module Vscode =
         abstract height: string option with get, set
 
     /// <summary>Represents rendering styles for a <see cref="TextEditorDecorationType">text editor decoration</see>.</summary>
-    type [<AllowNullLiteral>] DecorationRenderOptions =
+    [<AllowNullLiteral>]
+    type DecorationRenderOptions =
         inherit ThemableDecorationRenderOptions
         /// <summary>
         /// Should the decoration be rendered also on the whitespace after the line text.
@@ -1212,7 +1294,8 @@ module Vscode =
         abstract dark: ThemableDecorationRenderOptions option with get, set
 
     /// <summary>Represents options for a specific decoration in a <see cref="TextEditorDecorationType">decoration set</see>.</summary>
-    type [<AllowNullLiteral>] DecorationOptions =
+    [<AllowNullLiteral>]
+    type DecorationOptions =
         /// Range to which this decoration is applied. The range must not be empty.
         abstract range: Range with get, set
         /// A message that should be rendered when hovering over the decoration.
@@ -1221,13 +1304,15 @@ module Vscode =
         /// number of decoration specific options small, and use decoration types wherever possible.
         abstract renderOptions: DecorationInstanceRenderOptions option with get, set
 
-    type [<AllowNullLiteral>] ThemableDecorationInstanceRenderOptions =
+    [<AllowNullLiteral>]
+    type ThemableDecorationInstanceRenderOptions =
         /// Defines the rendering options of the attachment that is inserted before the decorated text.
         abstract before: ThemableDecorationAttachmentRenderOptions option with get, set
         /// Defines the rendering options of the attachment that is inserted after the decorated text.
         abstract after: ThemableDecorationAttachmentRenderOptions option with get, set
 
-    type [<AllowNullLiteral>] DecorationInstanceRenderOptions =
+    [<AllowNullLiteral>]
+    type DecorationInstanceRenderOptions =
         inherit ThemableDecorationInstanceRenderOptions
         /// Overwrite options for light themes.
         abstract light: ThemableDecorationInstanceRenderOptions option with get, set
@@ -1235,7 +1320,8 @@ module Vscode =
         abstract dark: ThemableDecorationInstanceRenderOptions option with get, set
 
     /// <summary>Represents an editor that is attached to a <see cref="TextDocument">document</see>.</summary>
-    type [<AllowNullLiteral>] TextEditor =
+    [<AllowNullLiteral>]
+    type TextEditor =
         /// The document associated with this text editor. The document will be the same for the entire lifetime of this text editor.
         abstract document: TextDocument
         /// <summary>The primary selection on this text editor. Shorthand for <c>TextEditor.selections[0]</c>.</summary>
@@ -1253,6 +1339,7 @@ module Vscode =
         /// column is larger than three.
         /// </summary>
         abstract viewColumn: ViewColumn option
+
         /// <summary>
         /// Perform an edit on the document associated with this text editor.
         ///
@@ -1263,7 +1350,15 @@ module Vscode =
         /// <param name="callback">A function which can create edits using an <see cref="TextEditorEdit">edit-builder</see>.</param>
         /// <param name="options">The undo/redo behavior around this edit. By default, undo stops will be created before and after this edit.</param>
         /// <returns>A promise that resolves with a value indicating if the edits could be applied.</returns>
-        abstract edit: callback: (TextEditorEdit -> unit) * ?options: {| undoStopBefore: bool; undoStopAfter: bool |} -> Thenable<bool>
+        abstract edit:
+            callback: (TextEditorEdit -> unit) *
+            ?options:
+                {|
+                    undoStopBefore: bool
+                    undoStopAfter: bool
+                |} ->
+                Thenable<bool>
+
         /// <summary>
         /// Insert a <see cref="SnippetString">snippet</see> and put the editor into snippet mode. "Snippet mode"
         /// means the editor adds placeholders and additional cursors so that the user can complete
@@ -1276,7 +1371,16 @@ module Vscode =
         /// A promise that resolves with a value indicating if the snippet could be inserted. Note that the promise does not signal
         /// that the snippet is completely filled-in or accepted.
         /// </returns>
-        abstract insertSnippet: snippet: SnippetString * ?location: U4<Position, Range, ResizeArray<Position>, ResizeArray<Range>> * ?options: {| undoStopBefore: bool; undoStopAfter: bool |} -> Thenable<bool>
+        abstract insertSnippet:
+            snippet: SnippetString *
+            ?location: U4<Position, Range, ResizeArray<Position>, ResizeArray<Range>> *
+            ?options:
+                {|
+                    undoStopBefore: bool
+                    undoStopAfter: bool
+                |} ->
+                Thenable<bool>
+
         /// <summary>
         /// Adds a set of decorations to the text editor. If a set of decorations already exists with
         /// the given <see cref="TextEditorDecorationType">decoration type</see>, they will be replaced. If
@@ -1286,11 +1390,16 @@ module Vscode =
         /// <seealso cref="window.createTextEditorDecorationType">createTextEditorDecorationType .</seealso>
         /// <param name="decorationType">A decoration type.</param>
         /// <param name="rangesOrOptions">Either <see cref="Range">ranges</see> or more detailed <see cref="DecorationOptions">options</see>.</param>
-        abstract setDecorations: decorationType: TextEditorDecorationType * rangesOrOptions: U2<ResizeArray<Range>, ResizeArray<DecorationOptions>> -> unit
+        abstract setDecorations:
+            decorationType: TextEditorDecorationType *
+            rangesOrOptions: U2<ResizeArray<Range>, ResizeArray<DecorationOptions>> ->
+                unit
+
         /// <summary>Scroll as indicated by <c>revealType</c> in order to reveal the given range.</summary>
         /// <param name="range">A range.</param>
         /// <param name="revealType">The scrolling strategy for revealing <c>range</c>.</param>
         abstract revealRange: range: Range * ?revealType: TextEditorRevealType -> unit
+
         /// <summary>Show the text editor.</summary>
         /// <param name="column">
         /// The <see cref="ViewColumn">column</see> in which to show this editor.
@@ -1298,13 +1407,14 @@ module Vscode =
         /// </param>
         [<Obsolete("Use {@link window.showTextDocument} instead.")>]
         abstract show: ?column: ViewColumn -> unit
+
         /// Hide the text editor.
         [<Obsolete("Use the command `workbench.action.closeActiveEditor` instead.
 This method shows unexpected behavior and will be removed in the next major update.")>]
         abstract hide: unit -> unit
 
     /// <summary>Represents an end of line character sequence in a <see cref="TextDocument">document</see>.</summary>
-    type [<RequireQualifiedAccess>] EndOfLine =
+    type EndOfLine =
         /// <summary>The line feed <c>\n</c> character.</summary>
         | LF = 1
         /// <summary>The carriage return line feed <c>\r\n</c> sequence.</summary>
@@ -1315,7 +1425,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// This holds a description of the edits and if the edits are valid (i.e. no overlapping regions, document was not changed in the meantime, etc.)
     /// they can be applied on a <see cref="TextDocument">document</see> associated with a <see cref="TextEditor">text editor</see>.
     /// </summary>
-    type [<AllowNullLiteral>] TextEditorEdit =
+    [<AllowNullLiteral>]
+    type TextEditorEdit =
         /// <summary>
         /// Replace a certain text region with a new value.
         /// You can use \r\n or \n in <c>value</c> and they will be normalized to the current <see cref="TextDocument">document</see>.
@@ -1340,7 +1451,8 @@ This method shows unexpected behavior and will be removed in the next major upda
 
     /// A universal resource identifier representing either a file on disk
     /// or another resource, like untitled resources.
-    type [<AllowNullLiteral>] Uri =
+    [<AllowNullLiteral>]
+    type Uri =
         /// <summary>
         /// Scheme is the <c>http</c> part of <c>http://www.example.com/some/path?query#fragment</c>.
         /// The part before the first colon.
@@ -1419,7 +1531,8 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// <returns>An object.</returns>
         abstract toJSON: unit -> obj option
 
-    type [<AllowNullLiteral>] UriWithChange =
+    [<AllowNullLiteral>]
+    type UriWithChange =
         abstract scheme: string option with get, set
         abstract authority: string option with get, set
         abstract path: string option with get, set
@@ -1428,7 +1541,8 @@ This method shows unexpected behavior and will be removed in the next major upda
 
     /// A universal resource identifier representing either a file on disk
     /// or another resource, like untitled resources.
-    type [<AllowNullLiteral>] UriStatic =
+    [<AllowNullLiteral>]
+    type UriStatic =
         /// <summary>
         /// Create an URI from a string, e.g. <c>http://www.example.com/some/path</c>,
         /// <c>file:///usr/home</c>, or <c>scheme:with/path</c>.
@@ -1491,7 +1605,8 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// <returns>A new Uri instance.</returns>
         abstract from: components: UriStaticFromComponents -> Uri
 
-    type [<AllowNullLiteral>] UriStaticFromComponents =
+    [<AllowNullLiteral>]
+    type UriStaticFromComponents =
         abstract scheme: string
         abstract authority: string option
         abstract path: string option
@@ -1506,14 +1621,16 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// To get an instance of a <c>CancellationToken</c> use a
     /// <see cref="CancellationTokenSource" />.
     /// </summary>
-    type [<AllowNullLiteral>] CancellationToken =
+    [<AllowNullLiteral>]
+    type CancellationToken =
         /// <summary>Is <c>true</c> when the token has been cancelled, <c>false</c> otherwise.</summary>
         abstract isCancellationRequested: bool with get, set
         /// <summary>An <see cref="Event" /> which fires upon cancellation.</summary>
         abstract onCancellationRequested: Event<obj option> with get, set
 
     /// <summary>A cancellation source creates and controls a <see cref="CancellationToken">cancellation token</see>.</summary>
-    type [<AllowNullLiteral>] CancellationTokenSource =
+    [<AllowNullLiteral>]
+    type CancellationTokenSource =
         /// The cancellation token of this source.
         abstract token: CancellationToken with get, set
         /// Signal cancellation on the token.
@@ -1522,8 +1639,10 @@ This method shows unexpected behavior and will be removed in the next major upda
         abstract dispose: unit -> unit
 
     /// <summary>A cancellation source creates and controls a <see cref="CancellationToken">cancellation token</see>.</summary>
-    type [<AllowNullLiteral>] CancellationTokenSourceStatic =
-        [<EmitConstructor>] abstract Create: unit -> CancellationTokenSource
+    [<AllowNullLiteral>]
+    type CancellationTokenSourceStatic =
+        [<EmitConstructor>]
+        abstract Create: unit -> CancellationTokenSource
 
     /// <summary>
     /// An error type that should be used to signal cancellation of an operation.
@@ -1532,7 +1651,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// being cancelled or when an operation is being cancelled by the
     /// executor of that operation.
     /// </summary>
-    type [<ImportMember("vscode"); AllowNullLiteral; AbstractClass>] CancellationError =
+    [<ImportMember("vscode"); AllowNullLiteral; AbstractClass>]
+    type CancellationError =
         inherit Error
 
     /// <summary>
@@ -1542,19 +1662,23 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// being cancelled or when an operation is being cancelled by the
     /// executor of that operation.
     /// </summary>
-    type [<AllowNullLiteral>] CancellationErrorStatic =
+    [<AllowNullLiteral>]
+    type CancellationErrorStatic =
         /// Creates a new cancellation error.
-        [<EmitConstructor>] abstract Create: unit -> CancellationError
+        [<EmitConstructor>]
+        abstract Create: unit -> CancellationError
 
     /// Represents a type which can release resources, such
     /// as event listening or a timer.
-    type [<AllowNullLiteral>] Disposable =
+    [<AllowNullLiteral>]
+    type Disposable =
         /// Dispose this object.
         abstract dispose: unit -> obj option
 
     /// Represents a type which can release resources, such
     /// as event listening or a timer.
-    type [<AllowNullLiteral>] DisposableStatic =
+    [<AllowNullLiteral>]
+    type DisposableStatic =
         /// <summary>
         /// Combine many disposable-likes into one. You can use this method when having objects with
         /// a dispose function which aren't instances of <c>Disposable</c>.
@@ -1568,6 +1692,7 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// dispose all provided disposables.
         /// </returns>
         abstract from: [<ParamArray>] disposableLikes: {| dispose: unit -> obj option |}[] -> Disposable
+
         /// <summary>
         /// Creates a new disposable that calls the provided function
         /// on dispose.
@@ -1575,7 +1700,8 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// *Note* that an asynchronous function is not awaited.
         /// </summary>
         /// <param name="callOnDispose">Function that disposes something.</param>
-        [<EmitConstructor>] abstract Create: callOnDispose: (unit -> obj option) -> Disposable
+        [<EmitConstructor>]
+        abstract Create: callOnDispose: (unit -> obj option) -> Disposable
 
     /// <summary>
     /// Represents a typed event.
@@ -1584,7 +1710,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// a listener function as argument.
     /// </summary>
     /// <example>item.onDidChange(function(event) { console.log("Event happened: " + event); });</example>
-    type [<AllowNullLiteral>] Event<'T> =
+    [<AllowNullLiteral>]
+    type Event<'T> =
         /// <summary>
         /// A function that represents an event to which you subscribe by calling it with
         /// a listener function as argument.
@@ -1593,7 +1720,9 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// <param name="thisArgs">The <c>this</c>-argument which will be used when calling the event listener.</param>
         /// <param name="disposables">An array to which a <see cref="Disposable" /> will be added.</param>
         /// <returns>A disposable which unsubscribes the event listener.</returns>
-        [<Emit "$0($1...)">] abstract Invoke: listener: ('T -> obj option) * ?thisArgs: obj * ?disposables: ResizeArray<Disposable> -> Disposable
+        [<Emit "$0($1...)">]
+        abstract Invoke:
+            listener: ('T -> obj option) * ?thisArgs: obj * ?disposables: ResizeArray<Disposable> -> Disposable
 
     /// <summary>
     /// An event emitter can be used to create and manage an <see cref="Event" /> for others
@@ -1603,7 +1732,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// inside a <see cref="TextDocumentContentProvider" /> or when providing
     /// API to other extensions.
     /// </summary>
-    type [<AllowNullLiteral>] EventEmitter<'T> =
+    [<AllowNullLiteral>]
+    type EventEmitter<'T> =
         /// The event listeners can subscribe to.
         abstract ``event``: Event<'T> with get, set
         /// <summary>
@@ -1623,8 +1753,10 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// inside a <see cref="TextDocumentContentProvider" /> or when providing
     /// API to other extensions.
     /// </summary>
-    type [<AllowNullLiteral>] EventEmitterStatic =
-        [<EmitConstructor>] abstract Create: unit -> EventEmitter<'T>
+    [<AllowNullLiteral>]
+    type EventEmitterStatic =
+        [<EmitConstructor>]
+        abstract Create: unit -> EventEmitter<'T>
 
     /// <summary>
     /// A file system watcher notifies about changes to files and folders
@@ -1633,7 +1765,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// To get an instance of a <c>FileSystemWatcher</c> use
     /// <see cref="workspace.createFileSystemWatcher">createFileSystemWatcher</see>.
     /// </summary>
-    type [<AllowNullLiteral>] FileSystemWatcher =
+    [<AllowNullLiteral>]
+    type FileSystemWatcher =
         inherit Disposable
         /// true if this file system watcher has been created such that
         /// it ignores creation file system events.
@@ -1660,7 +1793,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// be <see cref="workspace.openTextDocument">loaded</see> the content provider is
     /// asked.
     /// </summary>
-    type [<AllowNullLiteral>] TextDocumentContentProvider =
+    [<AllowNullLiteral>]
+    type TextDocumentContentProvider =
         /// An event to signal a resource has changed.
         abstract onDidChange: Event<Uri> option with get, set
         /// <summary>
@@ -1679,7 +1813,7 @@ This method shows unexpected behavior and will be removed in the next major upda
         abstract provideTextDocumentContent: uri: Uri * token: CancellationToken -> ProviderResult<string>
 
     /// <summary>The kind of <see cref="QuickPickItem">quick pick item</see>.</summary>
-    type [<RequireQualifiedAccess>] QuickPickItemKind =
+    type QuickPickItemKind =
         /// <summary>
         /// When a <see cref="QuickPickItem" /> has a kind of <see cref="Separator" />, the item is just a visual separator and does not represent a real item.
         /// The only property that applies is <see cref="QuickPickItem.label">label </see>. All other properties on <see cref="QuickPickItem" /> will be ignored and have no effect.
@@ -1690,7 +1824,8 @@ This method shows unexpected behavior and will be removed in the next major upda
 
     /// Represents an item that can be selected from
     /// a list of items.
-    type [<AllowNullLiteral>] QuickPickItem =
+    [<AllowNullLiteral>]
+    type QuickPickItem =
         /// <summary>
         /// A human-readable string which is rendered prominent. Supports rendering of <see cref="ThemeIcon">theme icons</see> via
         /// the <c>$(&lt;name&gt;)</c>-syntax.
@@ -1743,7 +1878,8 @@ This method shows unexpected behavior and will be removed in the next major upda
         abstract buttons: ResizeArray<QuickInputButton> option with get, set
 
     /// Options to configure the behavior of the quick pick UI.
-    type [<AllowNullLiteral>] QuickPickOptions =
+    [<AllowNullLiteral>]
+    type QuickPickOptions =
         /// An optional string that represents the title of the quick pick.
         abstract title: string option with get, set
         /// An optional flag to include the description when filtering the picks.
@@ -1763,7 +1899,8 @@ This method shows unexpected behavior and will be removed in the next major upda
         abstract onDidSelectItem: item: U2<QuickPickItem, string> -> obj option
 
     /// <summary>Options to configure the behaviour of the <see cref="WorkspaceFolder">workspace folder</see> pick UI.</summary>
-    type [<AllowNullLiteral>] WorkspaceFolderPickOptions =
+    [<AllowNullLiteral>]
+    type WorkspaceFolderPickOptions =
         /// An optional string to show as placeholder in the input box to guide the user what to pick on.
         abstract placeHolder: string option with get, set
         /// <summary>
@@ -1780,7 +1917,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// * Note 2: Explicitly setting <c>canSelectFiles</c> and <c>canSelectFolders</c> to <c>false</c> is futile
     /// and the editor then silently adjusts the options to select files.
     /// </summary>
-    type [<AllowNullLiteral>] OpenDialogOptions =
+    [<AllowNullLiteral>]
+    type OpenDialogOptions =
         /// The resource the dialog shows when opened.
         abstract defaultUri: Uri option with get, set
         /// A human-readable string for the open button.
@@ -1807,7 +1945,8 @@ This method shows unexpected behavior and will be removed in the next major upda
         abstract title: string option with get, set
 
     /// Options to configure the behaviour of a file save dialog.
-    type [<AllowNullLiteral>] SaveDialogOptions =
+    [<AllowNullLiteral>]
+    type SaveDialogOptions =
         /// The resource the dialog shows when opened.
         abstract defaultUri: Uri option with get, set
         /// A human-readable string for the save button.
@@ -1834,7 +1973,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
     /// <seealso cref="window.showWarningMessage">showWarningMessage</seealso>
     /// <seealso cref="window.showErrorMessage">showErrorMessage</seealso>
-    type [<AllowNullLiteral>] MessageItem =
+    [<AllowNullLiteral>]
+    type MessageItem =
         /// A short title like 'Retry', 'Open Log' etc.
         abstract title: string with get, set
         /// A hint for modal dialogs that the item should be triggered
@@ -1848,7 +1988,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
     /// <seealso cref="window.showWarningMessage">showWarningMessage</seealso>
     /// <seealso cref="window.showErrorMessage">showErrorMessage</seealso>
-    type [<AllowNullLiteral>] MessageOptions =
+    [<AllowNullLiteral>]
+    type MessageOptions =
         /// Indicates that this message should be modal.
         abstract modal: bool option with get, set
         /// <summary>
@@ -1858,7 +1999,8 @@ This method shows unexpected behavior and will be removed in the next major upda
         abstract detail: string option with get, set
 
     /// Options to configure the behavior of the input box UI.
-    type [<AllowNullLiteral>] InputBoxOptions =
+    [<AllowNullLiteral>]
+    type InputBoxOptions =
         /// An optional string that represents the title of the input box.
         abstract title: string option with get, set
         /// The value to prefill in the input box.
@@ -1898,9 +2040,11 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// path as string or uri or a <see cref="WorkspaceFolder">workspace folder</see>, which is the
     /// preferred way of creating the relative pattern.
     /// </summary>
-    type [<AllowNullLiteral>] RelativePattern =
+    [<AllowNullLiteral>]
+    type RelativePattern =
         /// A base file path to which this pattern will be matched against relatively.
         abstract baseUri: Uri with get, set
+
         /// <summary>
         /// A base file path to which this pattern will be matched against relatively.
         ///
@@ -1911,6 +2055,7 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// </summary>
         [<Obsolete("This property is deprecated, please use {@link RelativePattern.baseUri} instead.")>]
         abstract ``base``: string with get, set
+
         /// <summary>
         /// A file glob pattern like <c>*.{ts,js}</c> that will be matched on file paths
         /// relative to the base path.
@@ -1926,7 +2071,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// path as string or uri or a <see cref="WorkspaceFolder">workspace folder</see>, which is the
     /// preferred way of creating the relative pattern.
     /// </summary>
-    type [<AllowNullLiteral>] RelativePatternStatic =
+    [<AllowNullLiteral>]
+    type RelativePatternStatic =
         /// <summary>
         /// Creates a new relative pattern object with a base file path and pattern to match. This pattern
         /// will be matched on file paths relative to the base.
@@ -1950,7 +2096,8 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// Otherwise, a uri or string should only be used if the pattern is for a file path outside the workspace.
         /// </param>
         /// <param name="pattern">A file glob pattern like <c>*.{ts,js}</c> that will be matched on paths relative to the base.</param>
-        [<EmitConstructor>] abstract Create: ``base``: U3<WorkspaceFolder, Uri, string> * pattern: string -> RelativePattern
+        [<EmitConstructor>]
+        abstract Create: ``base``: U3<WorkspaceFolder, Uri, string> * pattern: string -> RelativePattern
 
     /// <summary>
     /// A file glob pattern to match file paths against. This can either be a glob pattern string
@@ -1969,8 +2116,7 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// that takes care of converting any backslash into slash. Otherwise, make sure to convert
     /// any backslash to slash when creating the glob pattern.
     /// </summary>
-    type GlobPattern =
-        U2<string, RelativePattern>
+    type GlobPattern = U2<string, RelativePattern>
 
     /// <summary>
     /// A document filter denotes a document by different properties like
@@ -1985,7 +2131,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// &lt;caption&gt;A language filter that applies to all package.json paths&lt;/caption&gt;
     /// { language: 'json', pattern: '**​/package.json' }
     /// </example>
-    type [<AllowNullLiteral>] TextDocumentFilter =
+    [<AllowNullLiteral>]
+    type TextDocumentFilter =
         /// <summary>A language id, like <c>typescript</c>.</summary>
         abstract language: string option with get, set
         /// <summary>A Uri <see cref="Uri.scheme">scheme</see>, like <c>file</c> or <c>untitled</c>.</summary>
@@ -2009,14 +2156,15 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// { language: 'python', notebookType: 'jupyter-notebook', scheme: 'untitled' }
         /// </example>
         abstract notebookType: string option with get, set
-        abstract scheme : string option with get, set
-        abstract pattern : GlobPattern option with get, set
+        abstract scheme: string option with get, set
+        abstract pattern: GlobPattern option with get, set
 
     ///<summary>
     /// A notebook cell text document filter denotes a cell text document by different properties.
     /// @since 3.17.0
     ///</summary>
-    type [<AllowNullLiteral>] NotebookCellTextDocumentFilter =
+    [<AllowNullLiteral>]
+    type NotebookCellTextDocumentFilter =
 
         ///A filter that matches against the notebook
         ///containing the notebook cell. If a string
@@ -2027,7 +2175,7 @@ This method shows unexpected behavior and will be removed in the next major upda
         ///
         ///Will be matched against the language id of the
         ///notebook cell document. '*' matches every language.
-        abstract language : string option with get, set
+        abstract language: string option with get, set
 
 
     type DocumentFilter = U2<TextDocumentFilter, NotebookCellTextDocumentFilter>
@@ -2042,8 +2190,7 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// 'files'.
     /// </summary>
     /// <example>let sel:DocumentSelector = { scheme: 'file', language: 'typescript' };</example>
-    type DocumentSelector =
-        U2<string, DocumentFilter>[]
+    type DocumentSelector = U2<string, DocumentFilter>[]
 
     /// <summary>
     /// A provider result represents the values a provider, like the {@linkcode HoverProvider},
@@ -2075,8 +2222,7 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// }
     /// </code>
     /// </summary>
-    type ProviderResult<'T> =
-        U2<'T, Thenable<'T option>> option
+    type ProviderResult<'T> = U2<'T, Thenable<'T option>> option
 
     /// <summary>
     /// Kind of a code action.
@@ -2086,7 +2232,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// Code action kinds are used by the editor for UI elements such as the refactoring context menu. Users
     /// can also trigger code actions with a specific kind with the <c>editor.action.codeAction</c> command.
     /// </summary>
-    type [<AllowNullLiteral>] CodeActionKind =
+    [<AllowNullLiteral>]
+    type CodeActionKind =
         /// <summary>String value of the kind, e.g. <c>"refactor.extract.function"</c>.</summary>
         abstract value: string
         /// Create a new kind by appending a more specific selector to the current kind.
@@ -2118,7 +2265,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// Code action kinds are used by the editor for UI elements such as the refactoring context menu. Users
     /// can also trigger code actions with a specific kind with the <c>editor.action.codeAction</c> command.
     /// </summary>
-    type [<AllowNullLiteral>] CodeActionKindStatic =
+    [<AllowNullLiteral>]
+    type CodeActionKindStatic =
         /// Empty kind.
         abstract Empty: CodeActionKind
         /// <summary>
@@ -2188,7 +2336,7 @@ This method shows unexpected behavior and will be removed in the next major upda
         abstract SourceFixAll: CodeActionKind
 
     /// The reason why code actions were requested.
-    type [<RequireQualifiedAccess>] CodeActionTriggerKind =
+    type CodeActionTriggerKind =
         /// Code actions were explicitly requested by the user or by an extension.
         | Invoke = 1
         /// Code actions were requested automatically.
@@ -2201,7 +2349,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// Contains additional diagnostic information about the context in which
     /// a <see cref="CodeActionProvider.provideCodeActions">code action</see> is run.
     /// </summary>
-    type [<AllowNullLiteral>] CodeActionContext =
+    [<AllowNullLiteral>]
+    type CodeActionContext =
         /// The reason why code actions were requested.
         abstract triggerKind: CodeActionTriggerKind
         /// An array of diagnostics.
@@ -2219,7 +2368,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     ///
     /// A CodeAction must set either {@linkcode CodeAction.edit edit} and/or a {@linkcode CodeAction.command command}. If both are supplied, the <c>edit</c> is applied first, then the command is executed.
     /// </summary>
-    type [<AllowNullLiteral>] CodeAction =
+    [<AllowNullLiteral>]
+    type CodeAction =
         /// A short, human-readable, title for this code action.
         abstract title: string with get, set
         /// <summary>A <see cref="WorkspaceEdit">workspace edit</see> this code action performs.</summary>
@@ -2268,7 +2418,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     ///
     /// A CodeAction must set either {@linkcode CodeAction.edit edit} and/or a {@linkcode CodeAction.command command}. If both are supplied, the <c>edit</c> is applied first, then the command is executed.
     /// </summary>
-    type [<AllowNullLiteral>] CodeActionStatic =
+    [<AllowNullLiteral>]
+    type CodeActionStatic =
         /// <summary>
         /// Creates a new code action.
         ///
@@ -2277,7 +2428,8 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// </summary>
         /// <param name="title">The title of the code action.</param>
         /// <param name="kind">The kind of the code action.</param>
-        [<EmitConstructor>] abstract Create: title: string * ?kind: CodeActionKind -> CodeAction
+        [<EmitConstructor>]
+        abstract Create: title: string * ?kind: CodeActionKind -> CodeAction
 
     /// <summary>
     /// The code action interface defines the contract between extensions and
@@ -2285,8 +2437,7 @@ This method shows unexpected behavior and will be removed in the next major upda
     ///
     /// A code action can be any command that is <see cref="commands.getCommands">known</see> to the system.
     /// </summary>
-    type CodeActionProvider =
-        CodeActionProvider<CodeAction>
+    type CodeActionProvider = CodeActionProvider<CodeAction>
 
     /// <summary>
     /// The code action interface defines the contract between extensions and
@@ -2294,7 +2445,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     ///
     /// A code action can be any command that is <see cref="commands.getCommands">known</see> to the system.
     /// </summary>
-    type [<AllowNullLiteral>] CodeActionProvider<'T when 'T :> CodeAction> =
+    [<AllowNullLiteral>]
+    type CodeActionProvider<'T when 'T :> CodeAction> =
         /// <summary>Provide commands for the given document and range.</summary>
         /// <param name="document">The document in which the command was invoked.</param>
         /// <param name="range">
@@ -2310,7 +2462,10 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// We also support returning <c>Command</c> for legacy reasons, however all new extensions should return
         /// <c>CodeAction</c> object instead.
         /// </returns>
-        abstract provideCodeActions: document: TextDocument * range: U2<Range, Selection> * context: CodeActionContext * token: CancellationToken -> ProviderResult<ResizeArray<U2<Command, 'T>>>
+        abstract provideCodeActions:
+            document: TextDocument * range: U2<Range, Selection> * context: CodeActionContext * token: CancellationToken ->
+                ProviderResult<ResizeArray<U2<Command, 'T>>>
+
         /// <summary>
         /// Given a code action fill in its {@linkcode CodeAction.edit edit}-property. Changes to
         /// all other properties, like title, are ignored. A code action that has an edit
@@ -2329,7 +2484,8 @@ This method shows unexpected behavior and will be removed in the next major upda
         abstract resolveCodeAction: codeAction: 'T * token: CancellationToken -> ProviderResult<'T>
 
     /// <summary>Metadata about the type of code actions that a <see cref="CodeActionProvider" /> provides.</summary>
-    type [<AllowNullLiteral>] CodeActionProviderMetadata =
+    [<AllowNullLiteral>]
+    type CodeActionProviderMetadata =
         /// <summary>
         /// List of <see cref="CodeActionKind">CodeActionKinds</see> that a <see cref="CodeActionProvider" /> may return.
         ///
@@ -2339,6 +2495,7 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// such as <c>[CodeActionKind.Refactor.Extract.append('function'), CodeActionKind.Refactor.Extract.append('constant'), ...]</c>.
         /// </summary>
         abstract providedCodeActionKinds: ResizeArray<CodeActionKind> option
+
         /// <summary>
         /// Static documentation for a class of code actions.
         ///
@@ -2353,7 +2510,13 @@ This method shows unexpected behavior and will be removed in the next major upda
         ///
         /// At most one documentation entry will be shown per provider.
         /// </summary>
-        abstract documentation: ReadonlyArray<{| kind: CodeActionKind; command: Command |}> option
+        abstract documentation:
+            ReadonlyArray<
+                {|
+                    kind: CodeActionKind
+                    command: Command
+                |}
+             > option
 
     /// <summary>
     /// A code lens represents a <see cref="Command" /> that should be shown along with
@@ -2364,7 +2527,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// </summary>
     /// <seealso cref="CodeLensProvider.provideCodeLenses" />
     /// <seealso cref="CodeLensProvider.resolveCodeLens" />
-    type [<AllowNullLiteral>] CodeLens =
+    [<AllowNullLiteral>]
+    type CodeLens =
         /// The range in which this code lens is valid. Should only span a single line.
         abstract range: Range with get, set
         /// The command this code lens represents.
@@ -2381,24 +2545,26 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// </summary>
     /// <seealso cref="CodeLensProvider.provideCodeLenses" />
     /// <seealso cref="CodeLensProvider.resolveCodeLens" />
-    type [<AllowNullLiteral>] CodeLensStatic =
+    [<AllowNullLiteral>]
+    type CodeLensStatic =
         /// <summary>Creates a new code lens object.</summary>
         /// <param name="range">The range to which this code lens applies.</param>
         /// <param name="command">The command associated to this code lens.</param>
-        [<EmitConstructor>] abstract Create: range: Range * ?command: Command -> CodeLens
+        [<EmitConstructor>]
+        abstract Create: range: Range * ?command: Command -> CodeLens
 
     /// <summary>
     /// A code lens provider adds <see cref="Command">commands</see> to source text. The commands will be shown
     /// as dedicated horizontal lines in between the source text.
     /// </summary>
-    type CodeLensProvider =
-        CodeLensProvider<CodeLens>
+    type CodeLensProvider = CodeLensProvider<CodeLens>
 
     /// <summary>
     /// A code lens provider adds <see cref="Command">commands</see> to source text. The commands will be shown
     /// as dedicated horizontal lines in between the source text.
     /// </summary>
-    type [<AllowNullLiteral>] CodeLensProvider<'T when 'T :> CodeLens> =
+    [<AllowNullLiteral>]
+    type CodeLensProvider<'T when 'T :> CodeLens> =
         /// An optional event to signal that the code lenses from this provider have changed.
         abstract onDidChangeCodeLenses: Event<unit> option with get, set
         /// <summary>
@@ -2428,23 +2594,22 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// Provides additional metadata over normal <see cref="Location" /> definitions, including the range of
     /// the defining symbol
     /// </summary>
-    type DefinitionLink =
-        LocationLink
+    type DefinitionLink = LocationLink
 
     /// <summary>
     /// The definition of a symbol represented as one or many <see cref="Location">locations</see>.
     /// For most programming languages there is only one location at which a symbol is
     /// defined.
     /// </summary>
-    type Definition =
-        U2<Location, ResizeArray<Location>>
+    type Definition = U2<Location, ResizeArray<Location>>
 
     /// <summary>
     /// The definition provider interface defines the contract between extensions and
     /// the <see href="https://code.visualstudio.com/docs/editor/editingevolved#_go-to-definition">go to definition</see>
     /// and peek definition features.
     /// </summary>
-    type [<AllowNullLiteral>] DefinitionProvider =
+    [<AllowNullLiteral>]
+    type DefinitionProvider =
         /// <summary>Provide the definition of the symbol at the given position and document.</summary>
         /// <param name="document">The document in which the command was invoked.</param>
         /// <param name="position">The position at which the command was invoked.</param>
@@ -2453,11 +2618,14 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// A definition or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c> or <c>null</c>.
         /// </returns>
-        abstract provideDefinition: document: TextDocument * position: Position * token: CancellationToken -> ProviderResult<U2<Definition, ResizeArray<DefinitionLink>>>
+        abstract provideDefinition:
+            document: TextDocument * position: Position * token: CancellationToken ->
+                ProviderResult<U2<Definition, ResizeArray<DefinitionLink>>>
 
     /// The implementation provider interface defines the contract between extensions and
     /// the go to implementation feature.
-    type [<AllowNullLiteral>] ImplementationProvider =
+    [<AllowNullLiteral>]
+    type ImplementationProvider =
         /// <summary>Provide the implementations of the symbol at the given position and document.</summary>
         /// <param name="document">The document in which the command was invoked.</param>
         /// <param name="position">The position at which the command was invoked.</param>
@@ -2466,11 +2634,14 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// A definition or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c> or <c>null</c>.
         /// </returns>
-        abstract provideImplementation: document: TextDocument * position: Position * token: CancellationToken -> ProviderResult<U2<Definition, ResizeArray<DefinitionLink>>>
+        abstract provideImplementation:
+            document: TextDocument * position: Position * token: CancellationToken ->
+                ProviderResult<U2<Definition, ResizeArray<DefinitionLink>>>
 
     /// The type definition provider defines the contract between extensions and
     /// the go to type definition feature.
-    type [<AllowNullLiteral>] TypeDefinitionProvider =
+    [<AllowNullLiteral>]
+    type TypeDefinitionProvider =
         /// <summary>Provide the type definition of the symbol at the given position and document.</summary>
         /// <param name="document">The document in which the command was invoked.</param>
         /// <param name="position">The position at which the command was invoked.</param>
@@ -2479,18 +2650,20 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// A definition or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c> or <c>null</c>.
         /// </returns>
-        abstract provideTypeDefinition: document: TextDocument * position: Position * token: CancellationToken -> ProviderResult<U2<Definition, ResizeArray<DefinitionLink>>>
+        abstract provideTypeDefinition:
+            document: TextDocument * position: Position * token: CancellationToken ->
+                ProviderResult<U2<Definition, ResizeArray<DefinitionLink>>>
 
     /// <summary>
     /// The declaration of a symbol representation as one or many <see cref="Location">locations</see>
     /// or <see cref="LocationLink">location links</see>.
     /// </summary>
-    type Declaration =
-        U3<Location, ResizeArray<Location>, ResizeArray<LocationLink>>
+    type Declaration = U3<Location, ResizeArray<Location>, ResizeArray<LocationLink>>
 
     /// The declaration provider interface defines the contract between extensions and
     /// the go to declaration feature.
-    type [<AllowNullLiteral>] DeclarationProvider =
+    [<AllowNullLiteral>]
+    type DeclarationProvider =
         /// <summary>Provide the declaration of the symbol at the given position and document.</summary>
         /// <param name="document">The document in which the command was invoked.</param>
         /// <param name="position">The position at which the command was invoked.</param>
@@ -2499,7 +2672,8 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// A declaration or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c> or <c>null</c>.
         /// </returns>
-        abstract provideDeclaration: document: TextDocument * position: Position * token: CancellationToken -> ProviderResult<Declaration>
+        abstract provideDeclaration:
+            document: TextDocument * position: Position * token: CancellationToken -> ProviderResult<Declaration>
 
     /// <summary>
     /// Human-readable text that supports formatting via the <see href="https://commonmark.org">markdown syntax</see>.
@@ -2509,7 +2683,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     ///
     /// Rendering of embedded html is supported when {@linkcode supportHtml} is set to <c>true</c>.
     /// </summary>
-    type [<AllowNullLiteral>] MarkdownString =
+    [<AllowNullLiteral>]
+    type MarkdownString =
         /// The markdown string.
         abstract value: string with get, set
         /// <summary>
@@ -2569,11 +2744,13 @@ This method shows unexpected behavior and will be removed in the next major upda
     ///
     /// Rendering of embedded html is supported when {@linkcode supportHtml} is set to <c>true</c>.
     /// </summary>
-    type [<AllowNullLiteral>] MarkdownStringStatic =
+    [<AllowNullLiteral>]
+    type MarkdownStringStatic =
         /// <summary>Creates a new markdown string with the given value.</summary>
         /// <param name="value">Optional, initial value.</param>
         /// <param name="supportThemeIcons">Optional, Specifies whether <see cref="ThemeIcon">ThemeIcons</see> are supported within the {</param>
-        [<EmitConstructor>] abstract Create: ?value: string * ?supportThemeIcons: bool -> MarkdownString
+        [<EmitConstructor>]
+        abstract Create: ?value: string * ?supportThemeIcons: bool -> MarkdownString
 
     /// <summary>
     /// MarkedString can be used to render human-readable text. It is either a markdown string
@@ -2581,12 +2758,12 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// markdown strings will be sanitized - that means html will be escaped.
     /// </summary>
     [<Obsolete("This type is deprecated, please use {")>]
-    type MarkedString =
-        U2<string, {| language: string; value: string |}>
+    type MarkedString = U2<string, {| language: string; value: string |}>
 
     /// A hover represents additional information for a symbol or word. Hovers are
     /// rendered in a tooltip-like widget.
-    type [<AllowNullLiteral>] Hover =
+    [<AllowNullLiteral>]
+    type Hover =
         /// The contents of this hover.
         abstract contents: Array<U2<MarkdownString, MarkedString>> with get, set
         /// The range to which this hover applies. When missing, the
@@ -2596,17 +2773,21 @@ This method shows unexpected behavior and will be removed in the next major upda
 
     /// A hover represents additional information for a symbol or word. Hovers are
     /// rendered in a tooltip-like widget.
-    type [<AllowNullLiteral>] HoverStatic =
+    [<AllowNullLiteral>]
+    type HoverStatic =
         /// <summary>Creates a new hover object.</summary>
         /// <param name="contents">The contents of the hover.</param>
         /// <param name="range">The range to which the hover applies.</param>
-        [<EmitConstructor>] abstract Create: contents: U3<MarkdownString, MarkedString, Array<U2<MarkdownString, MarkedString>>> * ?range: Range -> Hover
+        [<EmitConstructor>]
+        abstract Create:
+            contents: U3<MarkdownString, MarkedString, Array<U2<MarkdownString, MarkedString>>> * ?range: Range -> Hover
 
     /// <summary>
     /// The hover provider interface defines the contract between extensions and
     /// the <see href="https://code.visualstudio.com/docs/editor/intellisense">hover</see>-feature.
     /// </summary>
-    type [<AllowNullLiteral>] HoverProvider =
+    [<AllowNullLiteral>]
+    type HoverProvider =
         /// <summary>
         /// Provide a hover for the given position and document. Multiple hovers at the same
         /// position will be merged by the editor. A hover can have a range which defaults
@@ -2619,14 +2800,16 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// A hover or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c> or <c>null</c>.
         /// </returns>
-        abstract provideHover: document: TextDocument * position: Position * token: CancellationToken -> ProviderResult<Hover>
+        abstract provideHover:
+            document: TextDocument * position: Position * token: CancellationToken -> ProviderResult<Hover>
 
     /// An EvaluatableExpression represents an expression in a document that can be evaluated by an active debugger or runtime.
     /// The result of this evaluation is shown in a tooltip-like widget.
     /// If only a range is specified, the expression will be extracted from the underlying document.
     /// An optional expression can be used to override the extracted expression.
     /// In this case the range is still used to highlight the range in the document.
-    type [<AllowNullLiteral>] EvaluatableExpression =
+    [<AllowNullLiteral>]
+    type EvaluatableExpression =
         abstract range: Range
         abstract expression: string option
 
@@ -2635,16 +2818,19 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// If only a range is specified, the expression will be extracted from the underlying document.
     /// An optional expression can be used to override the extracted expression.
     /// In this case the range is still used to highlight the range in the document.
-    type [<AllowNullLiteral>] EvaluatableExpressionStatic =
+    [<AllowNullLiteral>]
+    type EvaluatableExpressionStatic =
         /// <summary>Creates a new evaluatable expression object.</summary>
         /// <param name="range">The range in the underlying document from which the evaluatable expression is extracted.</param>
         /// <param name="expression">If specified overrides the extracted expression.</param>
-        [<EmitConstructor>] abstract Create: range: Range * ?expression: string -> EvaluatableExpression
+        [<EmitConstructor>]
+        abstract Create: range: Range * ?expression: string -> EvaluatableExpression
 
     /// The evaluatable expression provider interface defines the contract between extensions and
     /// the debug hover. In this contract the provider returns an evaluatable expression for a given position
     /// in a document and the editor evaluates this expression in the active debug session and shows the result in a debug hover.
-    type [<AllowNullLiteral>] EvaluatableExpressionProvider =
+    [<AllowNullLiteral>]
+    type EvaluatableExpressionProvider =
         /// <summary>
         /// Provide an evaluatable expression for the given document and position.
         /// The editor will evaluate this expression in the active debug session and will show the result in the debug hover.
@@ -2657,26 +2843,32 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// An EvaluatableExpression or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c> or <c>null</c>.
         /// </returns>
-        abstract provideEvaluatableExpression: document: TextDocument * position: Position * token: CancellationToken -> ProviderResult<EvaluatableExpression>
+        abstract provideEvaluatableExpression:
+            document: TextDocument * position: Position * token: CancellationToken ->
+                ProviderResult<EvaluatableExpression>
 
     /// Provide inline value as text.
-    type [<AllowNullLiteral>] InlineValueText =
+    [<AllowNullLiteral>]
+    type InlineValueText =
         /// The document range for which the inline value applies.
         abstract range: Range
         /// The text of the inline value.
         abstract text: string
 
     /// Provide inline value as text.
-    type [<AllowNullLiteral>] InlineValueTextStatic =
+    [<AllowNullLiteral>]
+    type InlineValueTextStatic =
         /// <summary>Creates a new InlineValueText object.</summary>
         /// <param name="range">The document line where to show the inline value.</param>
         /// <param name="text">The value to be shown for the line.</param>
-        [<EmitConstructor>] abstract Create: range: Range * text: string -> InlineValueText
+        [<EmitConstructor>]
+        abstract Create: range: Range * text: string -> InlineValueText
 
     /// Provide inline value through a variable lookup.
     /// If only a range is specified, the variable name will be extracted from the underlying document.
     /// An optional variable name can be used to override the extracted name.
-    type [<AllowNullLiteral>] InlineValueVariableLookup =
+    [<AllowNullLiteral>]
+    type InlineValueVariableLookup =
         /// The document range for which the inline value applies.
         /// The range is used to extract the variable name from the underlying document.
         abstract range: Range
@@ -2688,17 +2880,20 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// Provide inline value through a variable lookup.
     /// If only a range is specified, the variable name will be extracted from the underlying document.
     /// An optional variable name can be used to override the extracted name.
-    type [<AllowNullLiteral>] InlineValueVariableLookupStatic =
+    [<AllowNullLiteral>]
+    type InlineValueVariableLookupStatic =
         /// <summary>Creates a new InlineValueVariableLookup object.</summary>
         /// <param name="range">The document line where to show the inline value.</param>
         /// <param name="variableName">The name of the variable to look up.</param>
         /// <param name="caseSensitiveLookup">How to perform the lookup. If missing lookup is case sensitive.</param>
-        [<EmitConstructor>] abstract Create: range: Range * ?variableName: string * ?caseSensitiveLookup: bool -> InlineValueVariableLookup
+        [<EmitConstructor>]
+        abstract Create: range: Range * ?variableName: string * ?caseSensitiveLookup: bool -> InlineValueVariableLookup
 
     /// Provide an inline value through an expression evaluation.
     /// If only a range is specified, the expression will be extracted from the underlying document.
     /// An optional expression can be used to override the extracted expression.
-    type [<AllowNullLiteral>] InlineValueEvaluatableExpression =
+    [<AllowNullLiteral>]
+    type InlineValueEvaluatableExpression =
         /// The document range for which the inline value applies.
         /// The range is used to extract the evaluatable expression from the underlying document.
         abstract range: Range
@@ -2708,22 +2903,24 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// Provide an inline value through an expression evaluation.
     /// If only a range is specified, the expression will be extracted from the underlying document.
     /// An optional expression can be used to override the extracted expression.
-    type [<AllowNullLiteral>] InlineValueEvaluatableExpressionStatic =
+    [<AllowNullLiteral>]
+    type InlineValueEvaluatableExpressionStatic =
         /// <summary>Creates a new InlineValueEvaluatableExpression object.</summary>
         /// <param name="range">The range in the underlying document from which the evaluatable expression is extracted.</param>
         /// <param name="expression">If specified overrides the extracted expression.</param>
-        [<EmitConstructor>] abstract Create: range: Range * ?expression: string -> InlineValueEvaluatableExpression
+        [<EmitConstructor>]
+        abstract Create: range: Range * ?expression: string -> InlineValueEvaluatableExpression
 
     /// Inline value information can be provided by different means:
     /// - directly as a text value (class InlineValueText).
     /// - as a name to use for a variable lookup (class InlineValueVariableLookup)
     /// - as an evaluatable expression (class InlineValueEvaluatableExpression)
     /// The InlineValue types combines all inline value types into one type.
-    type InlineValue =
-        U3<InlineValueText, InlineValueVariableLookup, InlineValueEvaluatableExpression>
+    type InlineValue = U3<InlineValueText, InlineValueVariableLookup, InlineValueEvaluatableExpression>
 
     /// A value-object that contains contextual information when requesting inline values from a InlineValuesProvider.
-    type [<AllowNullLiteral>] InlineValueContext =
+    [<AllowNullLiteral>]
+    type InlineValueContext =
         /// The stack frame (as a DAP Id) where the execution has stopped.
         abstract frameId: float
         /// The document range where execution has stopped.
@@ -2733,10 +2930,12 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// The inline values provider interface defines the contract between extensions and the editor's debugger inline values feature.
     /// In this contract the provider returns inline value information for a given document range
     /// and the editor shows this information in the editor at the end of lines.
-    type [<AllowNullLiteral>] InlineValuesProvider =
+    [<AllowNullLiteral>]
+    type InlineValuesProvider =
         /// <summary>An optional event to signal that inline values have changed.</summary>
         /// <seealso cref="EventEmitter" />
         abstract onDidChangeInlineValues: Event<unit> option with get, set
+
         /// <summary>
         /// Provide "inline value" information for a given document and range.
         /// The editor calls this method whenever debugging stops in the given document.
@@ -2750,10 +2949,12 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// An array of InlineValueDescriptors or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c> or <c>null</c>.
         /// </returns>
-        abstract provideInlineValues: document: TextDocument * viewPort: Range * context: InlineValueContext * token: CancellationToken -> ProviderResult<ResizeArray<InlineValue>>
+        abstract provideInlineValues:
+            document: TextDocument * viewPort: Range * context: InlineValueContext * token: CancellationToken ->
+                ProviderResult<ResizeArray<InlineValue>>
 
     /// A document highlight kind.
-    type [<RequireQualifiedAccess>] DocumentHighlightKind =
+    type DocumentHighlightKind =
         /// A textual occurrence.
         | Text = 0
         /// Read-access of a symbol, like reading a variable.
@@ -2764,7 +2965,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// A document highlight is a range inside a text document which deserves
     /// special attention. Usually a document highlight is visualized by changing
     /// the background color of its range.
-    type [<AllowNullLiteral>] DocumentHighlight =
+    [<AllowNullLiteral>]
+    type DocumentHighlight =
         /// The range this highlight applies to.
         abstract range: Range with get, set
         /// <summary>The highlight kind, default is <see cref="DocumentHighlightKind.Text">text</see>.</summary>
@@ -2773,15 +2975,18 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// A document highlight is a range inside a text document which deserves
     /// special attention. Usually a document highlight is visualized by changing
     /// the background color of its range.
-    type [<AllowNullLiteral>] DocumentHighlightStatic =
+    [<AllowNullLiteral>]
+    type DocumentHighlightStatic =
         /// <summary>Creates a new document highlight object.</summary>
         /// <param name="range">The range the highlight applies to.</param>
         /// <param name="kind">The highlight kind, default is <see cref="DocumentHighlightKind.Text">text</see>.</param>
-        [<EmitConstructor>] abstract Create: range: Range * ?kind: DocumentHighlightKind -> DocumentHighlight
+        [<EmitConstructor>]
+        abstract Create: range: Range * ?kind: DocumentHighlightKind -> DocumentHighlight
 
     /// The document highlight provider interface defines the contract between extensions and
     /// the word-highlight-feature.
-    type [<AllowNullLiteral>] DocumentHighlightProvider =
+    [<AllowNullLiteral>]
+    type DocumentHighlightProvider =
         /// <summary>
         /// Provide a set of document highlights, like all occurrences of a variable or
         /// all exit-points of a function.
@@ -2793,10 +2998,12 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// An array of document highlights or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c>, <c>null</c>, or an empty array.
         /// </returns>
-        abstract provideDocumentHighlights: document: TextDocument * position: Position * token: CancellationToken -> ProviderResult<ResizeArray<DocumentHighlight>>
+        abstract provideDocumentHighlights:
+            document: TextDocument * position: Position * token: CancellationToken ->
+                ProviderResult<ResizeArray<DocumentHighlight>>
 
     /// A symbol kind.
-    type [<RequireQualifiedAccess>] SymbolKind =
+    type SymbolKind =
         | File = 0
         | Module = 1
         | Namespace = 2
@@ -2825,13 +3032,14 @@ This method shows unexpected behavior and will be removed in the next major upda
         | TypeParameter = 25
 
     /// Symbol tags are extra annotations that tweak the rendering of a symbol.
-    type [<RequireQualifiedAccess>] SymbolTag =
+    type SymbolTag =
         /// Render a symbol as obsolete, usually using a strike-out.
         | Deprecated = 1
 
     /// Represents information about programming constructs like variables, classes,
     /// interfaces etc.
-    type [<AllowNullLiteral>] SymbolInformation =
+    [<AllowNullLiteral>]
+    type SymbolInformation =
         /// The name of this symbol.
         abstract name: string with get, set
         /// The name of the symbol containing this symbol.
@@ -2845,13 +3053,17 @@ This method shows unexpected behavior and will be removed in the next major upda
 
     /// Represents information about programming constructs like variables, classes,
     /// interfaces etc.
-    type [<AllowNullLiteral>] SymbolInformationStatic =
+    [<AllowNullLiteral>]
+    type SymbolInformationStatic =
         /// <summary>Creates a new symbol information object.</summary>
         /// <param name="name">The name of the symbol.</param>
         /// <param name="kind">The kind of the symbol.</param>
         /// <param name="containerName">The name of the symbol containing the symbol.</param>
         /// <param name="location">The location of the symbol.</param>
-        [<EmitConstructor>] abstract Create: name: string * kind: SymbolKind * containerName: string * location: Location -> SymbolInformation
+        [<EmitConstructor>]
+        abstract Create:
+            name: string * kind: SymbolKind * containerName: string * location: Location -> SymbolInformation
+
         /// <summary>Creates a new symbol information object.</summary>
         /// <param name="name">The name of the symbol.</param>
         /// <param name="kind">The kind of the symbol.</param>
@@ -2859,12 +3071,15 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// <param name="uri">The resource of the location of symbol, defaults to the current document.</param>
         /// <param name="containerName">The name of the symbol containing the symbol.</param>
         [<Obsolete("Please use the constructor taking a {@link Location} object.")>]
-        [<EmitConstructor>] abstract Create: name: string * kind: SymbolKind * range: Range * ?uri: Uri * ?containerName: string -> SymbolInformation
+        [<EmitConstructor>]
+        abstract Create:
+            name: string * kind: SymbolKind * range: Range * ?uri: Uri * ?containerName: string -> SymbolInformation
 
     /// Represents programming constructs like variables, classes, interfaces etc. that appear in a document. Document
     /// symbols can be hierarchical and they have two ranges: one that encloses its definition and one that points to
     /// its most interesting range, e.g. the range of an identifier.
-    type [<AllowNullLiteral>] DocumentSymbol =
+    [<AllowNullLiteral>]
+    type DocumentSymbol =
         /// The name of this symbol.
         abstract name: string with get, set
         /// More detail for this symbol, e.g. the signature of a function.
@@ -2884,20 +3099,24 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// Represents programming constructs like variables, classes, interfaces etc. that appear in a document. Document
     /// symbols can be hierarchical and they have two ranges: one that encloses its definition and one that points to
     /// its most interesting range, e.g. the range of an identifier.
-    type [<AllowNullLiteral>] DocumentSymbolStatic =
+    [<AllowNullLiteral>]
+    type DocumentSymbolStatic =
         /// <summary>Creates a new document symbol.</summary>
         /// <param name="name">The name of the symbol.</param>
         /// <param name="detail">Details for the symbol.</param>
         /// <param name="kind">The kind of the symbol.</param>
         /// <param name="range">The full range of the symbol.</param>
         /// <param name="selectionRange">The range that should be reveal.</param>
-        [<EmitConstructor>] abstract Create: name: string * detail: string * kind: SymbolKind * range: Range * selectionRange: Range -> DocumentSymbol
+        [<EmitConstructor>]
+        abstract Create:
+            name: string * detail: string * kind: SymbolKind * range: Range * selectionRange: Range -> DocumentSymbol
 
     /// <summary>
     /// The document symbol provider interface defines the contract between extensions and
     /// the <see href="https://code.visualstudio.com/docs/editor/editingevolved#_go-to-symbol">go to symbol</see>-feature.
     /// </summary>
-    type [<AllowNullLiteral>] DocumentSymbolProvider =
+    [<AllowNullLiteral>]
+    type DocumentSymbolProvider =
         /// <summary>Provide symbol information for the given document.</summary>
         /// <param name="document">The document in which the command was invoked.</param>
         /// <param name="token">A cancellation token.</param>
@@ -2905,10 +3124,13 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// An array of document highlights or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c>, <c>null</c>, or an empty array.
         /// </returns>
-        abstract provideDocumentSymbols: document: TextDocument * token: CancellationToken -> ProviderResult<U2<ResizeArray<SymbolInformation>, ResizeArray<DocumentSymbol>>>
+        abstract provideDocumentSymbols:
+            document: TextDocument * token: CancellationToken ->
+                ProviderResult<U2<ResizeArray<SymbolInformation>, ResizeArray<DocumentSymbol>>>
 
     /// Metadata about a document symbol provider.
-    type [<AllowNullLiteral>] DocumentSymbolProviderMetadata =
+    [<AllowNullLiteral>]
+    type DocumentSymbolProviderMetadata =
         /// A human-readable string that is shown when multiple outlines trees show for one document.
         abstract label: string option with get, set
 
@@ -2916,14 +3138,14 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// The workspace symbol provider interface defines the contract between extensions and
     /// the <see href="https://code.visualstudio.com/docs/editor/editingevolved#_open-symbol-by-name">symbol search</see>-feature.
     /// </summary>
-    type WorkspaceSymbolProvider =
-        WorkspaceSymbolProvider<SymbolInformation>
+    type WorkspaceSymbolProvider = WorkspaceSymbolProvider<SymbolInformation>
 
     /// <summary>
     /// The workspace symbol provider interface defines the contract between extensions and
     /// the <see href="https://code.visualstudio.com/docs/editor/editingevolved#_open-symbol-by-name">symbol search</see>-feature.
     /// </summary>
-    type [<AllowNullLiteral>] WorkspaceSymbolProvider<'T when 'T :> SymbolInformation> =
+    [<AllowNullLiteral>]
+    type WorkspaceSymbolProvider<'T when 'T :> SymbolInformation> =
         /// <summary>
         /// Project-wide search for a symbol matching the given query string.
         ///
@@ -2962,7 +3184,8 @@ This method shows unexpected behavior and will be removed in the next major upda
 
     /// Value-object that contains additional information when
     /// requesting references.
-    type [<AllowNullLiteral>] ReferenceContext =
+    [<AllowNullLiteral>]
+    type ReferenceContext =
         /// Include the declaration of the current symbol.
         abstract includeDeclaration: bool with get, set
 
@@ -2970,7 +3193,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// The reference provider interface defines the contract between extensions and
     /// the <see href="https://code.visualstudio.com/docs/editor/editingevolved#_peek">find references</see>-feature.
     /// </summary>
-    type [<AllowNullLiteral>] ReferenceProvider =
+    [<AllowNullLiteral>]
+    type ReferenceProvider =
         /// <summary>Provide a set of project-wide references for the given position and document.</summary>
         /// <param name="document">The document in which the command was invoked.</param>
         /// <param name="position">The position at which the command was invoked.</param>
@@ -2979,11 +3203,14 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// An array of locations or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c>, <c>null</c>, or an empty array.
         /// </returns>
-        abstract provideReferences: document: TextDocument * position: Position * context: ReferenceContext * token: CancellationToken -> ProviderResult<ResizeArray<Location>>
+        abstract provideReferences:
+            document: TextDocument * position: Position * context: ReferenceContext * token: CancellationToken ->
+                ProviderResult<ResizeArray<Location>>
 
     /// A text edit represents edits that should be applied
     /// to a document.
-    type [<AllowNullLiteral>] TextEdit =
+    [<AllowNullLiteral>]
+    type TextEdit =
         /// The range this edit applies to.
         abstract range: Range with get, set
         /// The string this edit will insert.
@@ -2996,7 +3223,8 @@ This method shows unexpected behavior and will be removed in the next major upda
 
     /// A text edit represents edits that should be applied
     /// to a document.
-    type [<AllowNullLiteral>] TextEditStatic =
+    [<AllowNullLiteral>]
+    type TextEditStatic =
         /// <summary>Utility to create a replace edit.</summary>
         /// <param name="range">A range.</param>
         /// <param name="newText">A string.</param>
@@ -3015,15 +3243,18 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// <param name="eol">An eol-sequence</param>
         /// <returns>A new text edit object.</returns>
         abstract setEndOfLine: eol: EndOfLine -> TextEdit
+
         /// <summary>Create a new TextEdit.</summary>
         /// <param name="range">A range.</param>
         /// <param name="newText">A string.</param>
-        [<EmitConstructor>] abstract Create: range: Range * newText: string -> TextEdit
+        [<EmitConstructor>]
+        abstract Create: range: Range * newText: string -> TextEdit
 
     /// Additional data for entries of a workspace edit. Supports to label entries and marks entries
     /// as needing confirmation by the user. The editor groups edits with equal labels into tree nodes,
     /// for instance all edits labelled with "Changes in Strings" would be a tree node.
-    type [<AllowNullLiteral>] WorkspaceEditEntryMetadata =
+    [<AllowNullLiteral>]
+    type WorkspaceEditEntryMetadata =
         /// A flag which indicates that user confirmation is needed.
         abstract needsConfirmation: bool with get, set
         /// A human-readable string which is rendered prominent.
@@ -3039,7 +3270,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     ///
     /// Use the <see cref="workspace.applyEdit">applyEdit</see>-function to apply a workspace edit.
     /// </summary>
-    type [<AllowNullLiteral>] WorkspaceEdit =
+    [<AllowNullLiteral>]
+    type WorkspaceEdit =
         /// The number of affected resources of textual or resource changes.
         abstract size: float
         /// <summary>Replace the given range with given text for the given resource.</summary>
@@ -3071,6 +3303,7 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// <param name="uri">A resource identifier.</param>
         /// <returns>An array of text edits.</returns>
         abstract get: uri: Uri -> ResizeArray<TextEdit>
+
         /// <summary>Create a regular file.</summary>
         /// <param name="uri">Uri of the new file..</param>
         /// <param name="options">
@@ -3080,11 +3313,29 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// be applied successfully.
         /// </param>
         /// <param name="metadata">Optional metadata for the entry.</param>
-        abstract createFile: uri: Uri * ?options: {| overwrite: bool option; ignoreIfExists: bool option |} * ?metadata: WorkspaceEditEntryMetadata -> unit
+        abstract createFile:
+            uri: Uri *
+            ?options:
+                {|
+                    overwrite: bool option
+                    ignoreIfExists: bool option
+                |} *
+            ?metadata: WorkspaceEditEntryMetadata ->
+                unit
+
         /// <summary>Delete a file or folder.</summary>
         /// <param name="uri">The uri of the file that is to be deleted.</param>
         /// <param name="metadata">Optional metadata for the entry.</param>
-        abstract deleteFile: uri: Uri * ?options: {| recursive: bool option; ignoreIfNotExists: bool option |} * ?metadata: WorkspaceEditEntryMetadata -> unit
+        abstract deleteFile:
+            uri: Uri *
+            ?options:
+                {|
+                    recursive: bool option
+                    ignoreIfNotExists: bool option
+                |} *
+            ?metadata: WorkspaceEditEntryMetadata ->
+                unit
+
         /// <summary>Rename a file or folder.</summary>
         /// <param name="oldUri">The existing file.</param>
         /// <param name="newUri">The new location.</param>
@@ -3093,7 +3344,17 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// ignored. When overwrite and ignoreIfExists are both set overwrite wins.
         /// </param>
         /// <param name="metadata">Optional metadata for the entry.</param>
-        abstract renameFile: oldUri: Uri * newUri: Uri * ?options: {| overwrite: bool option; ignoreIfExists: bool option |} * ?metadata: WorkspaceEditEntryMetadata -> unit
+        abstract renameFile:
+            oldUri: Uri *
+            newUri: Uri *
+            ?options:
+                {|
+                    overwrite: bool option
+                    ignoreIfExists: bool option
+                |} *
+            ?metadata: WorkspaceEditEntryMetadata ->
+                unit
+
         /// <summary>Get all text edits grouped by resource.</summary>
         /// <returns>A shallow copy of <c>[Uri, TextEdit[]]</c>-tuples.</returns>
         abstract entries: unit -> ResizeArray<Uri * ResizeArray<TextEdit>>
@@ -3104,8 +3365,10 @@ This method shows unexpected behavior and will be removed in the next major upda
     ///
     /// Use the <see cref="workspace.applyEdit">applyEdit</see>-function to apply a workspace edit.
     /// </summary>
-    type [<AllowNullLiteral>] WorkspaceEditStatic =
-        [<EmitConstructor>] abstract Create: unit -> WorkspaceEdit
+    [<AllowNullLiteral>]
+    type WorkspaceEditStatic =
+        [<EmitConstructor>]
+        abstract Create: unit -> WorkspaceEdit
 
     /// <summary>
     /// A snippet string is a template which allows to insert text
@@ -3117,7 +3380,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// <c>${name:default value}</c>. Also see
     /// <see href="https://code.visualstudio.com/docs/editor/userdefinedsnippets#_creating-your-own-snippets">the full snippet syntax</see>.
     /// </summary>
-    type [<AllowNullLiteral>] SnippetString =
+    [<AllowNullLiteral>]
+    type SnippetString =
         /// The snippet string.
         abstract value: string with get, set
         /// <summary>
@@ -3184,14 +3448,17 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// <c>${name:default value}</c>. Also see
     /// <see href="https://code.visualstudio.com/docs/editor/userdefinedsnippets#_creating-your-own-snippets">the full snippet syntax</see>.
     /// </summary>
-    type [<AllowNullLiteral>] SnippetStringStatic =
-        [<EmitConstructor>] abstract Create: ?value: string -> SnippetString
+    [<AllowNullLiteral>]
+    type SnippetStringStatic =
+        [<EmitConstructor>]
+        abstract Create: ?value: string -> SnippetString
 
     /// <summary>
     /// The rename provider interface defines the contract between extensions and
     /// the <see href="https://code.visualstudio.com/docs/editor/editingevolved#_rename-symbol">rename</see>-feature.
     /// </summary>
-    type [<AllowNullLiteral>] RenameProvider =
+    [<AllowNullLiteral>]
+    type RenameProvider =
         /// <summary>
         /// Provide an edit that describes changes that have to be made to one
         /// or many resources to rename a symbol to a different name.
@@ -3204,7 +3471,10 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// A workspace edit or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c> or <c>null</c>.
         /// </returns>
-        abstract provideRenameEdits: document: TextDocument * position: Position * newName: string * token: CancellationToken -> ProviderResult<WorkspaceEdit>
+        abstract provideRenameEdits:
+            document: TextDocument * position: Position * newName: string * token: CancellationToken ->
+                ProviderResult<WorkspaceEdit>
+
         /// <summary>
         /// Optional function for resolving and validating a position *before* running rename. The result can
         /// be a range or a range and a placeholder text. The placeholder text should be the identifier of the symbol
@@ -3217,11 +3487,14 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// <param name="position">The position at which rename will be invoked.</param>
         /// <param name="token">A cancellation token.</param>
         /// <returns>The range or range and placeholder text of the identifier that is to be renamed. The lack of a result can signaled by returning <c>undefined</c> or <c>null</c>.</returns>
-        abstract prepareRename: document: TextDocument * position: Position * token: CancellationToken -> ProviderResult<U2<Range, {| range: Range; placeholder: string |}>>
+        abstract prepareRename:
+            document: TextDocument * position: Position * token: CancellationToken ->
+                ProviderResult<U2<Range, {| range: Range; placeholder: string |}>>
 
     /// A semantic tokens legend contains the needed information to decipher
     /// the integer encoded representation of semantic tokens.
-    type [<AllowNullLiteral>] SemanticTokensLegend =
+    [<AllowNullLiteral>]
+    type SemanticTokensLegend =
         /// The possible token types.
         abstract tokenTypes: ResizeArray<string>
         /// The possible token modifiers.
@@ -3229,14 +3502,17 @@ This method shows unexpected behavior and will be removed in the next major upda
 
     /// A semantic tokens legend contains the needed information to decipher
     /// the integer encoded representation of semantic tokens.
-    type [<AllowNullLiteral>] SemanticTokensLegendStatic =
-        [<EmitConstructor>] abstract Create: tokenTypes: ResizeArray<string> * ?tokenModifiers: ResizeArray<string> -> SemanticTokensLegend
+    [<AllowNullLiteral>]
+    type SemanticTokensLegendStatic =
+        [<EmitConstructor>]
+        abstract Create: tokenTypes: ResizeArray<string> * ?tokenModifiers: ResizeArray<string> -> SemanticTokensLegend
 
     /// <summary>
     /// A semantic tokens builder can help with creating a <c>SemanticTokens</c> instance
     /// which contains delta encoded semantic tokens.
     /// </summary>
-    type [<AllowNullLiteral>] SemanticTokensBuilder =
+    [<AllowNullLiteral>]
+    type SemanticTokensBuilder =
         /// <summary>Add another token.</summary>
         /// <param name="line">The token start line number (absolute value).</param>
         /// <param name="char">The token start character (absolute value).</param>
@@ -3256,13 +3532,16 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// A semantic tokens builder can help with creating a <c>SemanticTokens</c> instance
     /// which contains delta encoded semantic tokens.
     /// </summary>
-    type [<AllowNullLiteral>] SemanticTokensBuilderStatic =
-        [<EmitConstructor>] abstract Create: ?legend: SemanticTokensLegend -> SemanticTokensBuilder
+    [<AllowNullLiteral>]
+    type SemanticTokensBuilderStatic =
+        [<EmitConstructor>]
+        abstract Create: ?legend: SemanticTokensLegend -> SemanticTokensBuilder
 
     /// <summary>Represents semantic tokens, either in a range or in an entire document.</summary>
     /// <seealso cref="DocumentSemanticTokensProvider.provideDocumentSemanticTokens">provideDocumentSemanticTokens for an explanation of the format.</seealso>
     /// <seealso cref="SemanticTokensBuilder">for a helper to create an instance.</seealso>
-    type [<AllowNullLiteral>] SemanticTokens =
+    [<AllowNullLiteral>]
+    type SemanticTokens =
         /// <summary>
         /// The result id of the tokens.
         ///
@@ -3276,12 +3555,15 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// <summary>Represents semantic tokens, either in a range or in an entire document.</summary>
     /// <seealso cref="DocumentSemanticTokensProvider.provideDocumentSemanticTokens">provideDocumentSemanticTokens for an explanation of the format.</seealso>
     /// <seealso cref="SemanticTokensBuilder">for a helper to create an instance.</seealso>
-    type [<AllowNullLiteral>] SemanticTokensStatic =
-        [<EmitConstructor>] abstract Create: data: Uint32Array * ?resultId: string -> SemanticTokens
+    [<AllowNullLiteral>]
+    type SemanticTokensStatic =
+        [<EmitConstructor>]
+        abstract Create: data: Uint32Array * ?resultId: string -> SemanticTokens
 
     /// <summary>Represents edits to semantic tokens.</summary>
     /// <seealso cref="DocumentSemanticTokensProvider.provideDocumentSemanticTokensEdits">provideDocumentSemanticTokensEdits for an explanation of the format.</seealso>
-    type [<AllowNullLiteral>] SemanticTokensEdits =
+    [<AllowNullLiteral>]
+    type SemanticTokensEdits =
         /// <summary>
         /// The result id of the tokens.
         ///
@@ -3294,12 +3576,15 @@ This method shows unexpected behavior and will be removed in the next major upda
 
     /// <summary>Represents edits to semantic tokens.</summary>
     /// <seealso cref="DocumentSemanticTokensProvider.provideDocumentSemanticTokensEdits">provideDocumentSemanticTokensEdits for an explanation of the format.</seealso>
-    type [<AllowNullLiteral>] SemanticTokensEditsStatic =
-        [<EmitConstructor>] abstract Create: edits: ResizeArray<SemanticTokensEdit> * ?resultId: string -> SemanticTokensEdits
+    [<AllowNullLiteral>]
+    type SemanticTokensEditsStatic =
+        [<EmitConstructor>]
+        abstract Create: edits: ResizeArray<SemanticTokensEdit> * ?resultId: string -> SemanticTokensEdits
 
     /// <summary>Represents an edit to semantic tokens.</summary>
     /// <seealso cref="DocumentSemanticTokensProvider.provideDocumentSemanticTokensEdits">provideDocumentSemanticTokensEdits for an explanation of the format.</seealso>
-    type [<AllowNullLiteral>] SemanticTokensEdit =
+    [<AllowNullLiteral>]
+    type SemanticTokensEdit =
         /// The start offset of the edit.
         abstract start: float
         /// The count of elements to remove.
@@ -3309,14 +3594,18 @@ This method shows unexpected behavior and will be removed in the next major upda
 
     /// <summary>Represents an edit to semantic tokens.</summary>
     /// <seealso cref="DocumentSemanticTokensProvider.provideDocumentSemanticTokensEdits">provideDocumentSemanticTokensEdits for an explanation of the format.</seealso>
-    type [<AllowNullLiteral>] SemanticTokensEditStatic =
-        [<EmitConstructor>] abstract Create: start: float * deleteCount: float * ?data: Uint32Array -> SemanticTokensEdit
+    [<AllowNullLiteral>]
+    type SemanticTokensEditStatic =
+        [<EmitConstructor>]
+        abstract Create: start: float * deleteCount: float * ?data: Uint32Array -> SemanticTokensEdit
 
     /// The document semantic tokens provider interface defines the contract between extensions and
     /// semantic tokens.
-    type [<AllowNullLiteral>] DocumentSemanticTokensProvider =
+    [<AllowNullLiteral>]
+    type DocumentSemanticTokensProvider =
         /// An optional event to signal that the semantic tokens from this provider have changed.
         abstract onDidChangeSemanticTokens: Event<unit> option with get, set
+
         /// <summary>
         /// Tokens in a file are represented as an array of integers. The position of each token is expressed relative to
         /// the token before it, because most tokens remain stable relative to each other when edits are made in a file.
@@ -3377,7 +3666,9 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// *NOTE*: When doing edits, it is possible that multiple edits occur until the editor decides to invoke the semantic tokens provider.
         /// *NOTE*: If the provider cannot temporarily compute semantic tokens, it can indicate this by throwing an error with the message 'Busy'.
         /// </seealso>
-        abstract provideDocumentSemanticTokens: document: TextDocument * token: CancellationToken -> ProviderResult<SemanticTokens>
+        abstract provideDocumentSemanticTokens:
+            document: TextDocument * token: CancellationToken -> ProviderResult<SemanticTokens>
+
         /// <summary>
         /// Instead of always returning all the tokens in a file, it is possible for a <c>DocumentSemanticTokensProvider</c> to implement
         /// this method (<c>provideDocumentSemanticTokensEdits</c>) and then return incremental updates to the previously provided semantic tokens.
@@ -3407,26 +3698,34 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// *NOTE*: If the provider cannot compute <c>SemanticTokensEdits</c>, it can "give up" and return all the tokens in the document again.
         /// *NOTE*: All edits in <c>SemanticTokensEdits</c> contain indices in the old integers array, so they all refer to the previous result state.
         /// </summary>
-        abstract provideDocumentSemanticTokensEdits: document: TextDocument * previousResultId: string * token: CancellationToken -> ProviderResult<U2<SemanticTokens, SemanticTokensEdits>>
+        abstract provideDocumentSemanticTokensEdits:
+            document: TextDocument * previousResultId: string * token: CancellationToken ->
+                ProviderResult<U2<SemanticTokens, SemanticTokensEdits>>
 
     /// The document range semantic tokens provider interface defines the contract between extensions and
     /// semantic tokens.
-    type [<AllowNullLiteral>] DocumentRangeSemanticTokensProvider =
+    [<AllowNullLiteral>]
+    type DocumentRangeSemanticTokensProvider =
         /// <seealso cref="DocumentSemanticTokensProvider.provideDocumentSemanticTokens">provideDocumentSemanticTokens .</seealso>
-        abstract provideDocumentRangeSemanticTokens: document: TextDocument * range: Range * token: CancellationToken -> ProviderResult<SemanticTokens>
+        abstract provideDocumentRangeSemanticTokens:
+            document: TextDocument * range: Range * token: CancellationToken -> ProviderResult<SemanticTokens>
 
     /// Value-object describing what options formatting should use.
-    type [<AllowNullLiteral>] FormattingOptions =
+    [<AllowNullLiteral>]
+    type FormattingOptions =
         /// Size of a tab in spaces.
         abstract tabSize: float with get, set
         /// Prefer spaces over tabs.
         abstract insertSpaces: bool with get, set
+
         /// Signature for further properties.
-        [<EmitIndexer>] abstract Item: key: string -> U3<bool, float, string> with get, set
+        [<EmitIndexer>]
+        abstract Item: key: string -> U3<bool, float, string> with get, set
 
     /// The document formatting provider interface defines the contract between extensions and
     /// the formatting-feature.
-    type [<AllowNullLiteral>] DocumentFormattingEditProvider =
+    [<AllowNullLiteral>]
+    type DocumentFormattingEditProvider =
         /// <summary>Provide formatting edits for a whole document.</summary>
         /// <param name="document">The document in which the command was invoked.</param>
         /// <param name="options">Options controlling formatting.</param>
@@ -3435,11 +3734,14 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// A set of text edits or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c>, <c>null</c>, or an empty array.
         /// </returns>
-        abstract provideDocumentFormattingEdits: document: TextDocument * options: FormattingOptions * token: CancellationToken -> ProviderResult<ResizeArray<TextEdit>>
+        abstract provideDocumentFormattingEdits:
+            document: TextDocument * options: FormattingOptions * token: CancellationToken ->
+                ProviderResult<ResizeArray<TextEdit>>
 
     /// The document formatting provider interface defines the contract between extensions and
     /// the formatting-feature.
-    type [<AllowNullLiteral>] DocumentRangeFormattingEditProvider =
+    [<AllowNullLiteral>]
+    type DocumentRangeFormattingEditProvider =
         /// <summary>
         /// Provide formatting edits for a range in a document.
         ///
@@ -3455,11 +3757,14 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// A set of text edits or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c>, <c>null</c>, or an empty array.
         /// </returns>
-        abstract provideDocumentRangeFormattingEdits: document: TextDocument * range: Range * options: FormattingOptions * token: CancellationToken -> ProviderResult<ResizeArray<TextEdit>>
+        abstract provideDocumentRangeFormattingEdits:
+            document: TextDocument * range: Range * options: FormattingOptions * token: CancellationToken ->
+                ProviderResult<ResizeArray<TextEdit>>
 
     /// The document formatting provider interface defines the contract between extensions and
     /// the formatting-feature.
-    type [<AllowNullLiteral>] OnTypeFormattingEditProvider =
+    [<AllowNullLiteral>]
+    type OnTypeFormattingEditProvider =
         /// <summary>
         /// Provide formatting edits after a character has been typed.
         ///
@@ -3476,11 +3781,18 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// A set of text edits or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c>, <c>null</c>, or an empty array.
         /// </returns>
-        abstract provideOnTypeFormattingEdits: document: TextDocument * position: Position * ch: string * options: FormattingOptions * token: CancellationToken -> ProviderResult<ResizeArray<TextEdit>>
+        abstract provideOnTypeFormattingEdits:
+            document: TextDocument *
+            position: Position *
+            ch: string *
+            options: FormattingOptions *
+            token: CancellationToken ->
+                ProviderResult<ResizeArray<TextEdit>>
 
     /// Represents a parameter of a callable-signature. A parameter can
     /// have a label and a doc-comment.
-    type [<AllowNullLiteral>] ParameterInformation =
+    [<AllowNullLiteral>]
+    type ParameterInformation =
         /// <summary>
         /// The label of this signature.
         ///
@@ -3495,16 +3807,20 @@ This method shows unexpected behavior and will be removed in the next major upda
 
     /// Represents a parameter of a callable-signature. A parameter can
     /// have a label and a doc-comment.
-    type [<AllowNullLiteral>] ParameterInformationStatic =
+    [<AllowNullLiteral>]
+    type ParameterInformationStatic =
         /// <summary>Creates a new parameter information object.</summary>
         /// <param name="label">A label string or inclusive start and exclusive end offsets within its containing signature label.</param>
         /// <param name="documentation">A doc string.</param>
-        [<EmitConstructor>] abstract Create: label: U2<string, float * float> * ?documentation: U2<string, MarkdownString> -> ParameterInformation
+        [<EmitConstructor>]
+        abstract Create:
+            label: U2<string, float * float> * ?documentation: U2<string, MarkdownString> -> ParameterInformation
 
     /// Represents the signature of something callable. A signature
     /// can have a label, like a function-name, a doc-comment, and
     /// a set of parameters.
-    type [<AllowNullLiteral>] SignatureInformation =
+    [<AllowNullLiteral>]
+    type SignatureInformation =
         /// The label of this signature. Will be shown in
         /// the UI.
         abstract label: string with get, set
@@ -3521,16 +3837,19 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// Represents the signature of something callable. A signature
     /// can have a label, like a function-name, a doc-comment, and
     /// a set of parameters.
-    type [<AllowNullLiteral>] SignatureInformationStatic =
+    [<AllowNullLiteral>]
+    type SignatureInformationStatic =
         /// <summary>Creates a new signature information object.</summary>
         /// <param name="label">A label string.</param>
         /// <param name="documentation">A doc string.</param>
-        [<EmitConstructor>] abstract Create: label: string * ?documentation: U2<string, MarkdownString> -> SignatureInformation
+        [<EmitConstructor>]
+        abstract Create: label: string * ?documentation: U2<string, MarkdownString> -> SignatureInformation
 
     /// Signature help represents the signature of something
     /// callable. There can be multiple signatures but only one
     /// active and only one active parameter.
-    type [<AllowNullLiteral>] SignatureHelp =
+    [<AllowNullLiteral>]
+    type SignatureHelp =
         /// One or more signatures.
         abstract signatures: ResizeArray<SignatureInformation> with get, set
         /// The active signature.
@@ -3541,11 +3860,13 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// Signature help represents the signature of something
     /// callable. There can be multiple signatures but only one
     /// active and only one active parameter.
-    type [<AllowNullLiteral>] SignatureHelpStatic =
-        [<EmitConstructor>] abstract Create: unit -> SignatureHelp
+    [<AllowNullLiteral>]
+    type SignatureHelpStatic =
+        [<EmitConstructor>]
+        abstract Create: unit -> SignatureHelp
 
     /// How a {@linkcode SignatureHelpProvider} was triggered.
-    type [<RequireQualifiedAccess>] SignatureHelpTriggerKind =
+    type SignatureHelpTriggerKind =
         /// Signature help was invoked manually by the user or by a command.
         | Invoke = 1
         /// Signature help was triggered by a trigger character.
@@ -3555,7 +3876,8 @@ This method shows unexpected behavior and will be removed in the next major upda
 
     /// Additional information about the context in which a
     /// {@linkcode SignatureHelpProvider.provideSignatureHelp SignatureHelpProvider} was triggered.
-    type [<AllowNullLiteral>] SignatureHelpContext =
+    [<AllowNullLiteral>]
+    type SignatureHelpContext =
         /// Action that caused signature help to be triggered.
         abstract triggerKind: SignatureHelpTriggerKind
         /// <summary>
@@ -3584,7 +3906,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// The signature help provider interface defines the contract between extensions and
     /// the <see href="https://code.visualstudio.com/docs/editor/intellisense">parameter hints</see>-feature.
     /// </summary>
-    type [<AllowNullLiteral>] SignatureHelpProvider =
+    [<AllowNullLiteral>]
+    type SignatureHelpProvider =
         /// <summary>Provide help for the signature at the given position and document.</summary>
         /// <param name="document">The document in which the command was invoked.</param>
         /// <param name="position">The position at which the command was invoked.</param>
@@ -3594,10 +3917,13 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// Signature help or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c> or <c>null</c>.
         /// </returns>
-        abstract provideSignatureHelp: document: TextDocument * position: Position * token: CancellationToken * context: SignatureHelpContext -> ProviderResult<SignatureHelp>
+        abstract provideSignatureHelp:
+            document: TextDocument * position: Position * token: CancellationToken * context: SignatureHelpContext ->
+                ProviderResult<SignatureHelp>
 
     /// Metadata about a registered {@linkcode SignatureHelpProvider}.
-    type [<AllowNullLiteral>] SignatureHelpProviderMetadata =
+    [<AllowNullLiteral>]
+    type SignatureHelpProviderMetadata =
         /// List of characters that trigger signature help.
         abstract triggerCharacters: ResizeArray<string>
         /// List of characters that re-trigger signature help.
@@ -3607,7 +3933,8 @@ This method shows unexpected behavior and will be removed in the next major upda
         abstract retriggerCharacters: ResizeArray<string>
 
     /// <summary>A structured label for a <see cref="CompletionItem">completion item</see>.</summary>
-    type [<AllowNullLiteral>] CompletionItemLabel =
+    [<AllowNullLiteral>]
+    type CompletionItemLabel =
         /// The label of this completion item.
         ///
         /// By default this is also the text that is inserted when this completion is selected.
@@ -3624,7 +3951,7 @@ This method shows unexpected behavior and will be removed in the next major upda
         abstract description: string option with get, set
 
     /// Completion item kinds.
-    type [<RequireQualifiedAccess>] CompletionItemKind =
+    type CompletionItemKind =
         | Text = 0
         | Method = 1
         | Function = 2
@@ -3655,7 +3982,7 @@ This method shows unexpected behavior and will be removed in the next major upda
 
     /// Completion item tags are extra annotations that tweak the rendering of a completion
     /// item.
-    type [<RequireQualifiedAccess>] CompletionItemTag =
+    type CompletionItemTag =
         /// Render a completion as obsolete, usually using a strike-out.
         | Deprecated = 1
 
@@ -3673,7 +4000,8 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// </summary>
     /// <seealso cref="CompletionItemProvider.provideCompletionItems" />
     /// <seealso cref="CompletionItemProvider.resolveCompletionItem" />
-    type [<AllowNullLiteral>] CompletionItem =
+    [<AllowNullLiteral>]
+    type CompletionItem =
         /// The label of this completion item. By default
         /// this is also the text that is inserted when selecting
         /// this completion.
@@ -3744,6 +4072,7 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// this to <c>true</c> will prevent that.
         /// </summary>
         abstract keepWhitespace: bool option with get, set
+
         [<Obsolete("Use `CompletionItem.insertText` and `CompletionItem.range` instead.
 
 An {@link TextEdit edit} which is applied to a document when selecting
@@ -3753,6 +4082,7 @@ this completion. When an edit is provided the value of
 The {@link Range} of the edit must be single-line and on the same
 line completions were {@link CompletionItemProvider.provideCompletionItems requested} at.")>]
         abstract textEdit: TextEdit option with get, set
+
         /// <summary>
         /// An optional array of additional <see cref="TextEdit">text edits</see> that are applied when
         /// selecting this completion. Edits must not overlap with the main <see cref="CompletionItem.textEdit">edit</see>
@@ -3780,7 +4110,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// </summary>
     /// <seealso cref="CompletionItemProvider.provideCompletionItems" />
     /// <seealso cref="CompletionItemProvider.resolveCompletionItem" />
-    type [<AllowNullLiteral>] CompletionItemStatic =
+    [<AllowNullLiteral>]
+    type CompletionItemStatic =
         /// <summary>
         /// Creates a new completion item.
         ///
@@ -3789,20 +4120,21 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// </summary>
         /// <param name="label">The label of the completion.</param>
         /// <param name="kind">The <see cref="CompletionItemKind">kind</see> of the completion.</param>
-        [<EmitConstructor>] abstract Create: label: U2<string, CompletionItemLabel> * ?kind: CompletionItemKind -> CompletionItem
+        [<EmitConstructor>]
+        abstract Create: label: U2<string, CompletionItemLabel> * ?kind: CompletionItemKind -> CompletionItem
 
     /// <summary>
     /// Represents a collection of <see cref="CompletionItem">completion items</see> to be presented
     /// in the editor.
     /// </summary>
-    type CompletionList =
-        CompletionList<CompletionItem>
+    type CompletionList = CompletionList<CompletionItem>
 
     /// <summary>
     /// Represents a collection of <see cref="CompletionItem">completion items</see> to be presented
     /// in the editor.
     /// </summary>
-    type [<AllowNullLiteral>] CompletionList<'T when 'T :> CompletionItem> =
+    [<AllowNullLiteral>]
+    type CompletionList<'T when 'T :> CompletionItem> =
         /// This list is not complete. Further typing should result in recomputing
         /// this list.
         abstract isIncomplete: bool option with get, set
@@ -3813,14 +4145,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// Represents a collection of <see cref="CompletionItem">completion items</see> to be presented
     /// in the editor.
     /// </summary>
-    type [<AllowNullLiteral>] CompletionListStatic =
+    [<AllowNullLiteral>]
+    type CompletionListStatic =
         /// <summary>Creates a new completion list.</summary>
         /// <param name="items">The completion items.</param>
         /// <param name="isIncomplete">The list is not complete.</param>
-        [<EmitConstructor>] abstract Create: ?items: ResizeArray<'T> * ?isIncomplete: bool -> CompletionList<'T>
+        [<EmitConstructor>]
+        abstract Create: ?items: ResizeArray<'T> * ?isIncomplete: bool -> CompletionList<'T>
 
     /// <summary>How a <see cref="CompletionItemProvider">completion provider</see> was triggered</summary>
-    type [<RequireQualifiedAccess>] CompletionTriggerKind =
+    type CompletionTriggerKind =
         /// Completion was triggered normally.
         | Invoke = 0
         /// Completion was triggered by a trigger character.
@@ -3832,7 +4166,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// Contains additional information about the context in which
     /// <see cref="CompletionItemProvider.provideCompletionItems">completion provider</see> is triggered.
     /// </summary>
-    type [<AllowNullLiteral>] CompletionContext =
+    [<AllowNullLiteral>]
+    type CompletionContext =
         /// How the completion was triggered.
         abstract triggerKind: CompletionTriggerKind
         /// <summary>
@@ -3857,8 +4192,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// Providers are asked for completions either explicitly by a user gesture or -depending on the configuration-
     /// implicitly when typing words or trigger characters.
     /// </summary>
-    type CompletionItemProvider =
-        CompletionItemProvider<CompletionItem>
+    type CompletionItemProvider = CompletionItemProvider<CompletionItem>
 
     /// <summary>
     /// The completion item provider interface defines the contract between extensions and
@@ -3873,7 +4207,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// Providers are asked for completions either explicitly by a user gesture or -depending on the configuration-
     /// implicitly when typing words or trigger characters.
     /// </summary>
-    type [<AllowNullLiteral>] CompletionItemProvider<'T when 'T :> CompletionItem> =
+    [<AllowNullLiteral>]
+    type CompletionItemProvider<'T when 'T :> CompletionItem> =
         /// <summary>Provide completion items for the given position and document.</summary>
         /// <param name="document">The document in which the command was invoked.</param>
         /// <param name="position">The position at which the command was invoked.</param>
@@ -3883,7 +4218,10 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// An array of completions, a <see cref="CompletionList">completion list</see>, or a thenable that resolves to either.
         /// The lack of a result can be signaled by returning <c>undefined</c>, <c>null</c>, or an empty array.
         /// </returns>
-        abstract provideCompletionItems: document: TextDocument * position: Position * token: CancellationToken * context: CompletionContext -> ProviderResult<U2<ResizeArray<'T>, CompletionList<'T>>>
+        abstract provideCompletionItems:
+            document: TextDocument * position: Position * token: CancellationToken * context: CompletionContext ->
+                ProviderResult<U2<ResizeArray<'T>, CompletionList<'T>>>
+
         /// <summary>
         /// Given a completion item fill in more data, like <see cref="CompletionItem.documentation">doc-comment</see>
         /// or <see cref="CompletionItem.detail">details</see>.
@@ -3908,7 +4246,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// A document link is a range in a text document that links to an internal or external resource, like another
     /// text document or a web site.
-    type [<AllowNullLiteral>] DocumentLink =
+    [<AllowNullLiteral>]
+    type DocumentLink =
         /// The range this link applies to.
         abstract range: Range with get, set
         /// The uri this link points to.
@@ -3924,20 +4263,22 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// A document link is a range in a text document that links to an internal or external resource, like another
     /// text document or a web site.
-    type [<AllowNullLiteral>] DocumentLinkStatic =
+    [<AllowNullLiteral>]
+    type DocumentLinkStatic =
         /// <summary>Creates a new document link.</summary>
         /// <param name="range">The range the document link applies to. Must not be empty.</param>
         /// <param name="target">The uri the document link points to.</param>
-        [<EmitConstructor>] abstract Create: range: Range * ?target: Uri -> DocumentLink
+        [<EmitConstructor>]
+        abstract Create: range: Range * ?target: Uri -> DocumentLink
 
     /// The document link provider defines the contract between extensions and feature of showing
     /// links in the editor.
-    type DocumentLinkProvider =
-        DocumentLinkProvider<DocumentLink>
+    type DocumentLinkProvider = DocumentLinkProvider<DocumentLink>
 
     /// The document link provider defines the contract between extensions and feature of showing
     /// links in the editor.
-    type [<AllowNullLiteral>] DocumentLinkProvider<'T when 'T :> DocumentLink> =
+    [<AllowNullLiteral>]
+    type DocumentLinkProvider<'T when 'T :> DocumentLink> =
         /// <summary>
         /// Provide links for the given document. Note that the editor ships with a default provider that detects
         /// <c>http(s)</c> and <c>file</c> links.
@@ -3948,7 +4289,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// An array of <see cref="DocumentLink">document links</see> or a thenable that resolves to such. The lack of a result
         /// can be signaled by returning <c>undefined</c>, <c>null</c>, or an empty array.
         /// </returns>
-        abstract provideDocumentLinks: document: TextDocument * token: CancellationToken -> ProviderResult<ResizeArray<'T>>
+        abstract provideDocumentLinks:
+            document: TextDocument * token: CancellationToken -> ProviderResult<ResizeArray<'T>>
+
         /// <summary>
         /// Given a link fill in its <see cref="DocumentLink.target">target</see>. This method is called when an incomplete
         /// link is selected in the UI. Providers can implement this method and return incomplete links
@@ -3960,7 +4303,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract resolveDocumentLink: link: 'T * token: CancellationToken -> ProviderResult<'T>
 
     /// Represents a color in RGBA space.
-    type [<AllowNullLiteral>] Color =
+    [<AllowNullLiteral>]
+    type Color =
         /// The red component of this color in the range [0-1].
         abstract red: float
         /// The green component of this color in the range [0-1].
@@ -3971,27 +4315,32 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract alpha: float
 
     /// Represents a color in RGBA space.
-    type [<AllowNullLiteral>] ColorStatic =
+    [<AllowNullLiteral>]
+    type ColorStatic =
         /// <summary>Creates a new color instance.</summary>
         /// <param name="red">The red component.</param>
         /// <param name="green">The green component.</param>
         /// <param name="blue">The blue component.</param>
         /// <param name="alpha">The alpha component.</param>
-        [<EmitConstructor>] abstract Create: red: float * green: float * blue: float * alpha: float -> Color
+        [<EmitConstructor>]
+        abstract Create: red: float * green: float * blue: float * alpha: float -> Color
 
     /// Represents a color range from a document.
-    type [<AllowNullLiteral>] ColorInformation =
+    [<AllowNullLiteral>]
+    type ColorInformation =
         /// The range in the document where this color appears.
         abstract range: Range with get, set
         /// The actual color value for this color range.
         abstract color: Color with get, set
 
     /// Represents a color range from a document.
-    type [<AllowNullLiteral>] ColorInformationStatic =
+    [<AllowNullLiteral>]
+    type ColorInformationStatic =
         /// <summary>Creates a new color range.</summary>
         /// <param name="range">The range the color appears in. Must not be empty.</param>
         /// <param name="color">The value of the color.</param>
-        [<EmitConstructor>] abstract Create: range: Range * color: Color -> ColorInformation
+        [<EmitConstructor>]
+        abstract Create: range: Range * color: Color -> ColorInformation
 
     /// <summary>
     /// A color presentation object describes how a {@linkcode Color} should be represented as text and what
@@ -4001,7 +4350,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// the constant <c>Red</c>, the hex-value <c>#ff0000</c>, or in rgba and hsla forms. In csharp other representations
     /// apply, e.g. <c>System.Drawing.Color.Red</c>.
     /// </summary>
-    type [<AllowNullLiteral>] ColorPresentation =
+    [<AllowNullLiteral>]
+    type ColorPresentation =
         /// The label of this color presentation. It will be shown on the color
         /// picker header. By default this is also the text that is inserted when selecting
         /// this color presentation.
@@ -4026,14 +4376,17 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// the constant <c>Red</c>, the hex-value <c>#ff0000</c>, or in rgba and hsla forms. In csharp other representations
     /// apply, e.g. <c>System.Drawing.Color.Red</c>.
     /// </summary>
-    type [<AllowNullLiteral>] ColorPresentationStatic =
+    [<AllowNullLiteral>]
+    type ColorPresentationStatic =
         /// <summary>Creates a new color presentation.</summary>
         /// <param name="label">The label of this color presentation.</param>
-        [<EmitConstructor>] abstract Create: label: string -> ColorPresentation
+        [<EmitConstructor>]
+        abstract Create: label: string -> ColorPresentation
 
     /// The document color provider defines the contract between extensions and feature of
     /// picking and modifying colors in the editor.
-    type [<AllowNullLiteral>] DocumentColorProvider =
+    [<AllowNullLiteral>]
+    type DocumentColorProvider =
         /// <summary>Provide colors for the given document.</summary>
         /// <param name="document">The document in which the command was invoked.</param>
         /// <param name="token">A cancellation token.</param>
@@ -4041,7 +4394,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// An array of <see cref="ColorInformation">color information</see> or a thenable that resolves to such. The lack of a result
         /// can be signaled by returning <c>undefined</c>, <c>null</c>, or an empty array.
         /// </returns>
-        abstract provideDocumentColors: document: TextDocument * token: CancellationToken -> ProviderResult<ResizeArray<ColorInformation>>
+        abstract provideDocumentColors:
+            document: TextDocument * token: CancellationToken -> ProviderResult<ResizeArray<ColorInformation>>
+
         /// <summary>Provide <see cref="ColorPresentation">representations</see> for a color.</summary>
         /// <param name="color">The color to show and insert.</param>
         /// <param name="context">A context object with additional information</param>
@@ -4050,20 +4405,29 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// An array of color presentations or a thenable that resolves to such. The lack of a result
         /// can be signaled by returning <c>undefined</c>, <c>null</c>, or an empty array.
         /// </returns>
-        abstract provideColorPresentations: color: Color * context: {| document: TextDocument; range: Range |} * token: CancellationToken -> ProviderResult<ResizeArray<ColorPresentation>>
+        abstract provideColorPresentations:
+            color: Color *
+            context:
+                {|
+                    document: TextDocument
+                    range: Range
+                |} *
+            token: CancellationToken ->
+                ProviderResult<ResizeArray<ColorPresentation>>
 
     /// Inlay hint kinds.
     ///
     /// The kind of an inline hint defines its appearance, e.g the corresponding foreground and background colors are being
     /// used.
-    type [<RequireQualifiedAccess>] InlayHintKind =
+    type InlayHintKind =
         /// An inlay hint that for a type annotation.
         | Type = 1
         /// An inlay hint that is for a parameter.
         | Parameter = 2
 
     /// An inlay hint label part allows for interactive and composite labels of inlay hints.
-    type [<AllowNullLiteral>] InlayHintLabelPart =
+    [<AllowNullLiteral>]
+    type InlayHintLabelPart =
         /// The value of this label part.
         abstract value: string with get, set
         /// <summary>
@@ -4098,13 +4462,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract command: Command option with get, set
 
     /// An inlay hint label part allows for interactive and composite labels of inlay hints.
-    type [<AllowNullLiteral>] InlayHintLabelPartStatic =
+    [<AllowNullLiteral>]
+    type InlayHintLabelPartStatic =
         /// <summary>Creates a new inlay hint label part.</summary>
         /// <param name="value">The value of the part.</param>
-        [<EmitConstructor>] abstract Create: value: string -> InlayHintLabelPart
+        [<EmitConstructor>]
+        abstract Create: value: string -> InlayHintLabelPart
 
     /// Inlay hint information.
-    type [<AllowNullLiteral>] InlayHint =
+    [<AllowNullLiteral>]
+    type InlayHint =
         /// The position of this hint.
         abstract position: Position with get, set
         /// <summary>
@@ -4143,23 +4510,27 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract paddingRight: bool option with get, set
 
     /// Inlay hint information.
-    type [<AllowNullLiteral>] InlayHintStatic =
+    [<AllowNullLiteral>]
+    type InlayHintStatic =
         /// <summary>Creates a new inlay hint.</summary>
         /// <param name="position">The position of the hint.</param>
         /// <param name="label">The label of the hint.</param>
         /// <param name="kind">The <see cref="InlayHintKind">kind</see> of the hint.</param>
-        [<EmitConstructor>] abstract Create: position: Position * label: U2<string, ResizeArray<InlayHintLabelPart>> * ?kind: InlayHintKind -> InlayHint
+        [<EmitConstructor>]
+        abstract Create:
+            position: Position * label: U2<string, ResizeArray<InlayHintLabelPart>> * ?kind: InlayHintKind -> InlayHint
 
     /// The inlay hints provider interface defines the contract between extensions and
     /// the inlay hints feature.
-    type InlayHintsProvider =
-        InlayHintsProvider<InlayHint>
+    type InlayHintsProvider = InlayHintsProvider<InlayHint>
 
     /// The inlay hints provider interface defines the contract between extensions and
     /// the inlay hints feature.
-    type [<AllowNullLiteral>] InlayHintsProvider<'T when 'T :> InlayHint> =
+    [<AllowNullLiteral>]
+    type InlayHintsProvider<'T when 'T :> InlayHint> =
         /// An optional event to signal that inlay hints from this provider have changed.
         abstract onDidChangeInlayHints: Event<unit> option with get, set
+
         /// <summary>
         /// Provide inlay hints for the given range and document.
         ///
@@ -4169,7 +4540,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="range">The range for which inlay hints should be computed.</param>
         /// <param name="token">A cancellation token.</param>
         /// <returns>An array of inlay hints or a thenable that resolves to such.</returns>
-        abstract provideInlayHints: document: TextDocument * range: Range * token: CancellationToken -> ProviderResult<ResizeArray<'T>>
+        abstract provideInlayHints:
+            document: TextDocument * range: Range * token: CancellationToken -> ProviderResult<ResizeArray<'T>>
+
         /// <summary>
         /// Given an inlay hint fill in <see cref="InlayHint.tooltip">tooltip</see>, <see cref="InlayHint.textEdits">text edits</see>,
         /// or complete label <see cref="InlayHintLabelPart">parts</see>.
@@ -4183,7 +4556,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// A line based folding range. To be valid, start and end line must be bigger than zero and smaller than the number of lines in the document.
     /// Invalid ranges will be ignored.
-    type [<AllowNullLiteral>] FoldingRange =
+    [<AllowNullLiteral>]
+    type FoldingRange =
         /// The zero-based start line of the range to fold. The folded area starts after the line's last character.
         /// To be valid, the end must be zero or larger and smaller than the number of lines in the document.
         abstract start: float with get, set
@@ -4201,12 +4575,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// A line based folding range. To be valid, start and end line must be bigger than zero and smaller than the number of lines in the document.
     /// Invalid ranges will be ignored.
-    type [<AllowNullLiteral>] FoldingRangeStatic =
+    [<AllowNullLiteral>]
+    type FoldingRangeStatic =
         /// <summary>Creates a new folding range.</summary>
         /// <param name="start">The start line of the folded range.</param>
         /// <param name="end">The end line of the folded range.</param>
         /// <param name="kind">The kind of the folding range.</param>
-        [<EmitConstructor>] abstract Create: start: float * ``end``: float * ?kind: FoldingRangeKind -> FoldingRange
+        [<EmitConstructor>]
+        abstract Create: start: float * ``end``: float * ?kind: FoldingRangeKind -> FoldingRange
 
     /// <summary>
     /// An enumeration of specific folding range kinds. The kind is an optional field of a <see cref="FoldingRange" />
@@ -4214,7 +4590,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// <c>Fold all comments</c> or <c>Fold all regions</c>.
     /// If the kind is not set on the range, the range originated from a syntax element other than comments, imports or region markers.
     /// </summary>
-    type [<RequireQualifiedAccess>] FoldingRangeKind =
+    type FoldingRangeKind =
         /// Kind for folding range representing a comment.
         | Comment = 1
         /// Kind for folding range representing a import.
@@ -4223,16 +4599,18 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         | Region = 3
 
     /// Folding context (for future use)
-    type [<AllowNullLiteral>] FoldingContext =
-        interface end
+    [<AllowNullLiteral>]
+    type FoldingContext = interface end
 
     /// <summary>
     /// The folding range provider interface defines the contract between extensions and
     /// <see href="https://code.visualstudio.com/docs/editor/codebasics#_folding">Folding</see> in the editor.
     /// </summary>
-    type [<AllowNullLiteral>] FoldingRangeProvider =
+    [<AllowNullLiteral>]
+    type FoldingRangeProvider =
         /// An optional event to signal that the folding ranges from this provider have changed.
         abstract onDidChangeFoldingRanges: Event<unit> option with get, set
+
         /// <summary>
         /// Returns a list of folding ranges or null and undefined if the provider
         /// does not want to participate or was cancelled.
@@ -4240,11 +4618,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="document">The document in which the command was invoked.</param>
         /// <param name="context">Additional context information (for future use)</param>
         /// <param name="token">A cancellation token.</param>
-        abstract provideFoldingRanges: document: TextDocument * context: FoldingContext * token: CancellationToken -> ProviderResult<ResizeArray<FoldingRange>>
+        abstract provideFoldingRanges:
+            document: TextDocument * context: FoldingContext * token: CancellationToken ->
+                ProviderResult<ResizeArray<FoldingRange>>
 
     /// A selection range represents a part of a selection hierarchy. A selection range
     /// may have a parent selection range that contains it.
-    type [<AllowNullLiteral>] SelectionRange =
+    [<AllowNullLiteral>]
+    type SelectionRange =
         /// <summary>The <see cref="Range" /> of this selection range.</summary>
         abstract range: Range with get, set
         /// The parent selection range containing this range.
@@ -4252,13 +4633,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// A selection range represents a part of a selection hierarchy. A selection range
     /// may have a parent selection range that contains it.
-    type [<AllowNullLiteral>] SelectionRangeStatic =
+    [<AllowNullLiteral>]
+    type SelectionRangeStatic =
         /// <summary>Creates a new selection range.</summary>
         /// <param name="range">The range of the selection range.</param>
         /// <param name="parent">The parent of the selection range.</param>
-        [<EmitConstructor>] abstract Create: range: Range * ?parent: SelectionRange -> SelectionRange
+        [<EmitConstructor>]
+        abstract Create: range: Range * ?parent: SelectionRange -> SelectionRange
 
-    type [<AllowNullLiteral>] SelectionRangeProvider =
+    [<AllowNullLiteral>]
+    type SelectionRangeProvider =
         /// <summary>
         /// Provide selection ranges for the given positions.
         ///
@@ -4273,11 +4657,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// Selection ranges or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c> or <c>null</c>.
         /// </returns>
-        abstract provideSelectionRanges: document: TextDocument * positions: ResizeArray<Position> * token: CancellationToken -> ProviderResult<ResizeArray<SelectionRange>>
+        abstract provideSelectionRanges:
+            document: TextDocument * positions: ResizeArray<Position> * token: CancellationToken ->
+                ProviderResult<ResizeArray<SelectionRange>>
 
     /// Represents programming constructs like functions or constructors in the context
     /// of call hierarchy.
-    type [<AllowNullLiteral>] CallHierarchyItem =
+    [<AllowNullLiteral>]
+    type CallHierarchyItem =
         /// The name of this item.
         abstract name: string with get, set
         /// The kind of this item.
@@ -4296,12 +4683,17 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// Represents programming constructs like functions or constructors in the context
     /// of call hierarchy.
-    type [<AllowNullLiteral>] CallHierarchyItemStatic =
+    [<AllowNullLiteral>]
+    type CallHierarchyItemStatic =
         /// Creates a new call hierarchy item.
-        [<EmitConstructor>] abstract Create: kind: SymbolKind * name: string * detail: string * uri: Uri * range: Range * selectionRange: Range -> CallHierarchyItem
+        [<EmitConstructor>]
+        abstract Create:
+            kind: SymbolKind * name: string * detail: string * uri: Uri * range: Range * selectionRange: Range ->
+                CallHierarchyItem
 
     /// Represents an incoming call, e.g. a caller of a method or constructor.
-    type [<AllowNullLiteral>] CallHierarchyIncomingCall =
+    [<AllowNullLiteral>]
+    type CallHierarchyIncomingCall =
         /// The item that makes the call.
         abstract from: CallHierarchyItem with get, set
         /// The range at which at which the calls appears. This is relative to the caller
@@ -4309,14 +4701,17 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract fromRanges: ResizeArray<Range> with get, set
 
     /// Represents an incoming call, e.g. a caller of a method or constructor.
-    type [<AllowNullLiteral>] CallHierarchyIncomingCallStatic =
+    [<AllowNullLiteral>]
+    type CallHierarchyIncomingCallStatic =
         /// <summary>Create a new call object.</summary>
         /// <param name="item">The item making the call.</param>
         /// <param name="fromRanges">The ranges at which the calls appear.</param>
-        [<EmitConstructor>] abstract Create: item: CallHierarchyItem * fromRanges: ResizeArray<Range> -> CallHierarchyIncomingCall
+        [<EmitConstructor>]
+        abstract Create: item: CallHierarchyItem * fromRanges: ResizeArray<Range> -> CallHierarchyIncomingCall
 
     /// Represents an outgoing call, e.g. calling a getter from a method or a method from a constructor etc.
-    type [<AllowNullLiteral>] CallHierarchyOutgoingCall =
+    [<AllowNullLiteral>]
+    type CallHierarchyOutgoingCall =
         /// The item that is called.
         abstract ``to``: CallHierarchyItem with get, set
         /// The range at which this item is called. This is the range relative to the caller, e.g the item
@@ -4325,16 +4720,19 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract fromRanges: ResizeArray<Range> with get, set
 
     /// Represents an outgoing call, e.g. calling a getter from a method or a method from a constructor etc.
-    type [<AllowNullLiteral>] CallHierarchyOutgoingCallStatic =
+    [<AllowNullLiteral>]
+    type CallHierarchyOutgoingCallStatic =
         /// <summary>Create a new call object.</summary>
         /// <param name="item">The item being called</param>
         /// <param name="fromRanges">The ranges at which the calls appear.</param>
-        [<EmitConstructor>] abstract Create: item: CallHierarchyItem * fromRanges: ResizeArray<Range> -> CallHierarchyOutgoingCall
+        [<EmitConstructor>]
+        abstract Create: item: CallHierarchyItem * fromRanges: ResizeArray<Range> -> CallHierarchyOutgoingCall
 
     /// The call hierarchy provider interface describes the contract between extensions
     /// and the call hierarchy feature which allows to browse calls and caller of function,
     /// methods, constructor etc.
-    type [<AllowNullLiteral>] CallHierarchyProvider =
+    [<AllowNullLiteral>]
+    type CallHierarchyProvider =
         /// <summary>
         /// Bootstraps call hierarchy by returning the item that is denoted by the given document
         /// and position. This item will be used as entry into the call graph. Providers should
@@ -4347,7 +4745,10 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// One or multiple call hierarchy items or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c>, <c>null</c>, or an empty array.
         /// </returns>
-        abstract prepareCallHierarchy: document: TextDocument * position: Position * token: CancellationToken -> ProviderResult<U2<CallHierarchyItem, ResizeArray<CallHierarchyItem>>>
+        abstract prepareCallHierarchy:
+            document: TextDocument * position: Position * token: CancellationToken ->
+                ProviderResult<U2<CallHierarchyItem, ResizeArray<CallHierarchyItem>>>
+
         /// <summary>
         /// Provide all incoming calls for an item, e.g all callers for a method. In graph terms this describes directed
         /// and annotated edges inside the call graph, e.g the given item is the starting node and the result is the nodes
@@ -4359,7 +4760,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// A set of incoming calls or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c> or <c>null</c>.
         /// </returns>
-        abstract provideCallHierarchyIncomingCalls: item: CallHierarchyItem * token: CancellationToken -> ProviderResult<ResizeArray<CallHierarchyIncomingCall>>
+        abstract provideCallHierarchyIncomingCalls:
+            item: CallHierarchyItem * token: CancellationToken -> ProviderResult<ResizeArray<CallHierarchyIncomingCall>>
+
         /// <summary>
         /// Provide all outgoing calls for an item, e.g call calls to functions, methods, or constructors from the given item. In
         /// graph terms this describes directed and annotated edges inside the call graph, e.g the given item is the starting
@@ -4371,10 +4774,12 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// A set of outgoing calls or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c> or <c>null</c>.
         /// </returns>
-        abstract provideCallHierarchyOutgoingCalls: item: CallHierarchyItem * token: CancellationToken -> ProviderResult<ResizeArray<CallHierarchyOutgoingCall>>
+        abstract provideCallHierarchyOutgoingCalls:
+            item: CallHierarchyItem * token: CancellationToken -> ProviderResult<ResizeArray<CallHierarchyOutgoingCall>>
 
     /// Represents an item of a type hierarchy, like a class or an interface.
-    type [<AllowNullLiteral>] TypeHierarchyItem =
+    [<AllowNullLiteral>]
+    type TypeHierarchyItem =
         /// The name of this item.
         abstract name: string with get, set
         /// The kind of this item.
@@ -4395,7 +4800,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract selectionRange: Range with get, set
 
     /// Represents an item of a type hierarchy, like a class or an interface.
-    type [<AllowNullLiteral>] TypeHierarchyItemStatic =
+    [<AllowNullLiteral>]
+    type TypeHierarchyItemStatic =
         /// <summary>Creates a new type hierarchy item.</summary>
         /// <param name="kind">The kind of the item.</param>
         /// <param name="name">The name of the item.</param>
@@ -4403,11 +4809,15 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="uri">The Uri of the item.</param>
         /// <param name="range">The whole range of the item.</param>
         /// <param name="selectionRange">The selection range of the item.</param>
-        [<EmitConstructor>] abstract Create: kind: SymbolKind * name: string * detail: string * uri: Uri * range: Range * selectionRange: Range -> TypeHierarchyItem
+        [<EmitConstructor>]
+        abstract Create:
+            kind: SymbolKind * name: string * detail: string * uri: Uri * range: Range * selectionRange: Range ->
+                TypeHierarchyItem
 
     /// The type hierarchy provider interface describes the contract between extensions
     /// and the type hierarchy feature.
-    type [<AllowNullLiteral>] TypeHierarchyProvider =
+    [<AllowNullLiteral>]
+    type TypeHierarchyProvider =
         /// <summary>
         /// Bootstraps type hierarchy by returning the item that is denoted by the given document
         /// and position. This item will be used as entry into the type graph. Providers should
@@ -4420,7 +4830,10 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// One or multiple type hierarchy items or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c>, <c>null</c>, or an empty array.
         /// </returns>
-        abstract prepareTypeHierarchy: document: TextDocument * position: Position * token: CancellationToken -> ProviderResult<U2<TypeHierarchyItem, ResizeArray<TypeHierarchyItem>>>
+        abstract prepareTypeHierarchy:
+            document: TextDocument * position: Position * token: CancellationToken ->
+                ProviderResult<U2<TypeHierarchyItem, ResizeArray<TypeHierarchyItem>>>
+
         /// <summary>
         /// Provide all supertypes for an item, e.g all types from which a type is derived/inherited. In graph terms this describes directed
         /// and annotated edges inside the type graph, e.g the given item is the starting node and the result is the nodes
@@ -4432,7 +4845,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// A set of direct supertypes or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c> or <c>null</c>.
         /// </returns>
-        abstract provideTypeHierarchySupertypes: item: TypeHierarchyItem * token: CancellationToken -> ProviderResult<ResizeArray<TypeHierarchyItem>>
+        abstract provideTypeHierarchySupertypes:
+            item: TypeHierarchyItem * token: CancellationToken -> ProviderResult<ResizeArray<TypeHierarchyItem>>
+
         /// <summary>
         /// Provide all subtypes for an item, e.g all types which are derived/inherited from the given item. In
         /// graph terms this describes directed and annotated edges inside the type graph, e.g the given item is the starting
@@ -4444,10 +4859,12 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// A set of direct subtypes or a thenable that resolves to such. The lack of a result can be
         /// signaled by returning <c>undefined</c> or <c>null</c>.
         /// </returns>
-        abstract provideTypeHierarchySubtypes: item: TypeHierarchyItem * token: CancellationToken -> ProviderResult<ResizeArray<TypeHierarchyItem>>
+        abstract provideTypeHierarchySubtypes:
+            item: TypeHierarchyItem * token: CancellationToken -> ProviderResult<ResizeArray<TypeHierarchyItem>>
 
     /// Represents a list of ranges that can be edited together along with a word pattern to describe valid range contents.
-    type [<AllowNullLiteral>] LinkedEditingRanges =
+    [<AllowNullLiteral>]
+    type LinkedEditingRanges =
         /// A list of ranges that can be edited together. The ranges must have
         /// identical length and text content. The ranges cannot overlap.
         abstract ranges: ResizeArray<Range>
@@ -4456,15 +4873,18 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract wordPattern: RegExp option
 
     /// Represents a list of ranges that can be edited together along with a word pattern to describe valid range contents.
-    type [<AllowNullLiteral>] LinkedEditingRangesStatic =
+    [<AllowNullLiteral>]
+    type LinkedEditingRangesStatic =
         /// <summary>Create a new linked editing ranges object.</summary>
         /// <param name="ranges">A list of ranges that can be edited together</param>
         /// <param name="wordPattern">An optional word pattern that describes valid contents for the given ranges</param>
-        [<EmitConstructor>] abstract Create: ranges: ResizeArray<Range> * ?wordPattern: RegExp -> LinkedEditingRanges
+        [<EmitConstructor>]
+        abstract Create: ranges: ResizeArray<Range> * ?wordPattern: RegExp -> LinkedEditingRanges
 
     /// The linked editing range provider interface defines the contract between extensions and
     /// the linked editing feature.
-    type [<AllowNullLiteral>] LinkedEditingRangeProvider =
+    [<AllowNullLiteral>]
+    type LinkedEditingRangeProvider =
         /// <summary>
         /// For a given position in a document, returns the range of the symbol at the position and all ranges
         /// that have the same content. A change to one of the ranges can be applied to all other ranges if the new content
@@ -4475,22 +4895,25 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="position">The position at which the provider was invoked.</param>
         /// <param name="token">A cancellation token.</param>
         /// <returns>A list of ranges that can be edited together</returns>
-        abstract provideLinkedEditingRanges: document: TextDocument * position: Position * token: CancellationToken -> ProviderResult<LinkedEditingRanges>
+        abstract provideLinkedEditingRanges:
+            document: TextDocument * position: Position * token: CancellationToken ->
+                ProviderResult<LinkedEditingRanges>
 
     /// A tuple of two characters, like a pair of
     /// opening and closing brackets.
-    type CharacterPair =
-        string * string
+    type CharacterPair = string * string
 
     /// Describes how comments for a language work.
-    type [<AllowNullLiteral>] CommentRule =
+    [<AllowNullLiteral>]
+    type CommentRule =
         /// <summary>The line comment token, like <c>// this is a comment</c></summary>
         abstract lineComment: string option with get, set
         /// <summary>The block comment character pair, like <c>/* block comment *&amp;#47;</c></summary>
         abstract blockComment: CharacterPair option with get, set
 
     /// Describes indentation rules for a language.
-    type [<AllowNullLiteral>] IndentationRule =
+    [<AllowNullLiteral>]
+    type IndentationRule =
         /// If a line matches this pattern, then all the lines after it should be unindented once (until another rule matches).
         abstract decreaseIndentPattern: RegExp with get, set
         /// If a line matches this pattern, then all the lines after it should be indented once (until another rule matches).
@@ -4501,7 +4924,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract unIndentedLinePattern: RegExp option with get, set
 
     /// Describes what to do with the indentation when pressing Enter.
-    type [<RequireQualifiedAccess>] IndentAction =
+    type IndentAction =
         /// Insert new line and copy the previous line's indentation.
         | None = 0
         /// Insert new line and indent once (relative to the previous line's indentation).
@@ -4514,7 +4937,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         | Outdent = 3
 
     /// Describes what to do when pressing Enter.
-    type [<AllowNullLiteral>] EnterAction =
+    [<AllowNullLiteral>]
+    type EnterAction =
         /// Describe what to do with the indentation.
         abstract indentAction: IndentAction with get, set
         /// Describes text to be appended after the new line and after the indentation.
@@ -4523,7 +4947,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract removeText: float option with get, set
 
     /// Describes a rule to be evaluated when pressing Enter.
-    type [<AllowNullLiteral>] OnEnterRule =
+    [<AllowNullLiteral>]
+    type OnEnterRule =
         /// This rule will only execute if the text before the cursor matches this regular expression.
         abstract beforeText: RegExp with get, set
         /// This rule will only execute if the text after the cursor matches this regular expression.
@@ -4535,7 +4960,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// The language configuration interfaces defines the contract between extensions
     /// and various editor features, like automatic bracket insertion, automatic indentation etc.
-    type [<AllowNullLiteral>] LanguageConfiguration =
+    [<AllowNullLiteral>]
+    type LanguageConfiguration =
         /// The language's comment settings.
         abstract comments: CommentRule option with get, set
         /// The language's brackets.
@@ -4551,15 +4977,37 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract indentationRules: IndentationRule option with get, set
         /// The language's rules to be evaluated when pressing Enter.
         abstract onEnterRules: ResizeArray<OnEnterRule> option with get, set
+
         /// **Deprecated** Do not use.
         [<Obsolete("Will be replaced by a better API soon.")>]
-        abstract __electricCharacterSupport: {| brackets: obj option; docComment: {| scope: string; ``open``: string; lineStart: string; close: string option |} option |} option with get, set
+        abstract __electricCharacterSupport:
+            {|
+                brackets: obj option
+                docComment:
+                    {|
+                        scope: string
+                        ``open``: string
+                        lineStart: string
+                        close: string option
+                    |} option
+            |} option with get, set
+
         /// **Deprecated** Do not use.
         [<Obsolete("Use the autoClosingPairs property in the language configuration file instead.")>]
-        abstract __characterPairSupport: {| autoClosingPairs: ResizeArray<{| ``open``: string; close: string; notIn: ResizeArray<string> option |}> |} option with get, set
+        abstract __characterPairSupport:
+            {|
+                autoClosingPairs:
+                    ResizeArray<
+                        {|
+                            ``open``: string
+                            close: string
+                            notIn: ResizeArray<string> option
+                        |}
+                     >
+            |} option with get, set
 
     /// The configuration target
-    type [<RequireQualifiedAccess>] ConfigurationTarget =
+    type ConfigurationTarget =
         /// Global configuration
         | Global = 1
         /// Workspace configuration
@@ -4630,7 +5078,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     ///
     /// Refer to <see href="https://code.visualstudio.com/docs/getstarted/settings">Settings</see> for more information.
     /// </summary>
-    type [<AllowNullLiteral>] WorkspaceConfiguration =
+    [<AllowNullLiteral>]
+    type WorkspaceConfiguration =
         /// <summary>Return a value from this configuration.</summary>
         /// <param name="section">Configuration name, supports _dotted_ names.</param>
         /// <returns>The value <c>section</c> denotes or <c>undefined</c>.</returns>
@@ -4658,6 +5107,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="section">Configuration name, supports _dotted_ names.</param>
         /// <returns>Information about a configuration setting or <c>undefined</c>.</returns>
         abstract inspect: section: string -> WorkspaceConfigurationInspect<'T> option
+
         /// <summary>
         /// Update a configuration value. The updated configuration values are persisted.
         ///
@@ -4692,13 +5142,21 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// - configuration to workspace folder when there is no workspace folder settings.
         /// - configuration to workspace folder when <see cref="WorkspaceConfiguration" /> is not scoped to a resource.
         /// </exception>
-        abstract update: section: string * value: obj option * ?configurationTarget: U2<ConfigurationTarget, bool> * ?overrideInLanguage: bool -> Thenable<unit>
+        abstract update:
+            section: string *
+            value: obj option *
+            ?configurationTarget: U2<ConfigurationTarget, bool> *
+            ?overrideInLanguage: bool ->
+                Thenable<unit>
+
         /// Readable dictionary that backs this configuration.
-        [<EmitIndexer>] abstract Item: key: string -> obj option
+        [<EmitIndexer>]
+        abstract Item: key: string -> obj option
 
     /// Represents a location inside a resource, such as a line
     /// inside a text file.
-    type [<AllowNullLiteral>] Location =
+    [<AllowNullLiteral>]
+    type Location =
         /// The resource identifier of this location.
         abstract uri: Uri with get, set
         /// The document range of this location.
@@ -4706,17 +5164,20 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// Represents a location inside a resource, such as a line
     /// inside a text file.
-    type [<AllowNullLiteral>] LocationStatic =
+    [<AllowNullLiteral>]
+    type LocationStatic =
         /// <summary>Creates a new location object.</summary>
         /// <param name="uri">The resource identifier.</param>
         /// <param name="rangeOrPosition">The range or position. Positions will be converted to an empty range.</param>
-        [<EmitConstructor>] abstract Create: uri: Uri * rangeOrPosition: U2<Range, Position> -> Location
+        [<EmitConstructor>]
+        abstract Create: uri: Uri * rangeOrPosition: U2<Range, Position> -> Location
 
     /// <summary>
     /// Represents the connection of two locations. Provides additional metadata over normal <see cref="Location">locations</see>,
     /// including an origin range.
     /// </summary>
-    type [<AllowNullLiteral>] LocationLink =
+    [<AllowNullLiteral>]
+    type LocationLink =
         /// Span of the origin of this link.
         ///
         /// Used as the underlined span for mouse definition hover. Defaults to the word range at
@@ -4730,12 +5191,13 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract targetSelectionRange: Range option with get, set
 
     /// The event that is fired when diagnostics change.
-    type [<AllowNullLiteral>] DiagnosticChangeEvent =
+    [<AllowNullLiteral>]
+    type DiagnosticChangeEvent =
         /// An array of resources for which diagnostics have changed.
         abstract uris: ResizeArray<Uri>
 
     /// Represents the severity of diagnostics.
-    type [<RequireQualifiedAccess>] DiagnosticSeverity =
+    type DiagnosticSeverity =
         /// Something not allowed by the rules of a language or other means.
         | Error = 0
         /// Something suspicious but allowed.
@@ -4749,7 +5211,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// Represents a related message and source code location for a diagnostic. This should be
     /// used to point to code locations that cause or related to a diagnostics, e.g. when duplicating
     /// a symbol in a scope.
-    type [<AllowNullLiteral>] DiagnosticRelatedInformation =
+    [<AllowNullLiteral>]
+    type DiagnosticRelatedInformation =
         /// The location of this related diagnostic information.
         abstract location: Location with get, set
         /// The message of this related diagnostic information.
@@ -4758,14 +5221,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// Represents a related message and source code location for a diagnostic. This should be
     /// used to point to code locations that cause or related to a diagnostics, e.g. when duplicating
     /// a symbol in a scope.
-    type [<AllowNullLiteral>] DiagnosticRelatedInformationStatic =
+    [<AllowNullLiteral>]
+    type DiagnosticRelatedInformationStatic =
         /// <summary>Creates a new related diagnostic information object.</summary>
         /// <param name="location">The location.</param>
         /// <param name="message">The message.</param>
-        [<EmitConstructor>] abstract Create: location: Location * message: string -> DiagnosticRelatedInformation
+        [<EmitConstructor>]
+        abstract Create: location: Location * message: string -> DiagnosticRelatedInformation
 
     /// Additional metadata about the type of a diagnostic.
-    type [<RequireQualifiedAccess>] DiagnosticTag =
+    type DiagnosticTag =
         /// <summary>
         /// Unused or unnecessary code.
         ///
@@ -4784,7 +5249,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// Represents a diagnostic, such as a compiler error or warning. Diagnostic objects
     /// are only valid in the scope of a file.
-    type [<AllowNullLiteral>] Diagnostic =
+    [<AllowNullLiteral>]
+    type Diagnostic =
         /// The range to which this diagnostic applies.
         abstract range: Range with get, set
         /// The human-readable message.
@@ -4794,11 +5260,21 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// A human-readable string describing the source of this
         /// diagnostic, e.g. 'typescript' or 'super lint'.
         abstract source: string option with get, set
+
         /// <summary>
         /// A code or identifier for this diagnostic.
         /// Should be used for later processing, e.g. when providing <see cref="CodeActionContext">code actions</see>.
         /// </summary>
-        abstract code: U3<string, float, {| value: U2<string, float>; target: Uri |}> option with get, set
+        abstract code:
+            U3<
+                string,
+                float,
+                {|
+                    value: U2<string, float>
+                    target: Uri
+                |}
+             > option with get, set
+
         /// An array of related diagnostic information, e.g. when symbol-names within
         /// a scope collide all definitions can be marked via this property.
         abstract relatedInformation: ResizeArray<DiagnosticRelatedInformation> option with get, set
@@ -4807,12 +5283,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// Represents a diagnostic, such as a compiler error or warning. Diagnostic objects
     /// are only valid in the scope of a file.
-    type [<AllowNullLiteral>] DiagnosticStatic =
+    [<AllowNullLiteral>]
+    type DiagnosticStatic =
         /// <summary>Creates a new diagnostic object.</summary>
         /// <param name="range">The range to which this diagnostic applies.</param>
         /// <param name="message">The human-readable message.</param>
         /// <param name="severity">The severity, default is <see cref="DiagnosticSeverity.Error">error</see>.</param>
-        [<EmitConstructor>] abstract Create: range: Range * message: string * ?severity: DiagnosticSeverity -> Diagnostic
+        [<EmitConstructor>]
+        abstract Create: range: Range * message: string * ?severity: DiagnosticSeverity -> Diagnostic
 
     /// <summary>
     /// A diagnostics collection is a container that manages a set of
@@ -4822,7 +5300,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// To get an instance of a <c>DiagnosticCollection</c> use
     /// <see cref="languages.createDiagnosticCollection">createDiagnosticCollection</see>.
     /// </summary>
-    type [<AllowNullLiteral>] DiagnosticCollection =
+    [<AllowNullLiteral>]
+    type DiagnosticCollection =
         /// <summary>
         /// The name of this diagnostic collection, for instance <c>typescript</c>. Every diagnostic
         /// from this collection will be associated with this name. Also, the task framework uses this
@@ -4857,10 +5336,13 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// as calling <c>#set(undefined)</c>;
         /// </summary>
         abstract clear: unit -> unit
+
         /// <summary>Iterate over each entry in this collection.</summary>
         /// <param name="callback">Function to execute for each entry.</param>
         /// <param name="thisArg">The <c>this</c> context used when invoking the handler function.</param>
-        abstract forEach: callback: (Uri -> ResizeArray<Diagnostic> -> DiagnosticCollection -> obj option) * ?thisArg: obj -> unit
+        abstract forEach:
+            callback: (Uri -> ResizeArray<Diagnostic> -> DiagnosticCollection -> obj option) * ?thisArg: obj -> unit
+
         /// <summary>
         /// Get the diagnostics for a given resource. *Note* that you cannot
         /// modify the diagnostics-array returned from this call.
@@ -4882,14 +5364,15 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract dispose: unit -> unit
 
     /// Represents the severity of a language status item.
-    type [<RequireQualifiedAccess>] LanguageStatusSeverity =
+    type LanguageStatusSeverity =
         | Information = 0
         | Warning = 1
         | Error = 2
 
     /// A language status item is the preferred way to present language status reports for the active text editors,
     /// such as selected linter or notifying about a configuration problem.
-    type [<AllowNullLiteral>] LanguageStatusItem =
+    [<AllowNullLiteral>]
+    type LanguageStatusItem =
         /// The identifier of this item.
         abstract id: string
         /// The short name of this item, like 'Java Language Status', etc.
@@ -4930,7 +5413,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// Denotes a location of an editor in the window. Editors can be arranged in a grid
     /// and each column represents one editor location in that grid by counting the editors
     /// in order of their appearance.
-    type [<RequireQualifiedAccess>] ViewColumn =
+    type ViewColumn =
         /// <summary>
         /// A *symbolic* editor column representing the currently active column. This value
         /// can be used when opening editors, but the *resolved* <see cref="TextEditor.viewColumn">viewColumn</see>-value
@@ -4968,7 +5451,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// To get an instance of an <c>OutputChannel</c> use
     /// <see cref="window.createOutputChannel">createOutputChannel</see>.
     /// </summary>
-    type [<AllowNullLiteral>] OutputChannel =
+    [<AllowNullLiteral>]
+    type OutputChannel =
         /// The human-readable name of this output channel.
         abstract name: string
         /// <summary>Append the given value to the channel.</summary>
@@ -4988,18 +5472,21 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <summary>Reveal this channel in the UI.</summary>
         /// <param name="preserveFocus">When <c>true</c> the channel will not take focus.</param>
         abstract show: ?preserveFocus: bool -> unit
+
         /// <summary>Reveal this channel in the UI.</summary>
         /// <param name="column">This argument is **deprecated** and will be ignored.</param>
         /// <param name="preserveFocus">When <c>true</c> the channel will not take focus.</param>
         [<Obsolete("Use the overload with just one parameter (`show(preserveFocus?: boolean): void`).")>]
         abstract show: ?column: ViewColumn * ?preserveFocus: bool -> unit
+
         /// Hide this channel from the UI.
         abstract hide: unit -> unit
         /// Dispose and free associated resources.
         abstract dispose: unit -> unit
 
     /// Accessibility information which controls screen reader behavior.
-    type [<AllowNullLiteral>] AccessibilityInformation =
+    [<AllowNullLiteral>]
+    type AccessibilityInformation =
         /// Label to be read out by a screen reader once the item has focus.
         abstract label: string
         /// <summary>
@@ -5011,7 +5498,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract role: string option
 
     /// Represents the alignment of status bar items.
-    type [<RequireQualifiedAccess>] StatusBarAlignment =
+    type StatusBarAlignment =
         /// Aligned to the left side.
         | Left = 1
         /// Aligned to the right side.
@@ -5019,7 +5506,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// A status bar item is a status bar contribution that can
     /// show text and icons and run a command on click.
-    type [<AllowNullLiteral>] StatusBarItem =
+    [<AllowNullLiteral>]
+    type StatusBarItem =
         /// <summary>
         /// The identifier of this item.
         ///
@@ -5084,7 +5572,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract dispose: unit -> unit
 
     /// Defines a generalized way of reporting progress updates.
-    type [<AllowNullLiteral>] Progress<'T> =
+    [<AllowNullLiteral>]
+    type Progress<'T> =
         /// <summary>Report a progress update.</summary>
         /// <param name="value">
         /// A progress item, like a message and/or an
@@ -5093,7 +5582,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract report: value: 'T -> unit
 
     /// An individual terminal instance within the integrated terminal.
-    type [<AllowNullLiteral>] Terminal =
+    [<AllowNullLiteral>]
+    type Terminal =
         /// The name of the terminal.
         abstract name: string
         /// The process ID of the shell process.
@@ -5136,7 +5626,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract dispose: unit -> unit
 
     /// The location of the terminal.
-    type [<RequireQualifiedAccess>] TerminalLocation =
+    type TerminalLocation =
         /// In the terminal view
         | Panel = 1
         /// In the editor area
@@ -5146,7 +5636,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// Assumes a <see cref="TerminalLocation" /> of editor and allows specifying a <see cref="ViewColumn" /> and
     /// <see cref="TerminalEditorLocationOptions.preserveFocus">preserveFocus </see> property
     /// </summary>
-    type [<AllowNullLiteral>] TerminalEditorLocationOptions =
+    [<AllowNullLiteral>]
+    type TerminalEditorLocationOptions =
         /// <summary>
         /// A view column in which the <see cref="Terminal">terminal</see> should be shown in the editor area.
         /// Use <see cref="ViewColumn.Active">active</see> to open in the active editor group, other values are
@@ -5159,13 +5650,15 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract preserveFocus: bool option with get, set
 
     /// <summary>Uses the parent <see cref="Terminal" />'s location for the terminal</summary>
-    type [<AllowNullLiteral>] TerminalSplitLocationOptions =
+    [<AllowNullLiteral>]
+    type TerminalSplitLocationOptions =
         /// The parent terminal to split this terminal beside. This works whether the parent terminal
         /// is in the panel or the editor area.
         abstract parentTerminal: Terminal with get, set
 
     /// <summary>Represents the state of a <see cref="Terminal" />.</summary>
-    type [<AllowNullLiteral>] TerminalState =
+    [<AllowNullLiteral>]
+    type TerminalState =
         /// <summary>
         /// Whether the <see cref="Terminal" /> has been interacted with. Interaction means that the
         /// terminal has sent data to the process which depending on the terminal's _mode_. By
@@ -5183,18 +5676,19 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract isInteractedWith: bool
 
     /// Provides information on a line in a terminal in order to provide links for it.
-    type [<AllowNullLiteral>] TerminalLinkContext =
+    [<AllowNullLiteral>]
+    type TerminalLinkContext =
         /// This is the text from the unwrapped line in the terminal.
         abstract line: string with get, set
         /// The terminal the link belongs to.
         abstract terminal: Terminal with get, set
 
     /// A provider that enables detection and handling of links within terminals.
-    type TerminalLinkProvider =
-        TerminalLinkProvider<TerminalLink>
+    type TerminalLinkProvider = TerminalLinkProvider<TerminalLink>
 
     /// A provider that enables detection and handling of links within terminals.
-    type [<AllowNullLiteral>] TerminalLinkProvider<'T when 'T :> TerminalLink> =
+    [<AllowNullLiteral>]
+    type TerminalLinkProvider<'T when 'T :> TerminalLink> =
         /// <summary>
         /// Provide terminal links for the given context. Note that this can be called multiple times
         /// even before previous calls resolve, make sure to not share global objects (eg. <c>RegExp</c>)
@@ -5203,13 +5697,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="context">Information about what links are being provided for.</param>
         /// <param name="token">A cancellation token.</param>
         /// <returns>A list of terminal links for the given line.</returns>
-        abstract provideTerminalLinks: context: TerminalLinkContext * token: CancellationToken -> ProviderResult<ResizeArray<'T>>
+        abstract provideTerminalLinks:
+            context: TerminalLinkContext * token: CancellationToken -> ProviderResult<ResizeArray<'T>>
+
         /// <summary>Handle an activated terminal link.</summary>
         /// <param name="link">The link to handle.</param>
         abstract handleTerminalLink: link: 'T -> ProviderResult<unit>
 
     /// A link on a terminal line.
-    type [<AllowNullLiteral>] TerminalLink =
+    [<AllowNullLiteral>]
+    type TerminalLink =
         /// <summary>The start index of the link on <see cref="TerminalLinkContext.line" />.</summary>
         abstract startIndex: float with get, set
         /// <summary>The length of the link on <see cref="TerminalLinkContext.line" />.</summary>
@@ -5224,7 +5721,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract tooltip: string option with get, set
 
     /// A link on a terminal line.
-    type [<AllowNullLiteral>] TerminalLinkStatic =
+    [<AllowNullLiteral>]
+    type TerminalLinkStatic =
         /// <summary>Creates a new terminal link.</summary>
         /// <param name="startIndex">The start index of the link on <see cref="TerminalLinkContext.line" />.</param>
         /// <param name="length">The length of the link on <see cref="TerminalLinkContext.line" />.</param>
@@ -5235,29 +5733,35 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// how to trigger the link, such as <c>{0} (ctrl + click)</c>. The specific instructions vary
         /// depending on OS, user settings, and localization.
         /// </param>
-        [<EmitConstructor>] abstract Create: startIndex: float * length: float * ?tooltip: string -> TerminalLink
+        [<EmitConstructor>]
+        abstract Create: startIndex: float * length: float * ?tooltip: string -> TerminalLink
 
     /// Provides a terminal profile for the contributed terminal profile when launched via the UI or
     /// command.
-    type [<AllowNullLiteral>] TerminalProfileProvider =
+    [<AllowNullLiteral>]
+    type TerminalProfileProvider =
         /// <summary>Provide the terminal profile.</summary>
         /// <param name="token">A cancellation token that indicates the result is no longer needed.</param>
         /// <returns>The terminal profile.</returns>
         abstract provideTerminalProfile: token: CancellationToken -> ProviderResult<TerminalProfile>
 
     /// A terminal profile defines how a terminal will be launched.
-    type [<AllowNullLiteral>] TerminalProfile =
+    [<AllowNullLiteral>]
+    type TerminalProfile =
         /// The options that the terminal will launch with.
         abstract options: U2<TerminalOptions, ExtensionTerminalOptions> with get, set
 
     /// A terminal profile defines how a terminal will be launched.
-    type [<AllowNullLiteral>] TerminalProfileStatic =
+    [<AllowNullLiteral>]
+    type TerminalProfileStatic =
         /// <summary>Creates a new terminal profile.</summary>
         /// <param name="options">The options that the terminal will launch with.</param>
-        [<EmitConstructor>] abstract Create: options: U2<TerminalOptions, ExtensionTerminalOptions> -> TerminalProfile
+        [<EmitConstructor>]
+        abstract Create: options: U2<TerminalOptions, ExtensionTerminalOptions> -> TerminalProfile
 
     /// A file decoration represents metadata that can be rendered with a file.
-    type [<AllowNullLiteral>] FileDecoration =
+    [<AllowNullLiteral>]
+    type FileDecoration =
         /// A very short string that represents this decoration.
         abstract badge: string option with get, set
         /// A human-readable tooltip for this decoration.
@@ -5269,16 +5773,19 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract propagate: bool option with get, set
 
     /// A file decoration represents metadata that can be rendered with a file.
-    type [<AllowNullLiteral>] FileDecorationStatic =
+    [<AllowNullLiteral>]
+    type FileDecorationStatic =
         /// <summary>Creates a new decoration.</summary>
         /// <param name="badge">A letter that represents the decoration.</param>
         /// <param name="tooltip">The tooltip of the decoration.</param>
         /// <param name="color">The color of the decoration.</param>
-        [<EmitConstructor>] abstract Create: ?badge: string * ?tooltip: string * ?color: ThemeColor -> FileDecoration
+        [<EmitConstructor>]
+        abstract Create: ?badge: string * ?tooltip: string * ?color: ThemeColor -> FileDecoration
 
     /// The decoration provider interfaces defines the contract between extensions and
     /// file decorations.
-    type [<AllowNullLiteral>] FileDecorationProvider =
+    [<AllowNullLiteral>]
+    type FileDecorationProvider =
         /// <summary>
         /// An optional event to signal that decorations for one or many files have changed.
         ///
@@ -5300,7 +5807,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// In a remote window the extension kind describes if an extension
     /// runs where the UI (window) runs or if an extension runs remotely.
-    type [<RequireQualifiedAccess>] ExtensionKind =
+    type ExtensionKind =
         /// Extension runs where the UI runs.
         | UI = 1
         /// Extension runs where the remote extension host runs.
@@ -5311,7 +5818,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     ///
     /// To get an instance of an <c>Extension</c> use <see cref="extensions.getExtension">getExtension</see>.
     /// </summary>
-    type [<AllowNullLiteral>] Extension<'T> =
+    [<AllowNullLiteral>]
+    type Extension<'T> =
         /// <summary>The canonical extension identifier in the form of: <c>publisher.name</c>.</summary>
         abstract id: string
         /// The uri of the directory containing the extension.
@@ -5346,7 +5854,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// The ExtensionMode is provided on the <c>ExtensionContext</c> and indicates the
     /// mode the specific extension is running in.
     /// </summary>
-    type [<RequireQualifiedAccess>] ExtensionMode =
+    type ExtensionMode =
         /// The extension is installed normally (for example, from the marketplace
         /// or VSIX) in the editor.
         | Production = 1
@@ -5368,7 +5876,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// An instance of an <c>ExtensionContext</c> is provided as the first
     /// parameter to the <c>activate</c>-call of an extension.
     /// </summary>
-    type [<AllowNullLiteral>] ExtensionContext =
+    [<AllowNullLiteral>]
+    type ExtensionContext =
         /// An array to which disposables can be added. When this
         /// extension is deactivated the disposables will be disposed.
         ///
@@ -5419,6 +5928,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// </summary>
         /// <seealso cref="{" />
         abstract storageUri: Uri option
+
         /// An absolute file path of a workspace specific directory in which the extension
         /// can store private state. The directory might not exist on disk and creation is
         /// up to the extension. However, the parent directory is guaranteed to be existent.
@@ -5427,6 +5937,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// {@linkcode ExtensionContext.globalState globalState} to store key value data.
         [<Obsolete("Use {@link ExtensionContext.storageUri storageUri} instead.")>]
         abstract storagePath: string option
+
         /// <summary>
         /// The uri of a directory in which the extension can store global state.
         /// The directory might not exist on disk and creation is
@@ -5436,6 +5947,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// </summary>
         /// <seealso cref="{" />
         abstract globalStorageUri: Uri
+
         /// An absolute file path in which the extension can store global state.
         /// The directory might not exist on disk and creation is
         /// up to the extension. However, the parent directory is guaranteed to be existent.
@@ -5443,6 +5955,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// Use {@linkcode ExtensionContext.globalState globalState} to store key value data.
         [<Obsolete("Use {@link ExtensionContext.globalStorageUri globalStorageUri} instead.")>]
         abstract globalStoragePath: string
+
         /// <summary>
         /// The uri of a directory in which the extension can create log files.
         /// The directory might not exist on disk and creation is up to the extension. However,
@@ -5450,11 +5963,13 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// </summary>
         /// <seealso cref="{" />
         abstract logUri: Uri
+
         /// An absolute file path of a directory in which the extension can create log files.
         /// The directory might not exist on disk and creation is up to the extension. However,
         /// the parent directory is guaranteed to be existent.
         [<Obsolete("Use {@link ExtensionContext.logUri logUri} instead.")>]
         abstract logPath: string
+
         /// <summary>
         /// The mode the extension is running in. This is specific to the current
         /// extension. One extension may be in <c>ExtensionMode.Development</c> while
@@ -5466,7 +5981,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// A memento represents a storage utility. It can store and retrieve
     /// values.
-    type [<AllowNullLiteral>] Memento =
+    [<AllowNullLiteral>]
+    type Memento =
         /// <summary>Returns the stored keys.</summary>
         /// <returns>The stored keys.</returns>
         abstract keys: unit -> ResizeArray<string>
@@ -5493,13 +6009,15 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract update: key: string * value: obj option -> Thenable<unit>
 
     /// The event data that is fired when a secret is added or removed.
-    type [<AllowNullLiteral>] SecretStorageChangeEvent =
+    [<AllowNullLiteral>]
+    type SecretStorageChangeEvent =
         /// The key of the secret that has changed.
         abstract key: string
 
     /// Represents a storage utility for secrets, information that is
     /// sensitive.
-    type [<AllowNullLiteral>] SecretStorage =
+    [<AllowNullLiteral>]
+    type SecretStorage =
         /// <summary>
         /// Retrieve a secret that was stored with key. Returns undefined if there
         /// is no password matching that key.
@@ -5518,19 +6036,20 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract onDidChange: Event<SecretStorageChangeEvent> with get, set
 
     /// Represents a color theme kind.
-    type [<RequireQualifiedAccess>] ColorThemeKind =
+    type ColorThemeKind =
         | Light = 1
         | Dark = 2
         | HighContrast = 3
         | HighContrastLight = 4
 
     /// Represents a color theme.
-    type [<AllowNullLiteral>] ColorTheme =
+    [<AllowNullLiteral>]
+    type ColorTheme =
         /// The kind of this color theme: light, dark, high contrast dark and high contrast light.
         abstract kind: ColorThemeKind
 
     /// Controls the behaviour of the terminal's visibility.
-    type [<RequireQualifiedAccess>] TaskRevealKind =
+    type TaskRevealKind =
         /// Always brings the terminal to front if the task is executed.
         | Always = 1
         /// Only brings the terminal to front if a problem is detected executing the task
@@ -5540,7 +6059,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         | Never = 3
 
     /// Controls how the task channel is used between tasks
-    type [<RequireQualifiedAccess>] TaskPanelKind =
+    type TaskPanelKind =
         /// Shares a panel with other tasks. This is the default.
         | Shared = 1
         /// Uses a dedicated panel for this tasks. The panel is not
@@ -5550,7 +6069,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         | New = 3
 
     /// Controls how the task is presented in the UI.
-    type [<AllowNullLiteral>] TaskPresentationOptions =
+    [<AllowNullLiteral>]
+    type TaskPresentationOptions =
         /// <summary>
         /// Controls whether the task output is reveal in the user interface.
         /// Defaults to <c>RevealKind.Always</c>.
@@ -5574,7 +6094,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// A grouping for tasks. The editor by default supports the
     /// 'Clean', 'Build', 'RebuildAll' and 'Test' group.
-    type [<AllowNullLiteral>] TaskGroup =
+    [<AllowNullLiteral>]
+    type TaskGroup =
         /// Whether the task that is part of this group is the default for the group.
         /// This property cannot be set through API, and is controlled by a user's task configurations.
         abstract isDefault: bool option
@@ -5583,7 +6104,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// A grouping for tasks. The editor by default supports the
     /// 'Clean', 'Build', 'RebuildAll' and 'Test' group.
-    type [<AllowNullLiteral>] TaskGroupStatic =
+    [<AllowNullLiteral>]
+    type TaskGroupStatic =
         /// The clean task group;
         abstract Clean: TaskGroup with get, set
         /// The build task group;
@@ -5595,7 +6117,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// A structure that defines a task kind in the system.
     /// The value must be JSON-stringifyable.
-    type [<AllowNullLiteral>] TaskDefinition =
+    [<AllowNullLiteral>]
+    type TaskDefinition =
         /// The task definition describing the task provided by an extension.
         /// Usually a task provider defines more properties to identify
         /// a task. They need to be defined in the package.json of the
@@ -5610,11 +6133,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// Note that type identifier starting with a '$' are reserved for internal
         /// usages and shouldn't be used by extensions.
         abstract ``type``: string
+
         /// Additional attributes of a concrete task definition.
-        [<EmitIndexer>] abstract Item: name: string -> obj option with get, set
+        [<EmitIndexer>]
+        abstract Item: name: string -> obj option with get, set
 
     /// Options for a process execution
-    type [<AllowNullLiteral>] ProcessExecutionOptions =
+    [<AllowNullLiteral>]
+    type ProcessExecutionOptions =
         /// The current working directory of the executed program or shell.
         /// If omitted the tools current workspace root is used.
         abstract cwd: string option with get, set
@@ -5625,7 +6151,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// The execution of a task happens as an external process
     /// without shell interaction.
-    type [<AllowNullLiteral>] ProcessExecution =
+    [<AllowNullLiteral>]
+    type ProcessExecution =
         /// The process to be executed.
         abstract ``process``: string with get, set
         /// The arguments passed to the process. Defaults to an empty array.
@@ -5636,32 +6163,47 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// The execution of a task happens as an external process
     /// without shell interaction.
-    type [<AllowNullLiteral>] ProcessExecutionStatic =
+    [<AllowNullLiteral>]
+    type ProcessExecutionStatic =
         /// <summary>Creates a process execution.</summary>
         /// <param name="process">The process to start.</param>
         /// <param name="options">Optional options for the started process.</param>
-        [<EmitConstructor>] abstract Create: ``process``: string * ?options: ProcessExecutionOptions -> ProcessExecution
+        [<EmitConstructor>]
+        abstract Create: ``process``: string * ?options: ProcessExecutionOptions -> ProcessExecution
+
         /// <summary>Creates a process execution.</summary>
         /// <param name="process">The process to start.</param>
         /// <param name="args">Arguments to be passed to the process.</param>
         /// <param name="options">Optional options for the started process.</param>
-        [<EmitConstructor>] abstract Create: ``process``: string * args: ResizeArray<string> * ?options: ProcessExecutionOptions -> ProcessExecution
+        [<EmitConstructor>]
+        abstract Create:
+            ``process``: string * args: ResizeArray<string> * ?options: ProcessExecutionOptions -> ProcessExecution
 
     /// The shell quoting options.
-    type [<AllowNullLiteral>] ShellQuotingOptions =
+    [<AllowNullLiteral>]
+    type ShellQuotingOptions =
         /// <summary>
         /// The character used to do character escaping. If a string is provided only spaces
         /// are escaped. If a <c>{ escapeChar, charsToEscape }</c> literal is provide all characters
         /// in <c>charsToEscape</c> are escaped using the <c>escapeChar</c>.
         /// </summary>
-        abstract escape: U2<string, {| escapeChar: string; charsToEscape: string |}> option with get, set
+        abstract escape:
+            U2<
+                string,
+                {|
+                    escapeChar: string
+                    charsToEscape: string
+                |}
+             > option with get, set
+
         /// The character used for strong quoting. The string's length must be 1.
         abstract strong: string option with get, set
         /// The character used for weak quoting. The string's length must be 1.
         abstract weak: string option with get, set
 
     /// Options for a shell execution
-    type [<AllowNullLiteral>] ShellExecutionOptions =
+    [<AllowNullLiteral>]
+    type ShellExecutionOptions =
         /// The shell executable.
         abstract executable: string option with get, set
         /// <summary>
@@ -5683,7 +6225,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// Defines how an argument should be quoted if it contains
     /// spaces or unsupported characters.
-    type [<RequireQualifiedAccess>] ShellQuoting =
+    type ShellQuoting =
         /// Character escaping should be used. This for example
         /// uses \ on bash and ` on PowerShell.
         | Escape = 1
@@ -5705,13 +6247,15 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         | Weak = 3
 
     /// A string that will be quoted depending on the used shell.
-    type [<AllowNullLiteral>] ShellQuotedString =
+    [<AllowNullLiteral>]
+    type ShellQuotedString =
         /// The actual string value.
         abstract value: string with get, set
         /// The quoting style to use.
         abstract quoting: ShellQuoting with get, set
 
-    type [<AllowNullLiteral>] ShellExecution =
+    [<AllowNullLiteral>]
+    type ShellExecution =
         /// <summary>The shell command line. Is <c>undefined</c> if created with a command and arguments.</summary>
         abstract commandLine: string option with get, set
         /// <summary>The shell command. Is <c>undefined</c> if created with a full command line.</summary>
@@ -5722,11 +6266,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// Defaults to undefined.
         abstract options: ShellExecutionOptions option with get, set
 
-    type [<AllowNullLiteral>] ShellExecutionStatic =
+    [<AllowNullLiteral>]
+    type ShellExecutionStatic =
         /// <summary>Creates a shell execution with a full command line.</summary>
         /// <param name="commandLine">The command line to execute.</param>
         /// <param name="options">Optional options for the started the shell.</param>
-        [<EmitConstructor>] abstract Create: commandLine: string * ?options: ShellExecutionOptions -> ShellExecution
+        [<EmitConstructor>]
+        abstract Create: commandLine: string * ?options: ShellExecutionOptions -> ShellExecution
+
         /// <summary>
         /// Creates a shell execution with a command and arguments. For the real execution the editor will
         /// construct a command line from the command and the arguments. This is subject to interpretation
@@ -5736,14 +6283,20 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="command">The command to execute.</param>
         /// <param name="args">The command arguments.</param>
         /// <param name="options">Optional options for the started the shell.</param>
-        [<EmitConstructor>] abstract Create: command: U2<string, ShellQuotedString> * args: ResizeArray<U2<string, ShellQuotedString>> * ?options: ShellExecutionOptions -> ShellExecution
+        [<EmitConstructor>]
+        abstract Create:
+            command: U2<string, ShellQuotedString> *
+            args: ResizeArray<U2<string, ShellQuotedString>> *
+            ?options: ShellExecutionOptions ->
+                ShellExecution
 
     /// Class used to execute an extension callback as a task.
-    type [<AllowNullLiteral>] CustomExecution =
-        interface end
+    [<AllowNullLiteral>]
+    type CustomExecution = interface end
 
     /// Class used to execute an extension callback as a task.
-    type [<AllowNullLiteral>] CustomExecutionStatic =
+    [<AllowNullLiteral>]
+    type CustomExecutionStatic =
         /// <summary>
         /// Constructs a CustomExecution task object. The callback will be executed when the task is run, at which point the
         /// extension should return the Pseudoterminal it will "run in". The task should wait to do further execution until
@@ -5755,22 +6308,25 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// The callback that will be called when the task is started by a user. Any ${} style variables that
         /// were in the task definition will be resolved and passed into the callback as <c>resolvedDefinition</c>.
         /// </param>
-        [<EmitConstructor>] abstract Create: callback: (TaskDefinition -> Thenable<Pseudoterminal>) -> CustomExecution
+        [<EmitConstructor>]
+        abstract Create: callback: (TaskDefinition -> Thenable<Pseudoterminal>) -> CustomExecution
 
     /// The scope of a task.
-    type [<RequireQualifiedAccess>] TaskScope =
+    type TaskScope =
         /// The task is a global task. Global tasks are currently not supported.
         | Global = 1
         /// The task is a workspace task
         | Workspace = 2
 
     /// Run options for a task.
-    type [<AllowNullLiteral>] RunOptions =
+    [<AllowNullLiteral>]
+    type RunOptions =
         /// Controls whether task variables are re-evaluated on rerun.
         abstract reevaluateOnRerun: bool option with get, set
 
     /// A task to execute
-    type [<AllowNullLiteral>] Task =
+    [<AllowNullLiteral>]
+    type Task =
         /// The task's definition.
         abstract definition: TaskDefinition with get, set
         /// The task's scope.
@@ -5806,7 +6362,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract runOptions: RunOptions with get, set
 
     /// A task to execute
-    type [<AllowNullLiteral>] TaskStatic =
+    [<AllowNullLiteral>]
+    type TaskStatic =
         /// <summary>Creates a new task.</summary>
         /// <param name="taskDefinition">The task definition as defined in the taskDefinitions extension point.</param>
         /// <param name="scope">Specifies the task's scope. It is either a global or a workspace task or a task for a specific workspace folder. Global tasks are currently not supported.</param>
@@ -5818,7 +6375,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// or '$eslint'. Problem matchers can be contributed by an extension using
         /// the <c>problemMatchers</c> extension point.
         /// </param>
-        [<EmitConstructor>] abstract Create: taskDefinition: TaskDefinition * scope: U2<WorkspaceFolder, TaskScope> * name: string * source: string * ?execution: U3<ProcessExecution, ShellExecution, CustomExecution> * ?problemMatchers: U2<string, ResizeArray<string>> -> Task
+        [<EmitConstructor>]
+        abstract Create:
+            taskDefinition: TaskDefinition *
+            scope: U2<WorkspaceFolder, TaskScope> *
+            name: string *
+            source: string *
+            ?execution: U3<ProcessExecution, ShellExecution, CustomExecution> *
+            ?problemMatchers: U2<string, ResizeArray<string>> ->
+                Task
+
         /// <summary>Creates a new task.</summary>
         /// <param name="taskDefinition">The task definition as defined in the taskDefinitions extension point.</param>
         /// <param name="name">The task's name. Is presented in the user interface.</param>
@@ -5830,20 +6396,27 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// the <c>problemMatchers</c> extension point.
         /// </param>
         [<Obsolete("Use the new constructors that allow specifying a scope for the task.")>]
-        [<EmitConstructor>] abstract Create: taskDefinition: TaskDefinition * name: string * source: string * ?execution: U2<ProcessExecution, ShellExecution> * ?problemMatchers: U2<string, ResizeArray<string>> -> Task
+        [<EmitConstructor>]
+        abstract Create:
+            taskDefinition: TaskDefinition *
+            name: string *
+            source: string *
+            ?execution: U2<ProcessExecution, ShellExecution> *
+            ?problemMatchers: U2<string, ResizeArray<string>> ->
+                Task
 
     /// <summary>
     /// A task provider allows to add tasks to the task service.
     /// A task provider is registered via <see cref="tasks.registerTaskProvider" />.
     /// </summary>
-    type TaskProvider =
-        TaskProvider<Task>
+    type TaskProvider = TaskProvider<Task>
 
     /// <summary>
     /// A task provider allows to add tasks to the task service.
     /// A task provider is registered via <see cref="tasks.registerTaskProvider" />.
     /// </summary>
-    type [<AllowNullLiteral>] TaskProvider<'T when 'T :> Task> =
+    [<AllowNullLiteral>]
+    type TaskProvider<'T when 'T :> Task> =
         /// <summary>Provides tasks.</summary>
         /// <param name="token">A cancellation token.</param>
         /// <returns>an array of tasks</returns>
@@ -5870,7 +6443,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// to terminate a task.
     ///
     /// This interface is not intended to be implemented.
-    type [<AllowNullLiteral>] TaskExecution =
+    [<AllowNullLiteral>]
+    type TaskExecution =
         /// The task that got started.
         abstract task: Task with get, set
         /// Terminates the task execution.
@@ -5879,20 +6453,23 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// An event signaling the start of a task execution.
     ///
     /// This interface is not intended to be implemented.
-    type [<AllowNullLiteral>] TaskStartEvent =
+    [<AllowNullLiteral>]
+    type TaskStartEvent =
         /// The task item representing the task that got started.
         abstract execution: TaskExecution
 
     /// An event signaling the end of an executed task.
     ///
     /// This interface is not intended to be implemented.
-    type [<AllowNullLiteral>] TaskEndEvent =
+    [<AllowNullLiteral>]
+    type TaskEndEvent =
         /// The task item representing the task that finished.
         abstract execution: TaskExecution
 
     /// An event signaling the start of a process execution
     /// triggered through a task
-    type [<AllowNullLiteral>] TaskProcessStartEvent =
+    [<AllowNullLiteral>]
+    type TaskProcessStartEvent =
         /// The task execution for which the process got started.
         abstract execution: TaskExecution
         /// The underlying process id.
@@ -5900,13 +6477,15 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// An event signaling the end of a process execution
     /// triggered through a task
-    type [<AllowNullLiteral>] TaskProcessEndEvent =
+    [<AllowNullLiteral>]
+    type TaskProcessEndEvent =
         /// The task execution for which the process got started.
         abstract execution: TaskExecution
         /// <summary>The process's exit code. Will be <c>undefined</c> when the task is terminated.</summary>
         abstract exitCode: float option
 
-    type [<AllowNullLiteral>] TaskFilter =
+    [<AllowNullLiteral>]
+    type TaskFilter =
         /// The task version as used in the tasks.json file.
         /// The string support the package.json semver notation.
         abstract version: string option with get, set
@@ -5916,7 +6495,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// Namespace for tasks functionality.
     module Tasks =
 
-        type [<AllowNullLiteral>] IExports =
+        [<AllowNullLiteral>]
+        type IExports =
             /// <summary>Register a task provider.</summary>
             /// <param name="type">The task kind type this provider is registered for.</param>
             /// <param name="provider">A task provider.</param>
@@ -5960,7 +6540,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// a symbolic links, in that case use <c>FileType.File | FileType.SymbolicLink</c> and
     /// <c>FileType.Directory | FileType.SymbolicLink</c>.
     /// </summary>
-    type [<RequireQualifiedAccess>] FileType =
+    type FileType =
         /// The file type is unknown.
         | Unknown = 0
         /// A regular file.
@@ -5970,7 +6550,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// A symbolic link to a file.
         | SymbolicLink = 64
 
-    type [<RequireQualifiedAccess>] FilePermission =
+    type FilePermission =
         /// <summary>
         /// The file is readonly.
         ///
@@ -5982,7 +6562,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         | Readonly = 1
 
     /// <summary>The <c>FileStat</c>-type represents metadata about a file</summary>
-    type [<AllowNullLiteral>] FileStat =
+    [<AllowNullLiteral>]
+    type FileStat =
         /// <summary>
         /// The type of the file, e.g. is a regular file, a directory, or symbolic link
         /// to a file.
@@ -6021,7 +6602,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// This class has factory methods for common error-cases, like <c>FileNotFound</c> when
     /// a file or folder doesn't exist, use them like so: <c>throw vscode.FileSystemError.FileNotFound(someUri);</c>
     /// </summary>
-    type [<ImportMember("vscode"); AllowNullLiteral; AbstractClass>] FileSystemError =
+    [<ImportMember("vscode"); AllowNullLiteral; AbstractClass>]
+    type FileSystemError =
         inherit Error
         /// <summary>
         /// A code that identifies this error.
@@ -6037,7 +6619,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// This class has factory methods for common error-cases, like <c>FileNotFound</c> when
     /// a file or folder doesn't exist, use them like so: <c>throw vscode.FileSystemError.FileNotFound(someUri);</c>
     /// </summary>
-    type [<AllowNullLiteral>] FileSystemErrorStatic =
+    [<AllowNullLiteral>]
+    type FileSystemErrorStatic =
         /// <summary>Create an error to signal that a file or folder wasn't found.</summary>
         /// <param name="messageOrUri">Message or uri.</param>
         abstract FileNotFound: ?messageOrUri: U2<string, Uri> -> FileSystemError
@@ -6062,12 +6645,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// </summary>
         /// <param name="messageOrUri">Message or uri.</param>
         abstract Unavailable: ?messageOrUri: U2<string, Uri> -> FileSystemError
+
         /// <summary>Creates a new filesystem error.</summary>
         /// <param name="messageOrUri">Message or uri.</param>
-        [<EmitConstructor>] abstract Create: ?messageOrUri: U2<string, Uri> -> FileSystemError
+        [<EmitConstructor>]
+        abstract Create: ?messageOrUri: U2<string, Uri> -> FileSystemError
 
     /// Enumeration of file change types.
-    type [<RequireQualifiedAccess>] FileChangeType =
+    type FileChangeType =
         /// The contents or metadata of a file have changed.
         | Changed = 1
         /// A file has been created.
@@ -6076,7 +6661,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         | Deleted = 3
 
     /// The event filesystem providers must use to signal a file change.
-    type [<AllowNullLiteral>] FileChangeEvent =
+    [<AllowNullLiteral>]
+    type FileChangeEvent =
         /// The type of change.
         abstract ``type``: FileChangeType
         /// The uri of the file that has changed.
@@ -6094,7 +6680,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// * *Note 3:* The word 'file' is often used to denote all <see cref="FileType">kinds</see> of files, e.g.
     /// folders, symbolic links, and regular files.
     /// </summary>
-    type [<AllowNullLiteral>] FileSystemProvider =
+    [<AllowNullLiteral>]
+    type FileSystemProvider =
         /// <summary>
         /// An event to signal that a resource has been created, changed, or deleted. This
         /// event should fire for resources that are being <see cref="FileSystemProvider.watch">watched</see>
@@ -6106,6 +6693,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// the change in an editor for example.
         /// </summary>
         abstract onDidChangeFile: Event<ResizeArray<FileChangeEvent>>
+
         /// <summary>
         /// Subscribes to file change events in the file or folder denoted by <c>uri</c>. For folders,
         /// the option <c>recursive</c> indicates whether subfolders, sub-subfolders, etc. should
@@ -6126,7 +6714,15 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="uri">The uri of the file or folder to be watched.</param>
         /// <param name="options">Configures the watch.</param>
         /// <returns>A disposable that tells the provider to stop watching the <c>uri</c>.</returns>
-        abstract watch: uri: Uri * options: {| recursive: bool; excludes: ResizeArray<string> |} -> Disposable
+        abstract watch:
+            uri: Uri *
+            options:
+                {|
+                    recursive: bool
+                    excludes: ResizeArray<string>
+                |} ->
+                Disposable
+
         /// <summary>
         /// Retrieve metadata about a file.
         ///
@@ -6154,6 +6750,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <returns>An array of bytes or a thenable that resolves to such.</returns>
         /// <exception cref="">{</exception>
         abstract readFile: uri: Uri -> U2<Uint8Array, Thenable<Uint8Array>>
+
         /// <summary>Write data to a file, replacing its entire contents.</summary>
         /// <param name="uri">The uri of the file.</param>
         /// <param name="content">The new content of the file.</param>
@@ -6162,7 +6759,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <exception cref="">{</exception>
         /// <exception cref="">{</exception>
         /// <exception cref="">{</exception>
-        abstract writeFile: uri: Uri * content: Uint8Array * options: {| create: bool; overwrite: bool |} -> U2<unit, Thenable<unit>>
+        abstract writeFile:
+            uri: Uri * content: Uint8Array * options: {| create: bool; overwrite: bool |} -> U2<unit, Thenable<unit>>
+
         /// <summary>Delete a file.</summary>
         /// <param name="uri">The resource that is to be deleted.</param>
         /// <param name="options">Defines if deletion of folders is recursive.</param>
@@ -6199,7 +6798,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     ///
     /// *Note* that an instance of this interface is available as {@linkcode workspace.fs}.
     /// </summary>
-    type [<AllowNullLiteral>] FileSystem =
+    [<AllowNullLiteral>]
+    type FileSystem =
         /// <summary>Retrieve metadata about a file.</summary>
         /// <param name="uri">The uri of the file to retrieve metadata about.</param>
         /// <returns>The file metadata about the file.</returns>
@@ -6224,10 +6824,19 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="uri">The uri of the file.</param>
         /// <param name="content">The new content of the file.</param>
         abstract writeFile: uri: Uri * content: Uint8Array -> Thenable<unit>
+
         /// <summary>Delete a file.</summary>
         /// <param name="uri">The resource that is to be deleted.</param>
         /// <param name="options">Defines if trash can should be used and if deletion of folders is recursive</param>
-        abstract delete: uri: Uri * ?options: {| recursive: bool option; useTrash: bool option |} -> Thenable<unit>
+        abstract delete:
+            uri: Uri *
+            ?options:
+                {|
+                    recursive: bool option
+                    useTrash: bool option
+                |} ->
+                Thenable<unit>
+
         /// <summary>Rename a file or folder.</summary>
         /// <param name="source">The existing file.</param>
         /// <param name="target">The new location.</param>
@@ -6254,14 +6863,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract isWritableFileSystem: scheme: string -> bool option
 
     /// Defines a port mapping used for localhost inside the webview.
-    type [<AllowNullLiteral>] WebviewPortMapping =
+    [<AllowNullLiteral>]
+    type WebviewPortMapping =
         /// Localhost port to remap inside the webview.
         abstract webviewPort: float
         /// <summary>Destination port. The <c>webviewPort</c> is resolved to this port.</summary>
         abstract extensionHostPort: float
 
     /// Content settings for a webview.
-    type [<AllowNullLiteral>] WebviewOptions =
+    [<AllowNullLiteral>]
+    type WebviewOptions =
         /// Controls whether scripts are enabled in the webview content or not.
         ///
         /// Defaults to false (scripts-disabled).
@@ -6301,7 +6912,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract portMapping: ResizeArray<WebviewPortMapping> option
 
     /// Displays html content, similarly to an iframe.
-    type [<AllowNullLiteral>] Webview =
+    [<AllowNullLiteral>]
+    type Webview =
         /// Content settings for the webview.
         abstract options: WebviewOptions with get, set
         /// <summary>
@@ -6380,7 +6992,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract cspSource: string
 
     /// Content settings for a webview panel.
-    type [<AllowNullLiteral>] WebviewPanelOptions =
+    [<AllowNullLiteral>]
+    type WebviewPanelOptions =
         /// <summary>
         /// Controls if the find widget is enabled in the panel.
         ///
@@ -6406,7 +7019,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract retainContextWhenHidden: bool option
 
     /// A panel that contains a webview.
-    type [<AllowNullLiteral>] WebviewPanel =
+    [<AllowNullLiteral>]
+    type WebviewPanel =
         /// <summary>Identifies the type of the webview panel, such as <c>'markdown.preview'</c>.</summary>
         abstract viewType: string
         /// Title of the panel shown in UI.
@@ -6454,7 +7068,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract dispose: unit -> obj option
 
     /// Event fired when a webview panel's view state changes.
-    type [<AllowNullLiteral>] WebviewPanelOnDidChangeViewStateEvent =
+    [<AllowNullLiteral>]
+    type WebviewPanelOnDidChangeViewStateEvent =
         /// Webview panel whose view state changed.
         abstract webviewPanel: WebviewPanel
 
@@ -6490,8 +7105,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// The extension can then restore the old <c>WebviewPanel</c> from this state.
     /// </summary>
     /// <param name="T">Type of the webview's state.</param>
-    type WebviewPanelSerializer =
-        WebviewPanelSerializer<obj>
+    type WebviewPanelSerializer = WebviewPanelSerializer<obj>
 
     /// <summary>
     /// Restore webview panels that have been persisted when vscode shuts down.
@@ -6525,7 +7139,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// The extension can then restore the old <c>WebviewPanel</c> from this state.
     /// </summary>
     /// <typeparam name="T">Type of the webview's state.</typeparam>
-    type [<AllowNullLiteral>] WebviewPanelSerializer<'T> =
+    [<AllowNullLiteral>]
+    type WebviewPanelSerializer<'T> =
         /// <summary>
         /// Restore a webview panel from its serialized <c>state</c>.
         ///
@@ -6540,7 +7155,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract deserializeWebviewPanel: webviewPanel: WebviewPanel * state: 'T -> Thenable<unit>
 
     /// A webview based view.
-    type [<AllowNullLiteral>] WebviewView =
+    [<AllowNullLiteral>]
+    type WebviewView =
         /// <summary>Identifies the type of the webview view, such as <c>'hexEditor.dataView'</c>.</summary>
         abstract viewType: string
         /// The underlying webview for the view.
@@ -6585,12 +7201,12 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// <summary>Additional information the webview view being resolved.</summary>
     /// <param name="T">Type of the webview's state.</param>
-    type WebviewViewResolveContext =
-        WebviewViewResolveContext<obj>
+    type WebviewViewResolveContext = WebviewViewResolveContext<obj>
 
     /// <summary>Additional information the webview view being resolved.</summary>
     /// <typeparam name="T">Type of the webview's state.</typeparam>
-    type [<AllowNullLiteral>] WebviewViewResolveContext<'T> =
+    [<AllowNullLiteral>]
+    type WebviewViewResolveContext<'T> =
         /// <summary>
         /// Persisted state from the webview content.
         ///
@@ -6623,7 +7239,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract state: 'T option
 
     /// <summary>Provider for creating <c>WebviewView</c> elements.</summary>
-    type [<AllowNullLiteral>] WebviewViewProvider =
+    [<AllowNullLiteral>]
+    type WebviewViewProvider =
         /// <summary>
         /// Revolves a webview view.
         ///
@@ -6637,7 +7254,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="context">Additional metadata about the view being resolved.</param>
         /// <param name="token">Cancellation token indicating that the view being provided is no longer needed.</param>
         /// <returns>Optional thenable indicating that the view has been fully resolved.</returns>
-        abstract resolveWebviewView: webviewView: WebviewView * context: WebviewViewResolveContext * token: CancellationToken -> U2<Thenable<unit>, unit>
+        abstract resolveWebviewView:
+            webviewView: WebviewView * context: WebviewViewResolveContext * token: CancellationToken ->
+                U2<Thenable<unit>, unit>
 
     /// <summary>
     /// Provider for text based custom editors.
@@ -6646,7 +7265,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// implementing a custom editor as it allows the editor to handle many common operations such as
     /// undo and backup. The provider is responsible for synchronizing text changes between the webview and the <c>TextDocument</c>.
     /// </summary>
-    type [<AllowNullLiteral>] CustomTextEditorProvider =
+    [<AllowNullLiteral>]
+    type CustomTextEditorProvider =
         /// <summary>
         /// Resolve a custom editor for a given text resource.
         ///
@@ -6663,7 +7283,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// </param>
         /// <param name="token">A cancellation token that indicates the result is no longer needed.</param>
         /// <returns>Thenable indicating that the custom editor has been resolved.</returns>
-        abstract resolveCustomTextEditor: document: TextDocument * webviewPanel: WebviewPanel * token: CancellationToken -> U2<Thenable<unit>, unit>
+        abstract resolveCustomTextEditor:
+            document: TextDocument * webviewPanel: WebviewPanel * token: CancellationToken -> U2<Thenable<unit>, unit>
 
     /// <summary>
     /// Represents a custom document used by a {@linkcode CustomEditorProvider}.
@@ -6671,7 +7292,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// Custom documents are only used within a given <c>CustomEditorProvider</c>. The lifecycle of a <c>CustomDocument</c> is
     /// managed by the editor. When no more references remain to a <c>CustomDocument</c>, it is disposed of.
     /// </summary>
-    type [<AllowNullLiteral>] CustomDocument =
+    [<AllowNullLiteral>]
+    type CustomDocument =
         /// The associated uri for this document.
         abstract uri: Uri
         /// <summary>
@@ -6684,12 +7306,12 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// <summary>Event triggered by extensions to signal to the editor that an edit has occurred on an {@linkcode CustomDocument}.</summary>
     /// <seealso cref="{" />
-    type CustomDocumentEditEvent =
-        CustomDocumentEditEvent<CustomDocument>
+    type CustomDocumentEditEvent = CustomDocumentEditEvent<CustomDocument>
 
     /// <summary>Event triggered by extensions to signal to the editor that an edit has occurred on an {@linkcode CustomDocument}.</summary>
     /// <seealso cref="{" />
-    type [<AllowNullLiteral>] CustomDocumentEditEvent<'T when 'T :> CustomDocument> =
+    [<AllowNullLiteral>]
+    type CustomDocumentEditEvent<'T when 'T :> CustomDocument> =
         /// The document that the edit is for.
         abstract document: 'T
         /// <summary>
@@ -6718,20 +7340,21 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// has changed.
     /// </summary>
     /// <seealso cref="{" />
-    type CustomDocumentContentChangeEvent =
-        CustomDocumentContentChangeEvent<CustomDocument>
+    type CustomDocumentContentChangeEvent = CustomDocumentContentChangeEvent<CustomDocument>
 
     /// <summary>
     /// Event triggered by extensions to signal to the editor that the content of a {@linkcode CustomDocument}
     /// has changed.
     /// </summary>
     /// <seealso cref="{" />
-    type [<AllowNullLiteral>] CustomDocumentContentChangeEvent<'T when 'T :> CustomDocument> =
+    [<AllowNullLiteral>]
+    type CustomDocumentContentChangeEvent<'T when 'T :> CustomDocument> =
         /// The document that the change is for.
         abstract document: 'T
 
     /// A backup for an {@linkcode CustomDocument}.
-    type [<AllowNullLiteral>] CustomDocumentBackup =
+    [<AllowNullLiteral>]
+    type CustomDocumentBackup =
         /// <summary>
         /// Unique identifier for the backup.
         ///
@@ -6745,7 +7368,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract delete: unit -> unit
 
     /// Additional information used to implement {@linkcode CustomEditableDocument.backup}.
-    type [<AllowNullLiteral>] CustomDocumentBackupContext =
+    [<AllowNullLiteral>]
+    type CustomDocumentBackupContext =
         /// <summary>
         /// Suggested file location to write the new backup.
         ///
@@ -6758,7 +7382,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract destination: Uri
 
     /// Additional information about the opening custom document.
-    type [<AllowNullLiteral>] CustomDocumentOpenContext =
+    [<AllowNullLiteral>]
+    type CustomDocumentOpenContext =
         /// <summary>
         /// The id of the backup to restore the document from or <c>undefined</c> if there is no backup.
         ///
@@ -6780,8 +7405,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// text based documents, use {@linkcode CustomTextEditorProvider} instead.
     /// </summary>
     /// <param name="T">Type of the custom document returned by this provider.</param>
-    type CustomReadonlyEditorProvider =
-        CustomReadonlyEditorProvider<CustomDocument>
+    type CustomReadonlyEditorProvider = CustomReadonlyEditorProvider<CustomDocument>
 
     /// <summary>
     /// Provider for readonly custom editors that use a custom document model.
@@ -6792,7 +7416,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// text based documents, use {@linkcode CustomTextEditorProvider} instead.
     /// </summary>
     /// <typeparam name="T">Type of the custom document returned by this provider.</typeparam>
-    type [<AllowNullLiteral>] CustomReadonlyEditorProvider<'T when 'T :> CustomDocument> =
+    [<AllowNullLiteral>]
+    type CustomReadonlyEditorProvider<'T when 'T :> CustomDocument> =
         /// <summary>
         /// Create a new document for a given resource.
         ///
@@ -6807,7 +7432,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="openContext">Additional information about the opening custom document.</param>
         /// <param name="token">A cancellation token that indicates the result is no longer needed.</param>
         /// <returns>The custom document.</returns>
-        abstract openCustomDocument: uri: Uri * openContext: CustomDocumentOpenContext * token: CancellationToken -> U2<Thenable<'T>, 'T>
+        abstract openCustomDocument:
+            uri: Uri * openContext: CustomDocumentOpenContext * token: CancellationToken -> U2<Thenable<'T>, 'T>
+
         /// <summary>
         /// Resolve a custom editor for a given resource.
         ///
@@ -6823,7 +7450,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// </param>
         /// <param name="token">A cancellation token that indicates the result is no longer needed.</param>
         /// <returns>Optional thenable indicating that the custom editor has been resolved.</returns>
-        abstract resolveCustomEditor: document: 'T * webviewPanel: WebviewPanel * token: CancellationToken -> U2<Thenable<unit>, unit>
+        abstract resolveCustomEditor:
+            document: 'T * webviewPanel: WebviewPanel * token: CancellationToken -> U2<Thenable<unit>, unit>
 
     /// <summary>
     /// Provider for editable custom editors that use a custom document model.
@@ -6835,8 +7463,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// text based documents, use {@linkcode CustomTextEditorProvider} instead.
     /// </summary>
     /// <param name="T">Type of the custom document returned by this provider.</param>
-    type CustomEditorProvider =
-        CustomEditorProvider<CustomDocument>
+    type CustomEditorProvider = CustomEditorProvider<CustomDocument>
 
     /// <summary>
     /// Provider for editable custom editors that use a custom document model.
@@ -6848,8 +7475,10 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// text based documents, use {@linkcode CustomTextEditorProvider} instead.
     /// </summary>
     /// <typeparam name="T">Type of the custom document returned by this provider.</typeparam>
-    type [<AllowNullLiteral>] CustomEditorProvider<'T when 'T :> CustomDocument> =
+    [<AllowNullLiteral>]
+    type CustomEditorProvider<'T when 'T :> CustomDocument> =
         inherit CustomReadonlyEditorProvider<'T>
+
         /// <summary>
         /// Signal that an edit has occurred inside a custom editor.
         ///
@@ -6870,7 +7499,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         ///
         /// An editor should only ever fire <c>CustomDocumentEditEvent</c> events, or only ever fire <c>CustomDocumentContentChangeEvent</c> events.
         /// </summary>
-        abstract onDidChangeCustomDocument: U2<Event<CustomDocumentEditEvent<'T>>, Event<CustomDocumentContentChangeEvent<'T>>>
+        abstract onDidChangeCustomDocument:
+            U2<Event<CustomDocumentEditEvent<'T>>, Event<CustomDocumentContentChangeEvent<'T>>>
+
         /// <summary>
         /// Save a custom document.
         ///
@@ -6885,6 +7516,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="cancellation">Token that signals the save is no longer required (for example, if another save was triggered).</param>
         /// <returns>Thenable signaling that saving has completed.</returns>
         abstract saveCustomDocument: document: 'T * cancellation: CancellationToken -> Thenable<unit>
+
         /// <summary>
         /// Save a custom document to a different location.
         ///
@@ -6897,7 +7529,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="destination">Location to save to.</param>
         /// <param name="cancellation">Token that signals the save is no longer required.</param>
         /// <returns>Thenable signaling that saving has completed.</returns>
-        abstract saveCustomDocumentAs: document: 'T * destination: Uri * cancellation: CancellationToken -> Thenable<unit>
+        abstract saveCustomDocumentAs:
+            document: 'T * destination: Uri * cancellation: CancellationToken -> Thenable<unit>
+
         /// <summary>
         /// Revert a custom document to its last saved state.
         ///
@@ -6912,6 +7546,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="cancellation">Token that signals the revert is no longer required.</param>
         /// <returns>Thenable signaling that the change has completed.</returns>
         abstract revertCustomDocument: document: 'T * cancellation: CancellationToken -> Thenable<unit>
+
         /// <summary>
         /// Back up a dirty custom document.
         ///
@@ -6934,10 +7569,13 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// in an operation that takes time to complete, your extension may decide to finish the ongoing backup rather
         /// than cancelling it to ensure that the editor has some valid backup.
         /// </param>
-        abstract backupCustomDocument: document: 'T * context: CustomDocumentBackupContext * cancellation: CancellationToken -> Thenable<CustomDocumentBackup>
+        abstract backupCustomDocument:
+            document: 'T * context: CustomDocumentBackupContext * cancellation: CancellationToken ->
+                Thenable<CustomDocumentBackup>
 
     /// The clipboard provides read and write access to the system's clipboard.
-    type [<AllowNullLiteral>] Clipboard =
+    [<AllowNullLiteral>]
+    type Clipboard =
         /// <summary>Read the current clipboard contents as text.</summary>
         /// <returns>A thenable that resolves to a string.</returns>
         abstract readText: unit -> Thenable<string>
@@ -6946,7 +7584,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract writeText: value: string -> Thenable<unit>
 
     /// Possible kinds of UI that can use extensions.
-    type [<RequireQualifiedAccess>] UIKind =
+    type UIKind =
         /// Extensions are accessed from a desktop application.
         | Desktop = 1
         /// Extensions are accessed from a web browser.
@@ -6955,7 +7593,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// Namespace describing the environment the editor runs in.
     module Env =
 
-        type [<AllowNullLiteral>] IExports =
+        [<AllowNullLiteral>]
+        type IExports =
             /// The application name of the editor, like 'VS Code'.
             abstract appName: string
             /// The application root folder from which the editor is running.
@@ -7117,7 +7756,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// </summary>
     module Commands =
 
-        type [<AllowNullLiteral>] IExports =
+        [<AllowNullLiteral>]
+        type IExports =
             /// <summary>
             /// Registers a command that can be invoked via a keyboard shortcut,
             /// a menu item, an action, or directly.
@@ -7129,7 +7769,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="callback">A command handler function.</param>
             /// <param name="thisArg">The <c>this</c> context used when invoking the handler function.</param>
             /// <returns>Disposable which unregisters this command on disposal.</returns>
-            abstract registerCommand: command: string * callback: (ResizeArray<obj option> -> obj option) * ?thisArg: obj -> Disposable
+            abstract registerCommand:
+                command: string * callback: (ResizeArray<obj option> -> obj option) * ?thisArg: obj -> Disposable
+
             /// <summary>
             /// Registers a text editor command that can be invoked via a keyboard shortcut,
             /// a menu item, an action, or directly.
@@ -7144,7 +7786,12 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="callback">A command handler function with access to an <see cref="TextEditor">editor</see> and an <see cref="TextEditorEdit">edit</see>.</param>
             /// <param name="thisArg">The <c>this</c> context used when invoking the handler function.</param>
             /// <returns>Disposable which unregisters this command on disposal.</returns>
-            abstract registerTextEditorCommand: command: string * callback: (TextEditor -> TextEditorEdit -> ResizeArray<obj option> -> unit) * ?thisArg: obj -> Disposable
+            abstract registerTextEditorCommand:
+                command: string *
+                callback: (TextEditor -> TextEditorEdit -> ResizeArray<obj option> -> unit) *
+                ?thisArg: obj ->
+                    Disposable
+
             /// <summary>
             /// Executes the command denoted by the given command identifier.
             ///
@@ -7170,13 +7817,15 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             abstract getCommands: ?filterInternal: bool -> Thenable<ResizeArray<string>>
 
     /// Represents the state of a window.
-    type [<AllowNullLiteral>] WindowState =
+    [<AllowNullLiteral>]
+    type WindowState =
         /// Whether the current window is focused.
         abstract focused: bool
 
     /// <summary>A uri handler is responsible for handling system-wide <see cref="Uri">uris</see>.</summary>
     /// <seealso cref="window.registerUriHandler">.</seealso>
-    type [<AllowNullLiteral>] UriHandler =
+    [<AllowNullLiteral>]
+    type UriHandler =
         /// <summary>Handle the provided system-wide <see cref="Uri" />.</summary>
         /// <seealso cref="window.registerUriHandler">.</seealso>
         abstract handleUri: uri: Uri -> ProviderResult<unit>
@@ -7186,7 +7835,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// asking for user input.
     module Window =
 
-        type [<AllowNullLiteral>] IExports =
+        [<AllowNullLiteral>]
+        type IExports =
             /// <summary>
             /// The currently active editor or <c>undefined</c>. The active editor is the one
             /// that currently has focus or, when none has focus, the one that has changed
@@ -7243,6 +7893,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// changes. The value of the event represents whether the window is focused.
             /// </summary>
             abstract onDidChangeWindowState: Event<WindowState>
+
             /// <summary>
             /// Show the given document in a text editor. A <see cref="ViewColumn">column</see> can be provided
             /// to control where the editor is being shown. Might change the <see cref="window.activeTextEditor">active editor</see>.
@@ -7254,7 +7905,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// </param>
             /// <param name="preserveFocus">When <c>true</c> the editor will not take focus.</param>
             /// <returns>A promise that resolves to an <see cref="TextEditor">editor</see>.</returns>
-            abstract showTextDocument: document: TextDocument * ?column: ViewColumn * ?preserveFocus: bool -> Thenable<TextEditor>
+            abstract showTextDocument:
+                document: TextDocument * ?column: ViewColumn * ?preserveFocus: bool -> Thenable<TextEditor>
+
             /// <summary>
             /// Show the given document in a text editor. <see cref="TextDocumentShowOptions">Options</see> can be provided
             /// to control options of the editor is being shown. Might change the <see cref="window.activeTextEditor">active editor</see>.
@@ -7262,7 +7915,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="document">A text document to be shown.</param>
             /// <param name="options" />
             /// <returns>A promise that resolves to an <see cref="TextEditor">editor</see>.</returns>
-            abstract showTextDocument: document: TextDocument * ?options: TextDocumentShowOptions -> Thenable<TextEditor>
+            abstract showTextDocument:
+                document: TextDocument * ?options: TextDocumentShowOptions -> Thenable<TextEditor>
+
             /// <summary>A short-hand for <c>openTextDocument(uri).then(document =&gt; showTextDocument(document, options))</c>.</summary>
             /// <seealso cref="workspace.openTextDocument" />
             /// <param name="uri">A resource identifier.</param>
@@ -7281,6 +7936,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
             abstract showInformationMessage: message: string * [<ParamArray>] items: string[] -> Thenable<string option>
+
             /// <summary>
             /// Show an information message to users. Optionally provide an array of items which will be presented as
             /// clickable buttons.
@@ -7289,96 +7945,137 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="options">Configures the behaviour of the message.</param>
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
-            abstract showInformationMessage: message: string * options: MessageOptions * [<ParamArray>] items: string[] -> Thenable<string option>
+            abstract showInformationMessage:
+                message: string * options: MessageOptions * [<ParamArray>] items: string[] -> Thenable<string option>
+
             /// <summary>Show an information message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
             /// <param name="message">The message to show.</param>
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
-            abstract showInformationMessage: message: string * [<ParamArray>] items: 'T[] -> Thenable<'T option> when 'T :> MessageItem
+            abstract showInformationMessage:
+                message: string * [<ParamArray>] items: 'T[] -> Thenable<'T option> when 'T :> MessageItem
+
             /// <summary>Show an information message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
             /// <param name="message">The message to show.</param>
             /// <param name="options">Configures the behaviour of the message.</param>
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
-            abstract showInformationMessage: message: string * options: MessageOptions * [<ParamArray>] items: 'T[] -> Thenable<'T option> when 'T :> MessageItem
+            abstract showInformationMessage:
+                message: string * options: MessageOptions * [<ParamArray>] items: 'T[] -> Thenable<'T option>
+                    when 'T :> MessageItem
+
             /// <summary>Show a warning message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
             /// <param name="message">The message to show.</param>
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
             abstract showWarningMessage: message: string * [<ParamArray>] items: string[] -> Thenable<string option>
+
             /// <summary>Show a warning message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
             /// <param name="message">The message to show.</param>
             /// <param name="options">Configures the behaviour of the message.</param>
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
-            abstract showWarningMessage: message: string * options: MessageOptions * [<ParamArray>] items: string[] -> Thenable<string option>
+            abstract showWarningMessage:
+                message: string * options: MessageOptions * [<ParamArray>] items: string[] -> Thenable<string option>
+
             /// <summary>Show a warning message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
             /// <param name="message">The message to show.</param>
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
-            abstract showWarningMessage: message: string * [<ParamArray>] items: 'T[] -> Thenable<'T option> when 'T :> MessageItem
+            abstract showWarningMessage:
+                message: string * [<ParamArray>] items: 'T[] -> Thenable<'T option> when 'T :> MessageItem
+
             /// <summary>Show a warning message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
             /// <param name="message">The message to show.</param>
             /// <param name="options">Configures the behaviour of the message.</param>
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
-            abstract showWarningMessage: message: string * options: MessageOptions * [<ParamArray>] items: 'T[] -> Thenable<'T option> when 'T :> MessageItem
+            abstract showWarningMessage:
+                message: string * options: MessageOptions * [<ParamArray>] items: 'T[] -> Thenable<'T option>
+                    when 'T :> MessageItem
+
             /// <summary>Show an error message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
             /// <param name="message">The message to show.</param>
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
             abstract showErrorMessage: message: string * [<ParamArray>] items: string[] -> Thenable<string option>
+
             /// <summary>Show an error message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
             /// <param name="message">The message to show.</param>
             /// <param name="options">Configures the behaviour of the message.</param>
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
-            abstract showErrorMessage: message: string * options: MessageOptions * [<ParamArray>] items: string[] -> Thenable<string option>
+            abstract showErrorMessage:
+                message: string * options: MessageOptions * [<ParamArray>] items: string[] -> Thenable<string option>
+
             /// <summary>Show an error message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
             /// <param name="message">The message to show.</param>
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
-            abstract showErrorMessage: message: string * [<ParamArray>] items: 'T[] -> Thenable<'T option> when 'T :> MessageItem
+            abstract showErrorMessage:
+                message: string * [<ParamArray>] items: 'T[] -> Thenable<'T option> when 'T :> MessageItem
+
             /// <summary>Show an error message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
             /// <param name="message">The message to show.</param>
             /// <param name="options">Configures the behaviour of the message.</param>
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
-            abstract showErrorMessage: message: string * options: MessageOptions * [<ParamArray>] items: 'T[] -> Thenable<'T option> when 'T :> MessageItem
+            abstract showErrorMessage:
+                message: string * options: MessageOptions * [<ParamArray>] items: 'T[] -> Thenable<'T option>
+                    when 'T :> MessageItem
+
             /// <summary>Shows a selection list allowing multiple selections.</summary>
             /// <param name="items">An array of strings, or a promise that resolves to an array of strings.</param>
             /// <param name="options">Configures the behavior of the selection list.</param>
             /// <param name="token">A token that can be used to signal cancellation.</param>
             /// <returns>A promise that resolves to the selected items or <c>undefined</c>.</returns>
-            abstract showQuickPick: items: U2<ResizeArray<string>, Thenable<ResizeArray<string>>> * options: obj * ?token: CancellationToken -> Thenable<ResizeArray<string> option>
+            abstract showQuickPick:
+                items: U2<ResizeArray<string>, Thenable<ResizeArray<string>>> * options: obj * ?token: CancellationToken ->
+                    Thenable<ResizeArray<string> option>
+
             /// <summary>Shows a selection list.</summary>
             /// <param name="items">An array of strings, or a promise that resolves to an array of strings.</param>
             /// <param name="options">Configures the behavior of the selection list.</param>
             /// <param name="token">A token that can be used to signal cancellation.</param>
             /// <returns>A promise that resolves to the selection or <c>undefined</c>.</returns>
-            abstract showQuickPick: items: U2<ResizeArray<string>, Thenable<ResizeArray<string>>> * ?options: QuickPickOptions * ?token: CancellationToken -> Thenable<string option>
+            abstract showQuickPick:
+                items: U2<ResizeArray<string>, Thenable<ResizeArray<string>>> *
+                ?options: QuickPickOptions *
+                ?token: CancellationToken ->
+                    Thenable<string option>
+
             /// <summary>Shows a selection list allowing multiple selections.</summary>
             /// <param name="items">An array of items, or a promise that resolves to an array of items.</param>
             /// <param name="options">Configures the behavior of the selection list.</param>
             /// <param name="token">A token that can be used to signal cancellation.</param>
             /// <returns>A promise that resolves to the selected items or <c>undefined</c>.</returns>
-            abstract showQuickPick: items: U2<ResizeArray<'T>, Thenable<ResizeArray<'T>>> * options: obj * ?token: CancellationToken -> Thenable<ResizeArray<'T> option> when 'T :> QuickPickItem
+            abstract showQuickPick:
+                items: U2<ResizeArray<'T>, Thenable<ResizeArray<'T>>> * options: obj * ?token: CancellationToken ->
+                    Thenable<ResizeArray<'T> option>
+                    when 'T :> QuickPickItem
+
             /// <summary>Shows a selection list.</summary>
             /// <param name="items">An array of items, or a promise that resolves to an array of items.</param>
             /// <param name="options">Configures the behavior of the selection list.</param>
             /// <param name="token">A token that can be used to signal cancellation.</param>
             /// <returns>A promise that resolves to the selected item or <c>undefined</c>.</returns>
-            abstract showQuickPick: items: U2<ResizeArray<'T>, Thenable<ResizeArray<'T>>> * ?options: QuickPickOptions * ?token: CancellationToken -> Thenable<'T option> when 'T :> QuickPickItem
+            abstract showQuickPick:
+                items: U2<ResizeArray<'T>, Thenable<ResizeArray<'T>>> *
+                ?options: QuickPickOptions *
+                ?token: CancellationToken ->
+                    Thenable<'T option>
+                    when 'T :> QuickPickItem
+
             /// <summary>
             /// Shows a selection list of <see cref="workspace.workspaceFolders">workspace folders</see> to pick from.
             /// Returns <c>undefined</c> if no folder is open.
@@ -7440,13 +8137,27 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="name">Human-readable string which will be used to represent the channel in the UI.</param>
             /// <param name="languageId">The identifier of the language associated with the channel.</param>
             abstract createOutputChannel: name: string * ?languageId: string -> OutputChannel
+
             /// <summary>Create and show a new webview panel.</summary>
             /// <param name="viewType">Identifies the type of the webview panel.</param>
             /// <param name="title">Title of the panel.</param>
             /// <param name="showOptions">Where to show the webview in the editor. If preserveFocus is set, the new webview will not take focus.</param>
             /// <param name="options">Settings for the new panel.</param>
             /// <returns>New webview panel.</returns>
-            abstract createWebviewPanel: viewType: string * title: string * showOptions: U2<ViewColumn, {| viewColumn: ViewColumn; preserveFocus: bool option |}> * ?options: obj -> WebviewPanel
+            abstract createWebviewPanel:
+                viewType: string *
+                title: string *
+                showOptions:
+                    U2<
+                        ViewColumn,
+                        {|
+                            viewColumn: ViewColumn
+                            preserveFocus: bool option
+                        |}
+                     > *
+                ?options: obj ->
+                    WebviewPanel
+
             /// <summary>
             /// Set a message to the status bar. This is a short hand for the more powerful
             /// status bar <see cref="window.createStatusBarItem">items</see>.
@@ -7473,6 +8184,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="text">The message to show, supports icon substitution as in status bar <see cref="StatusBarItem.text">items</see>.</param>
             /// <returns>A disposable which hides the status bar message.</returns>
             abstract setStatusBarMessage: text: string -> Disposable
+
             /// <summary>
             /// Show progress in the Source Control viewlet while running the given callback and while
             /// its returned promise isn't resolve or rejected.
@@ -7484,6 +8196,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <returns>The thenable the task did return.</returns>
             [<Obsolete("Use `withProgress` instead.")>]
             abstract withScmProgress: task: (Progress<float> -> Thenable<'R>) -> Thenable<'R>
+
             /// <summary>
             /// Show progress in the editor. Progress is shown while running the given callback
             /// and while the promise it returned isn't resolved nor rejected. The location at which
@@ -7501,18 +8214,33 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// To monitor if the operation has been cancelled by the user, use the provided {
             /// </param>
             /// <returns>The thenable the task-callback returned.</returns>
-            abstract withProgress: options: ProgressOptions * task: (Progress<{| message: string option; increment: float option |}> -> CancellationToken -> Thenable<'R>) -> Thenable<'R>
+            abstract withProgress:
+                options: ProgressOptions *
+                task:
+                    (Progress<
+                        {|
+                            message: string option
+                            increment: float option
+                        |}
+                      >
+                        -> CancellationToken
+                        -> Thenable<'R>) ->
+                    Thenable<'R>
+
             /// <summary>Creates a status bar <see cref="StatusBarItem">item</see>.</summary>
             /// <param name="alignment">The alignment of the item.</param>
             /// <param name="priority">The priority of the item. Higher values mean the item should be shown more to the left.</param>
             /// <returns>A new status bar item.</returns>
             abstract createStatusBarItem: ?alignment: StatusBarAlignment * ?priority: float -> StatusBarItem
+
             /// <summary>Creates a status bar <see cref="StatusBarItem">item</see>.</summary>
             /// <param name="id">The unique identifier of the item.</param>
             /// <param name="alignment">The alignment of the item.</param>
             /// <param name="priority">The priority of the item. Higher values mean the item should be shown more to the left.</param>
             /// <returns>A new status bar item.</returns>
-            abstract createStatusBarItem: id: string * ?alignment: StatusBarAlignment * ?priority: float -> StatusBarItem
+            abstract createStatusBarItem:
+                id: string * ?alignment: StatusBarAlignment * ?priority: float -> StatusBarItem
+
             /// <summary>
             /// Creates a <see cref="Terminal" /> with a backing shell process. The cwd of the terminal will be the workspace
             /// directory if it exists.
@@ -7526,7 +8254,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// </param>
             /// <returns>A new Terminal.</returns>
             /// <exception cref="">When running in an environment where a new process cannot be started.</exception>
-            abstract createTerminal: ?name: string * ?shellPath: string * ?shellArgs: U2<ResizeArray<string>, string> -> Terminal
+            abstract createTerminal:
+                ?name: string * ?shellPath: string * ?shellArgs: U2<ResizeArray<string>, string> -> Terminal
+
             /// <summary>Creates a <see cref="Terminal" /> with a backing shell process.</summary>
             /// <param name="options">A TerminalOptions object describing the characteristics of the new terminal.</param>
             /// <returns>A new Terminal.</returns>
@@ -7585,6 +8315,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="viewType">Type of the webview panel that can be serialized.</param>
             /// <param name="serializer">Webview serializer.</param>
             abstract registerWebviewPanelSerializer: viewType: string * serializer: WebviewPanelSerializer -> Disposable
+
             /// <summary>Register a new provider for webview views.</summary>
             /// <param name="viewId">
             /// Unique id of the view. This should match the <c>id</c> from the
@@ -7592,7 +8323,18 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// </param>
             /// <param name="provider">Provider for the webview views.</param>
             /// <returns>Disposable that unregisters the provider.</returns>
-            abstract registerWebviewViewProvider: viewId: string * provider: WebviewViewProvider * ?options: {| webviewOptions: {| retainContextWhenHidden: bool option |} option |} -> Disposable
+            abstract registerWebviewViewProvider:
+                viewId: string *
+                provider: WebviewViewProvider *
+                ?options:
+                    {|
+                        webviewOptions:
+                            {|
+                                retainContextWhenHidden: bool option
+                            |} option
+                    |} ->
+                    Disposable
+
             /// <summary>
             /// Register a provider for custom editors for the <c>viewType</c> contributed by the <c>customEditors</c> extension point.
             ///
@@ -7607,7 +8349,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="provider">Provider that resolves custom editors.</param>
             /// <param name="options">Options for the provider.</param>
             /// <returns>Disposable that unregisters the provider.</returns>
-            abstract registerCustomEditorProvider: viewType: string * provider: U3<CustomTextEditorProvider, CustomReadonlyEditorProvider, CustomEditorProvider> * ?options: {| webviewOptions: WebviewPanelOptions option; supportsMultipleEditorsPerDocument: bool option |} -> Disposable
+            abstract registerCustomEditorProvider:
+                viewType: string *
+                provider: U3<CustomTextEditorProvider, CustomReadonlyEditorProvider, CustomEditorProvider> *
+                ?options:
+                    {|
+                        webviewOptions: WebviewPanelOptions option
+                        supportsMultipleEditorsPerDocument: bool option
+                    |} ->
+                    Disposable
+
             /// <summary>Register provider that enables the detection and handling of links within the terminal.</summary>
             /// <param name="provider">The provider that provides the terminal links.</param>
             /// <returns>Disposable that unregisters the provider.</returns>
@@ -7629,7 +8380,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             abstract onDidChangeActiveColorTheme: Event<ColorTheme>
 
     /// <summary>Options for creating a <see cref="TreeView" /></summary>
-    type [<AllowNullLiteral>] TreeViewOptions<'T> =
+    [<AllowNullLiteral>]
+    type TreeViewOptions<'T> =
         /// A data provider that provides tree data.
         abstract treeDataProvider: TreeDataProvider<'T> with get, set
         /// Whether to show collapse all action or not.
@@ -7642,17 +8394,20 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract dragAndDropController: TreeDragAndDropController<'T> option with get, set
 
     /// <summary>The event that is fired when an element in the <see cref="TreeView" /> is expanded or collapsed</summary>
-    type [<AllowNullLiteral>] TreeViewExpansionEvent<'T> =
+    [<AllowNullLiteral>]
+    type TreeViewExpansionEvent<'T> =
         /// Element that is expanded or collapsed.
         abstract element: 'T
 
     /// <summary>The event that is fired when there is a change in <see cref="TreeView.selection">tree view's selection</see></summary>
-    type [<AllowNullLiteral>] TreeViewSelectionChangeEvent<'T> =
+    [<AllowNullLiteral>]
+    type TreeViewSelectionChangeEvent<'T> =
         /// Selected elements.
         abstract selection: ResizeArray<'T>
 
     /// <summary>The event that is fired when there is a change in <see cref="TreeView.visible">tree view's visibility</see></summary>
-    type [<AllowNullLiteral>] TreeViewVisibilityChangeEvent =
+    [<AllowNullLiteral>]
+    type TreeViewVisibilityChangeEvent =
         /// <summary><c>true</c> if the <see cref="TreeView">tree view</see> is visible otherwise <c>false</c>.</summary>
         abstract visible: bool
 
@@ -7662,7 +8417,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// You can use the <c>value</c> of the <c>DataTransferItem</c> to get back the object you put into it
     /// so long as the extension that created the <c>DataTransferItem</c> runs in the same extension host.
     /// </summary>
-    type [<AllowNullLiteral>] DataTransferItem =
+    [<AllowNullLiteral>]
+    type DataTransferItem =
         abstract asString: unit -> Thenable<string>
         abstract value: obj option
 
@@ -7672,8 +8428,10 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// You can use the <c>value</c> of the <c>DataTransferItem</c> to get back the object you put into it
     /// so long as the extension that created the <c>DataTransferItem</c> runs in the same extension host.
     /// </summary>
-    type [<AllowNullLiteral>] DataTransferItemStatic =
-        [<EmitConstructor>] abstract Create: value: obj option -> DataTransferItem
+    [<AllowNullLiteral>]
+    type DataTransferItemStatic =
+        [<EmitConstructor>]
+        abstract Create: value: obj option -> DataTransferItem
 
     /// <summary>
     /// A map containing a mapping of the mime type of the corresponding transferred data.
@@ -7682,7 +8440,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// data transfer. These additional mime types will only be included in the <c>handleDrop</c> when the the drag was initiated from
     /// an element in the same drag and drop controller.
     /// </summary>
-    type [<AllowNullLiteral>] DataTransfer =
+    [<AllowNullLiteral>]
+    type DataTransfer =
         /// <summary>Retrieves the data transfer item for a given mime type.</summary>
         /// <param name="mimeType">
         /// The mime type to get the data transfer item for, such as <c>text/plain</c> or <c>image/png</c>.
@@ -7707,11 +8466,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// data transfer. These additional mime types will only be included in the <c>handleDrop</c> when the the drag was initiated from
     /// an element in the same drag and drop controller.
     /// </summary>
-    type [<AllowNullLiteral>] DataTransferStatic =
-        [<EmitConstructor>] abstract Create: unit -> DataTransfer
+    [<AllowNullLiteral>]
+    type DataTransferStatic =
+        [<EmitConstructor>]
+        abstract Create: unit -> DataTransfer
 
     /// <summary>Provides support for drag and drop in <c>TreeView</c>.</summary>
-    type [<AllowNullLiteral>] TreeDragAndDropController<'T> =
+    [<AllowNullLiteral>]
+    type TreeDragAndDropController<'T> =
         /// <summary>
         /// The mime types that the <see cref="TreeDragAndDropController.handleDrop"><c>handleDrop</c></see> method of this <c>DragAndDropController</c> supports.
         /// This could be well-defined, existing, mime types, and also mime types defined by the extension.
@@ -7735,6 +8497,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// The recommended mime type of the tree (<c>application/vnd.code.tree.&lt;treeidlowercase&gt;</c>) will be automatically added.
         /// </summary>
         abstract dragMimeTypes: ResizeArray<string>
+
         /// <summary>
         /// When the user starts dragging items from this <c>DragAndDropController</c>, <c>handleDrag</c> will be called.
         /// Extensions can use <c>handleDrag</c> to add their <see cref="DataTransferItem"><c>DataTransferItem</c></see> items to the drag and drop.
@@ -7750,7 +8513,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="source">The source items for the drag and drop operation.</param>
         /// <param name="dataTransfer">The data transfer associated with this drag.</param>
         /// <param name="token">A cancellation token indicating that drag has been cancelled.</param>
-        abstract handleDrag: source: ResizeArray<'T> * dataTransfer: DataTransfer * token: CancellationToken -> U2<Thenable<unit>, unit>
+        abstract handleDrag:
+            source: ResizeArray<'T> * dataTransfer: DataTransfer * token: CancellationToken -> U2<Thenable<unit>, unit>
+
         /// <summary>
         /// Called when a drag and drop action results in a drop on the tree that this <c>DragAndDropController</c> belongs to.
         ///
@@ -7759,10 +8524,12 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="dataTransfer">The data transfer items of the source of the drag.</param>
         /// <param name="target">The target tree element that the drop is occurring on. When undefined, the target is the root.</param>
         /// <param name="token">A cancellation token indicating that the drop has been cancelled.</param>
-        abstract handleDrop: target: 'T option * dataTransfer: DataTransfer * token: CancellationToken -> U2<Thenable<unit>, unit>
+        abstract handleDrop:
+            target: 'T option * dataTransfer: DataTransfer * token: CancellationToken -> U2<Thenable<unit>, unit>
 
     /// Represents a Tree view
-    type [<AllowNullLiteral>] TreeView<'T> =
+    [<AllowNullLiteral>]
+    type TreeView<'T> =
         inherit Disposable
         /// Event that is fired when an element is expanded
         abstract onDidExpandElement: Event<TreeViewExpansionEvent<'T>>
@@ -7785,6 +8552,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// An optional human-readable description which is rendered less prominently in the title of the view.
         /// Setting the title description to null, undefined, or empty string will remove the description from the view.
         abstract description: string option with get, set
+
         /// <summary>
         /// Reveals the given element in the tree view.
         /// If the tree view is not visible then the tree view is shown and element is revealed.
@@ -7797,10 +8565,19 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         ///
         /// **NOTE:** The <see cref="TreeDataProvider" /> that the <c>TreeView</c> <see cref="window.createTreeView">is registered with</see> with must implement <see cref="TreeDataProvider.getParent">getParent</see> method to access this API.
         /// </summary>
-        abstract reveal: element: 'T * ?options: {| select: bool option; focus: bool option; expand: U2<bool, float> option |} -> Thenable<unit>
+        abstract reveal:
+            element: 'T *
+            ?options:
+                {|
+                    select: bool option
+                    focus: bool option
+                    expand: U2<bool, float> option
+                |} ->
+                Thenable<unit>
 
     /// A data provider that provides tree data
-    type [<AllowNullLiteral>] TreeDataProvider<'T> =
+    [<AllowNullLiteral>]
+    type TreeDataProvider<'T> =
         /// <summary>
         /// An optional event to signal that an element or root has changed.
         /// This will trigger the view to update the changed element/root and its children recursively (if shown).
@@ -7848,19 +8625,31 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// </returns>
         abstract resolveTreeItem: item: TreeItem * element: 'T * token: CancellationToken -> ProviderResult<TreeItem>
 
-    type [<AllowNullLiteral>] TreeItem =
+    [<AllowNullLiteral>]
+    type TreeItem =
         /// <summary>A human-readable string describing this item. When <c>falsy</c>, it is derived from <see cref="TreeItem.resourceUri">resourceUri</see>.</summary>
         abstract label: U2<string, TreeItemLabel> option with get, set
         /// Optional id for the tree item that has to be unique across tree. The id is used to preserve the selection and expansion state of the tree item.
         ///
         /// If not provided, an id is generated using the tree item's label. **Note** that when labels change, ids will change and that selection and expansion state cannot be kept stable anymore.
         abstract id: string option with get, set
+
         /// <summary>
         /// The icon path or <see cref="ThemeIcon" /> for the tree item.
         /// When <c>falsy</c>, <see cref="ThemeIcon.Folder">Folder Theme Icon</see> is assigned, if item is collapsible otherwise <see cref="ThemeIcon.File">File Theme Icon</see>.
         /// When a file or folder <see cref="ThemeIcon" /> is specified, icon is derived from the current file icon theme for the specified theme icon using <see cref="TreeItem.resourceUri">resourceUri</see> (if provided).
         /// </summary>
-        abstract iconPath: U4<string, Uri, {| light: U2<string, Uri>; dark: U2<string, Uri> |}, ThemeIcon> option with get, set
+        abstract iconPath:
+            U4<
+                string,
+                Uri,
+                {|
+                    light: U2<string, Uri>
+                    dark: U2<string, Uri>
+                |},
+                ThemeIcon
+             > option with get, set
+
         /// <summary>
         /// A human-readable string which is rendered less prominent.
         /// When <c>true</c>, it is derived from <see cref="TreeItem.resourceUri">resourceUri</see> and when <c>falsy</c>, it is not shown.
@@ -7911,16 +8700,20 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// </summary>
         abstract accessibilityInformation: AccessibilityInformation option with get, set
 
-    type [<AllowNullLiteral>] TreeItemStatic =
+    [<AllowNullLiteral>]
+    type TreeItemStatic =
         /// <param name="label">A human-readable string describing this item</param>
         /// <param name="collapsibleState" />
-        [<EmitConstructor>] abstract Create: label: U2<string, TreeItemLabel> * ?collapsibleState: TreeItemCollapsibleState -> TreeItem
+        [<EmitConstructor>]
+        abstract Create: label: U2<string, TreeItemLabel> * ?collapsibleState: TreeItemCollapsibleState -> TreeItem
+
         /// <param name="resourceUri">The <see cref="Uri" /> of the resource representing this item.</param>
         /// <param name="collapsibleState" />
-        [<EmitConstructor>] abstract Create: resourceUri: Uri * ?collapsibleState: TreeItemCollapsibleState -> TreeItem
+        [<EmitConstructor>]
+        abstract Create: resourceUri: Uri * ?collapsibleState: TreeItemCollapsibleState -> TreeItem
 
     /// Collapsible state of the tree item
-    type [<RequireQualifiedAccess>] TreeItemCollapsibleState =
+    type TreeItemCollapsibleState =
         /// Determines an item can be neither collapsed nor expanded. Implies it has no children.
         | None = 0
         /// Determines an item is collapsed
@@ -7929,7 +8722,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         | Expanded = 2
 
     /// <summary>Label describing the <see cref="TreeItem">Tree item</see></summary>
-    type [<AllowNullLiteral>] TreeItemLabel =
+    [<AllowNullLiteral>]
+    type TreeItemLabel =
         /// <summary>A human-readable string describing the <see cref="TreeItem">Tree item</see>.</summary>
         abstract label: string with get, set
         /// Ranges in the label to highlight. A range is defined as a tuple of two number where the
@@ -7937,7 +8731,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract highlights: ResizeArray<float * float> option with get, set
 
     /// Value-object describing what options a terminal should use.
-    type [<AllowNullLiteral>] TerminalOptions =
+    [<AllowNullLiteral>]
+    type TerminalOptions =
         /// A human-readable string which will be used to represent the terminal in the UI.
         abstract name: string option with get, set
         /// A path to a custom shell executable to be used in the terminal.
@@ -7988,7 +8783,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract isTransient: bool option with get, set
 
     /// Value-object describing what options a virtual process terminal should use.
-    type [<AllowNullLiteral>] ExtensionTerminalOptions =
+    [<AllowNullLiteral>]
+    type ExtensionTerminalOptions =
         /// A human-readable string which will be used to represent the terminal in the UI.
         abstract name: string with get, set
         /// <summary>
@@ -8013,7 +8809,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract isTransient: bool option with get, set
 
     /// Defines the interface of a terminal pty, enabling extensions to control a terminal.
-    type [<AllowNullLiteral>] Pseudoterminal =
+    [<AllowNullLiteral>]
+    type Pseudoterminal =
         /// <summary>
         /// An event that when fired will write data to the terminal. Unlike
         /// <see cref="Terminal.sendText" /> which sends text to the underlying child
@@ -8163,14 +8960,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract setDimensions: dimensions: TerminalDimensions -> unit
 
     /// Represents the dimensions of a terminal.
-    type [<AllowNullLiteral>] TerminalDimensions =
+    [<AllowNullLiteral>]
+    type TerminalDimensions =
         /// The number of columns in the terminal.
         abstract columns: float
         /// The number of rows in the terminal.
         abstract rows: float
 
     /// Represents how a terminal exited.
-    type [<AllowNullLiteral>] TerminalExitStatus =
+    [<AllowNullLiteral>]
+    type TerminalExitStatus =
         /// <summary>
         /// The exit code that a terminal exited with, it can have the following values:
         /// - Zero: the terminal process or custom execution succeeded.
@@ -8181,7 +8980,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract code: float option
 
     /// A type of mutation that can be applied to an environment variable.
-    type [<RequireQualifiedAccess>] EnvironmentVariableMutatorType =
+    type EnvironmentVariableMutatorType =
         /// Replace the variable's existing value.
         | Replace = 1
         /// Append to the end of the variable's existing value.
@@ -8190,14 +8989,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         | Prepend = 3
 
     /// A type of mutation and its value to be applied to an environment variable.
-    type [<AllowNullLiteral>] EnvironmentVariableMutator =
+    [<AllowNullLiteral>]
+    type EnvironmentVariableMutator =
         /// The type of mutation that will occur to the variable.
         abstract ``type``: EnvironmentVariableMutatorType
         /// The value to use for the variable.
         abstract value: string
 
     /// A collection of mutations that an extension can apply to a process environment.
-    type [<AllowNullLiteral>] EnvironmentVariableCollection =
+    [<AllowNullLiteral>]
+    type EnvironmentVariableCollection =
         /// Whether the collection should be cached for the workspace and applied to the terminal
         /// across window reloads. When true the collection will be active immediately such when the
         /// window reloads. Additionally, this API will return the cached version if it exists. The
@@ -8234,10 +9035,15 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <summary>Gets the mutator that this collection applies to a variable, if any.</summary>
         /// <param name="variable">The variable to get the mutator for.</param>
         abstract get: variable: string -> EnvironmentVariableMutator option
+
         /// <summary>Iterate over each mutator in this collection.</summary>
         /// <param name="callback">Function to execute for each entry.</param>
         /// <param name="thisArg">The <c>this</c> context used when invoking the handler function.</param>
-        abstract forEach: callback: (string -> EnvironmentVariableMutator -> EnvironmentVariableCollection -> obj option) * ?thisArg: obj -> unit
+        abstract forEach:
+            callback: (string -> EnvironmentVariableMutator -> EnvironmentVariableCollection -> obj option) *
+            ?thisArg: obj ->
+                unit
+
         /// <summary>Deletes this collection's mutator for a variable.</summary>
         /// <param name="variable">The variable to delete the mutator for.</param>
         abstract delete: variable: string -> unit
@@ -8246,7 +9052,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// A location in the editor at which progress information can be shown. It depends on the
     /// location how progress is visually represented.
-    type [<RequireQualifiedAccess>] ProgressLocation =
+    type ProgressLocation =
         /// Show progress for the source control viewlet, as overlay for the icon and as progress bar
         /// inside the viewlet (when visible). Neither supports cancellation nor discrete progress nor
         /// a label to describe the operation.
@@ -8261,7 +9067,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         | Notification = 15
 
     /// Value-object describing where and how progress should show.
-    type [<AllowNullLiteral>] ProgressOptions =
+    [<AllowNullLiteral>]
+    type ProgressOptions =
         /// The location at which progress should show.
         abstract location: U2<ProgressLocation, {| viewId: string |}> with get, set
         /// A human-readable string which will be used to describe the
@@ -8296,7 +9103,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     ///
     /// See <see cref="QuickPick" /> and <see cref="InputBox" /> for concrete UIs.
     /// </summary>
-    type [<AllowNullLiteral>] QuickInput =
+    [<AllowNullLiteral>]
+    type QuickInput =
         /// An optional title.
         abstract title: string option with get, set
         /// An optional current step count.
@@ -8351,7 +9159,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// is easier to use. <see cref="window.createQuickPick" /> should be used
     /// when <see cref="window.showQuickPick" /> does not offer the required flexibility.
     /// </summary>
-    type [<AllowNullLiteral>] QuickPick<'T when 'T :> QuickPickItem> =
+    [<AllowNullLiteral>]
+    type QuickPick<'T when 'T :> QuickPickItem> =
         inherit QuickInput
         /// Current value of the filter text.
         abstract value: string with get, set
@@ -8398,7 +9207,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// is easier to use. <see cref="window.createInputBox" /> should be used
     /// when <see cref="window.showInputBox" /> does not offer the required flexibility.
     /// </summary>
-    type [<AllowNullLiteral>] InputBox =
+    [<AllowNullLiteral>]
+    type InputBox =
         inherit QuickInput
         /// Current input value.
         abstract value: string with get, set
@@ -8420,18 +9230,20 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract validationMessage: string option with get, set
 
     /// <summary>Button for an action in a <see cref="QuickPick" /> or <see cref="InputBox" />.</summary>
-    type [<AllowNullLiteral>] QuickInputButton =
+    [<AllowNullLiteral>]
+    type QuickInputButton =
         /// Icon for the button.
         abstract iconPath: U3<Uri, {| light: Uri; dark: Uri |}, ThemeIcon>
         /// An optional tooltip.
         abstract tooltip: string option
 
     /// <summary>Predefined buttons for <see cref="QuickPick" /> and <see cref="InputBox" />.</summary>
-    type [<AllowNullLiteral>] QuickInputButtons =
-        interface end
+    [<AllowNullLiteral>]
+    type QuickInputButtons = interface end
 
     /// <summary>Predefined buttons for <see cref="QuickPick" /> and <see cref="InputBox" />.</summary>
-    type [<AllowNullLiteral>] QuickInputButtonsStatic =
+    [<AllowNullLiteral>]
+    type QuickInputButtonsStatic =
         /// <summary>
         /// A back button for <see cref="QuickPick" /> and <see cref="InputBox" />.
         ///
@@ -8444,14 +9256,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// An event signaling when a button in a particular <see cref="QuickPickItem" /> was triggered.
     /// This event does not fire for buttons in the title bar.
     /// </summary>
-    type [<AllowNullLiteral>] QuickPickItemButtonEvent<'T when 'T :> QuickPickItem> =
+    [<AllowNullLiteral>]
+    type QuickPickItemButtonEvent<'T when 'T :> QuickPickItem> =
         /// The button that was clicked.
         abstract button: QuickInputButton
         /// The item that the button belongs to.
         abstract item: 'T
 
     /// <summary>An event describing an individual change in the text of a <see cref="TextDocument">document</see>.</summary>
-    type [<AllowNullLiteral>] TextDocumentContentChangeEvent =
+    [<AllowNullLiteral>]
+    type TextDocumentContentChangeEvent =
         /// The range that got replaced.
         abstract range: Range
         /// The offset of the range that got replaced.
@@ -8461,14 +9275,15 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// The new text for the range.
         abstract text: string
 
-    type [<RequireQualifiedAccess>] TextDocumentChangeReason =
+    type TextDocumentChangeReason =
         /// The text change is caused by an undo operation.
         | Undo = 1
         /// The text change is caused by an redo operation.
         | Redo = 2
 
     /// <summary>An event describing a transactional <see cref="TextDocument">document</see> change.</summary>
-    type [<AllowNullLiteral>] TextDocumentChangeEvent =
+    [<AllowNullLiteral>]
+    type TextDocumentChangeEvent =
         /// The affected document.
         abstract document: TextDocument
         /// An array of content changes.
@@ -8480,7 +9295,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract reason: TextDocumentChangeReason option
 
     /// Represents reasons why a text document is saved.
-    type [<RequireQualifiedAccess>] TextDocumentSaveReason =
+    type TextDocumentSaveReason =
         /// Manually triggered, e.g. by the user pressing save, by starting debugging,
         /// or by an API call.
         | Manual = 1
@@ -8496,7 +9311,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// {@linkcode TextDocumentWillSaveEvent.waitUntil waitUntil}-function with a thenable
     /// that resolves to an array of <see cref="TextEdit">text edits</see>.
     /// </summary>
-    type [<AllowNullLiteral>] TextDocumentWillSaveEvent =
+    [<AllowNullLiteral>]
+    type TextDocumentWillSaveEvent =
         /// The document that will be saved.
         abstract document: TextDocument
         /// The reason why save was triggered.
@@ -8536,7 +9352,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// call the {@linkcode FileWillCreateEvent.waitUntil waitUntil}-function with a
     /// thenable that resolves to a <see cref="WorkspaceEdit">workspace edit</see>.
     /// </summary>
-    type [<AllowNullLiteral>] FileWillCreateEvent =
+    [<AllowNullLiteral>]
+    type FileWillCreateEvent =
         /// A cancellation token.
         abstract token: CancellationToken
         /// The files that are going to be created.
@@ -8568,7 +9385,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract waitUntil: thenable: Thenable<obj option> -> unit
 
     /// An event that is fired after files are created.
-    type [<AllowNullLiteral>] FileCreateEvent =
+    [<AllowNullLiteral>]
+    type FileCreateEvent =
         /// The files that got created.
         abstract files: ResizeArray<Uri>
 
@@ -8579,7 +9397,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// call the <see cref="FileWillCreateEvent.waitUntil">`waitUntil</see>-function with a
     /// thenable that resolves to a <see cref="WorkspaceEdit">workspace edit</see>.
     /// </summary>
-    type [<AllowNullLiteral>] FileWillDeleteEvent =
+    [<AllowNullLiteral>]
+    type FileWillDeleteEvent =
         /// A cancellation token.
         abstract token: CancellationToken
         /// The files that are going to be deleted.
@@ -8611,7 +9430,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract waitUntil: thenable: Thenable<obj option> -> unit
 
     /// An event that is fired after files are deleted.
-    type [<AllowNullLiteral>] FileDeleteEvent =
+    [<AllowNullLiteral>]
+    type FileDeleteEvent =
         /// The files that got deleted.
         abstract files: ResizeArray<Uri>
 
@@ -8622,7 +9442,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// call the <see cref="FileWillCreateEvent.waitUntil">`waitUntil</see>-function with a
     /// thenable that resolves to a <see cref="WorkspaceEdit">workspace edit</see>.
     /// </summary>
-    type [<AllowNullLiteral>] FileWillRenameEvent =
+    [<AllowNullLiteral>]
+    type FileWillRenameEvent =
         /// A cancellation token.
         abstract token: CancellationToken
         /// The files that are going to be renamed.
@@ -8654,12 +9475,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract waitUntil: thenable: Thenable<obj option> -> unit
 
     /// An event that is fired after files are renamed.
-    type [<AllowNullLiteral>] FileRenameEvent =
+    [<AllowNullLiteral>]
+    type FileRenameEvent =
         /// The files that got renamed.
         abstract files: ReadonlyArray<{| oldUri: Uri; newUri: Uri |}>
 
     /// <summary>An event describing a change to the set of <see cref="workspace.workspaceFolders">workspace folders</see>.</summary>
-    type [<AllowNullLiteral>] WorkspaceFoldersChangeEvent =
+    [<AllowNullLiteral>]
+    type WorkspaceFoldersChangeEvent =
         /// Added workspace folders.
         abstract added: ResizeArray<WorkspaceFolder>
         /// Removed workspace folders.
@@ -8667,7 +9490,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// A workspace folder is one of potentially many roots opened by the editor. All workspace folders
     /// are equal which means there is no notion of an active or primary workspace folder.
-    type [<AllowNullLiteral>] WorkspaceFolder =
+    [<AllowNullLiteral>]
+    type WorkspaceFolder =
         /// <summary>
         /// The associated uri for this workspace folder.
         ///
@@ -8701,7 +9525,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// </summary>
     module Workspace =
 
-        type [<AllowNullLiteral>] IExports =
+        [<AllowNullLiteral>]
+        type IExports =
             /// <summary>
             /// A <see cref="FileSystem">file system</see> instance that allows to interact with local and remote
             /// files, e.g. <c>vscode.workspace.fs.readDirectory(someUri)</c> allows to retrieve all entries
@@ -8709,6 +9534,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// file.
             /// </summary>
             abstract fs: FileSystem
+
             /// <summary>
             /// The uri of the first entry of {@linkcode workspace.workspaceFolders workspaceFolders}
             /// as <c>string</c>. <c>undefined</c> if there is no first entry.
@@ -8718,6 +9544,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// </summary>
             [<Obsolete("Use {")>]
             abstract rootPath: string option
+
             /// <summary>
             /// List of workspace folders (0-N) that are open in the editor. <c>undefined</c> when no workspace
             /// has been opened.
@@ -8798,6 +9625,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// </param>
             /// <returns>A path relative to the root or the input.</returns>
             abstract asRelativePath: pathOrUri: U2<string, Uri> * ?includeWorkspaceFolder: bool -> string
+
             /// <summary>
             /// This method replaces <c>deleteCount</c> <see cref="workspace.workspaceFolders">workspace folders</see> starting at index <c>start</c>
             /// by an optional set of <c>workspaceFoldersToAdd</c> on the <c>vscode.workspace.workspaceFolders</c> array. This "splice"
@@ -8844,7 +9672,12 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// true if the operation was successfully started and false otherwise if arguments were used that would result
             /// in invalid workspace folder state (e.g. 2 folders with the same URI).
             /// </returns>
-            abstract updateWorkspaceFolders: start: float * deleteCount: float option * [<ParamArray>] workspaceFoldersToAdd: {| uri: Uri; name: string option |}[] -> bool
+            abstract updateWorkspaceFolders:
+                start: float *
+                deleteCount: float option *
+                [<ParamArray>] workspaceFoldersToAdd: {| uri: Uri; name: string option |}[] ->
+                    bool
+
             /// <summary>
             /// Creates a file system watcher that is notified on file events (create, change, delete)
             /// depending on the parameters provided.
@@ -8954,7 +9787,13 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="ignoreChangeEvents">Ignore when files have been changed.</param>
             /// <param name="ignoreDeleteEvents">Ignore when files have been deleted.</param>
             /// <returns>A new file system watcher instance. Must be disposed when no longer needed.</returns>
-            abstract createFileSystemWatcher: globPattern: GlobPattern * ?ignoreCreateEvents: bool * ?ignoreChangeEvents: bool * ?ignoreDeleteEvents: bool -> FileSystemWatcher
+            abstract createFileSystemWatcher:
+                globPattern: GlobPattern *
+                ?ignoreCreateEvents: bool *
+                ?ignoreChangeEvents: bool *
+                ?ignoreDeleteEvents: bool ->
+                    FileSystemWatcher
+
             /// <summary>Find files across all <see cref="workspace.workspaceFolders">workspace folders</see> in the workspace.</summary>
             /// <example>findFiles('**​/*.js', '**​/node_modules/**', 10)</example>
             /// <param name="include">
@@ -8973,7 +9812,10 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// A thenable that resolves to an array of resource identifiers. Will return no results if no
             /// <see cref="workspace.workspaceFolders">workspace folders</see> are opened.
             /// </returns>
-            abstract findFiles: ``include``: GlobPattern * ?exclude: GlobPattern * ?maxResults: float * ?token: CancellationToken -> Thenable<ResizeArray<Uri>>
+            abstract findFiles:
+                ``include``: GlobPattern * ?exclude: GlobPattern * ?maxResults: float * ?token: CancellationToken ->
+                    Thenable<ResizeArray<Uri>>
+
             /// <summary>Save all dirty files.</summary>
             /// <param name="includeUntitled">Also save files that have been created during this session.</param>
             /// <returns>
@@ -9023,6 +9865,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="fileName">A name of a file on disk.</param>
             /// <returns>A promise that resolves to a <see cref="TextDocument">document</see>.</returns>
             abstract openTextDocument: fileName: string -> Thenable<TextDocument>
+
             /// <summary>
             /// Opens an untitled text document. The editor will prompt the user for a file
             /// path when the document is to be saved. The <c>options</c> parameter allows to
@@ -9030,7 +9873,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// </summary>
             /// <param name="options">Options to control how the document will be created.</param>
             /// <returns>A promise that resolves to a <see cref="TextDocument">document</see>.</returns>
-            abstract openTextDocument: ?options: {| language: string option; content: string option |} -> Thenable<TextDocument>
+            abstract openTextDocument:
+                ?options:
+                    {|
+                        language: string option
+                        content: string option
+                    |} ->
+                    Thenable<TextDocument>
+
             /// <summary>
             /// Register a text document content provider.
             ///
@@ -9039,7 +9889,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="scheme">The uri-scheme to register for.</param>
             /// <param name="provider">A content provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerTextDocumentContentProvider: scheme: string * provider: TextDocumentContentProvider -> Disposable
+            abstract registerTextDocumentContentProvider:
+                scheme: string * provider: TextDocumentContentProvider -> Disposable
+
             /// <summary>
             /// An event that is emitted when a <see cref="TextDocument">text document</see> is opened or when the language id
             /// of a text document <see cref="languages.setTextDocumentLanguage">has been changed</see>.
@@ -9109,6 +9961,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="content">The initial contents of the notebook.</param>
             /// <returns>A promise that resolves to a <see cref="NotebookDocument">notebook</see>.</returns>
             abstract openNotebookDocument: notebookType: string * ?content: NotebookData -> Thenable<NotebookDocument>
+
             /// <summary>
             /// Register a <see cref="NotebookSerializer">notebook serializer</see>.
             ///
@@ -9119,7 +9972,10 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="serializer">A notebook serialzier.</param>
             /// <param name="options">Optional context options that define what parts of a notebook should be persisted</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this serializer when being disposed.</returns>
-            abstract registerNotebookSerializer: notebookType: string * serializer: NotebookSerializer * ?options: NotebookDocumentContentOptions -> Disposable
+            abstract registerNotebookSerializer:
+                notebookType: string * serializer: NotebookSerializer * ?options: NotebookDocumentContentOptions ->
+                    Disposable
+
             /// <summary>An event that is emitted when a <see cref="NotebookDocument">notebook</see> is opened.</summary>
             abstract onDidOpenNotebookDocument: Event<NotebookDocument>
             /// <summary>
@@ -9198,12 +10054,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             abstract getConfiguration: ?section: string * ?scope: ConfigurationScope -> WorkspaceConfiguration
             /// <summary>An event that is emitted when the <see cref="WorkspaceConfiguration">configuration</see> changed.</summary>
             abstract onDidChangeConfiguration: Event<ConfigurationChangeEvent>
+
             /// <summary>Register a task provider.</summary>
             /// <param name="type">The task kind type this provider is registered for.</param>
             /// <param name="provider">A task provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
             [<Obsolete("Use the corresponding function on the `tasks` namespace instead")>]
             abstract registerTaskProvider: ``type``: string * provider: TaskProvider -> Disposable
+
             /// <summary>
             /// Register a filesystem provider for a given scheme, e.g. <c>ftp</c>.
             ///
@@ -9214,7 +10072,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="provider">The filesystem provider.</param>
             /// <param name="options">Immutable metadata about the provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerFileSystemProvider: scheme: string * provider: FileSystemProvider * ?options: {| isCaseSensitive: bool option; isReadonly: bool option |} -> Disposable
+            abstract registerFileSystemProvider:
+                scheme: string *
+                provider: FileSystemProvider *
+                ?options:
+                    {|
+                        isCaseSensitive: bool option
+                        isReadonly: bool option
+                    |} ->
+                    Disposable
+
             /// When true, the user has explicitly trusted the contents of the workspace.
             abstract isTrusted: bool
             /// Event that fires when the current workspace has been trusted.
@@ -9227,10 +10094,19 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// a '<see cref="WorkspaceFolder" />'
     /// </summary>
     type ConfigurationScope =
-        U4<Uri, TextDocument, WorkspaceFolder, {| uri: Uri option; languageId: string |}>
+        U4<
+            Uri,
+            TextDocument,
+            WorkspaceFolder,
+            {|
+                uri: Uri option
+                languageId: string
+            |}
+         >
 
     /// An event describing the change in Configuration
-    type [<AllowNullLiteral>] ConfigurationChangeEvent =
+    [<AllowNullLiteral>]
+    type ConfigurationChangeEvent =
         /// <summary>
         /// Checks if the given section has changed.
         /// If scope is provided, checks if the section has changed for resources under the given scope.
@@ -9270,7 +10146,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// </summary>
     module Languages =
 
-        type [<AllowNullLiteral>] IExports =
+        [<AllowNullLiteral>]
+        type IExports =
             /// <summary>Return the identifiers of all known languages.</summary>
             /// <returns>Promise resolving to an array of identifier strings.</returns>
             abstract getLanguages: unit -> Thenable<ResizeArray<string>>
@@ -9350,6 +10227,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="id">The identifier of the item.</param>
             /// <param name="selector">The document selector that defines for what editors the item shows.</param>
             abstract createLanguageStatusItem: id: string * selector: DocumentSelector -> LanguageStatusItem
+
             /// <summary>
             /// Register a completion provider.
             ///
@@ -9368,7 +10246,12 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="provider">A completion provider.</param>
             /// <param name="triggerCharacters">Trigger completion when the user types one of the characters.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerCompletionItemProvider: selector: DocumentSelector * provider: CompletionItemProvider * [<ParamArray>] triggerCharacters: string[] -> Disposable
+            abstract registerCompletionItemProvider:
+                selector: DocumentSelector *
+                provider: CompletionItemProvider *
+                [<ParamArray>] triggerCharacters: string[] ->
+                    Disposable
+
             /// <summary>
             /// Register a code action provider.
             ///
@@ -9380,7 +10263,10 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="provider">A code action provider.</param>
             /// <param name="metadata">Metadata about the kind of code actions the provider provides.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerCodeActionsProvider: selector: DocumentSelector * provider: CodeActionProvider * ?metadata: CodeActionProviderMetadata -> Disposable
+            abstract registerCodeActionsProvider:
+                selector: DocumentSelector * provider: CodeActionProvider * ?metadata: CodeActionProviderMetadata ->
+                    Disposable
+
             /// <summary>
             /// Register a code lens provider.
             ///
@@ -9403,6 +10289,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="provider">A definition provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
             abstract registerDefinitionProvider: selector: DocumentSelector * provider: DefinitionProvider -> Disposable
+
             /// <summary>
             /// Register an implementation provider.
             ///
@@ -9413,7 +10300,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">An implementation provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerImplementationProvider: selector: DocumentSelector * provider: ImplementationProvider -> Disposable
+            abstract registerImplementationProvider:
+                selector: DocumentSelector * provider: ImplementationProvider -> Disposable
+
             /// <summary>
             /// Register a type definition provider.
             ///
@@ -9424,7 +10313,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">A type definition provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerTypeDefinitionProvider: selector: DocumentSelector * provider: TypeDefinitionProvider -> Disposable
+            abstract registerTypeDefinitionProvider:
+                selector: DocumentSelector * provider: TypeDefinitionProvider -> Disposable
+
             /// <summary>
             /// Register a declaration provider.
             ///
@@ -9435,7 +10326,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">A declaration provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerDeclarationProvider: selector: DocumentSelector * provider: DeclarationProvider -> Disposable
+            abstract registerDeclarationProvider:
+                selector: DocumentSelector * provider: DeclarationProvider -> Disposable
+
             /// <summary>
             /// Register a hover provider.
             ///
@@ -9447,6 +10340,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="provider">A hover provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
             abstract registerHoverProvider: selector: DocumentSelector * provider: HoverProvider -> Disposable
+
             /// <summary>
             /// Register a provider that locates evaluatable expressions in text documents.
             /// The editor will evaluate the expression in the active debug session and will show the result in the debug hover.
@@ -9456,7 +10350,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">An evaluatable expression provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerEvaluatableExpressionProvider: selector: DocumentSelector * provider: EvaluatableExpressionProvider -> Disposable
+            abstract registerEvaluatableExpressionProvider:
+                selector: DocumentSelector * provider: EvaluatableExpressionProvider -> Disposable
+
             /// <summary>
             /// Register a provider that returns data for the debugger's 'inline value' feature.
             /// Whenever the generic debugger has stopped in a source file, providers registered for the language of the file
@@ -9469,7 +10365,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">An inline values provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerInlineValuesProvider: selector: DocumentSelector * provider: InlineValuesProvider -> Disposable
+            abstract registerInlineValuesProvider:
+                selector: DocumentSelector * provider: InlineValuesProvider -> Disposable
+
             /// <summary>
             /// Register a document highlight provider.
             ///
@@ -9480,7 +10378,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">A document highlight provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerDocumentHighlightProvider: selector: DocumentSelector * provider: DocumentHighlightProvider -> Disposable
+            abstract registerDocumentHighlightProvider:
+                selector: DocumentSelector * provider: DocumentHighlightProvider -> Disposable
+
             /// <summary>
             /// Register a document symbol provider.
             ///
@@ -9492,7 +10392,12 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="provider">A document symbol provider.</param>
             /// <param name="metaData">metadata about the provider</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerDocumentSymbolProvider: selector: DocumentSelector * provider: DocumentSymbolProvider * ?metaData: DocumentSymbolProviderMetadata -> Disposable
+            abstract registerDocumentSymbolProvider:
+                selector: DocumentSelector *
+                provider: DocumentSymbolProvider *
+                ?metaData: DocumentSymbolProviderMetadata ->
+                    Disposable
+
             /// <summary>
             /// Register a workspace symbol provider.
             ///
@@ -9525,6 +10430,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="provider">A rename provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
             abstract registerRenameProvider: selector: DocumentSelector * provider: RenameProvider -> Disposable
+
             /// <summary>
             /// Register a semantic tokens provider for a whole document.
             ///
@@ -9535,7 +10441,10 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">A document semantic tokens provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerDocumentSemanticTokensProvider: selector: DocumentSelector * provider: DocumentSemanticTokensProvider * legend: SemanticTokensLegend -> Disposable
+            abstract registerDocumentSemanticTokensProvider:
+                selector: DocumentSelector * provider: DocumentSemanticTokensProvider * legend: SemanticTokensLegend ->
+                    Disposable
+
             /// <summary>
             /// Register a semantic tokens provider for a document range.
             ///
@@ -9552,7 +10461,12 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">A document range semantic tokens provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerDocumentRangeSemanticTokensProvider: selector: DocumentSelector * provider: DocumentRangeSemanticTokensProvider * legend: SemanticTokensLegend -> Disposable
+            abstract registerDocumentRangeSemanticTokensProvider:
+                selector: DocumentSelector *
+                provider: DocumentRangeSemanticTokensProvider *
+                legend: SemanticTokensLegend ->
+                    Disposable
+
             /// <summary>
             /// Register a formatting provider for a document.
             ///
@@ -9563,7 +10477,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">A document formatting edit provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerDocumentFormattingEditProvider: selector: DocumentSelector * provider: DocumentFormattingEditProvider -> Disposable
+            abstract registerDocumentFormattingEditProvider:
+                selector: DocumentSelector * provider: DocumentFormattingEditProvider -> Disposable
+
             /// <summary>
             /// Register a formatting provider for a document range.
             ///
@@ -9578,7 +10494,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">A document range formatting edit provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerDocumentRangeFormattingEditProvider: selector: DocumentSelector * provider: DocumentRangeFormattingEditProvider -> Disposable
+            abstract registerDocumentRangeFormattingEditProvider:
+                selector: DocumentSelector * provider: DocumentRangeFormattingEditProvider -> Disposable
+
             /// <summary>
             /// Register a formatting provider that works on type. The provider is active when the user enables the setting <c>editor.formatOnType</c>.
             ///
@@ -9591,7 +10509,13 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="firstTriggerCharacter">A character on which formatting should be triggered, like <c>}</c>.</param>
             /// <param name="moreTriggerCharacter">More trigger characters.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerOnTypeFormattingEditProvider: selector: DocumentSelector * provider: OnTypeFormattingEditProvider * firstTriggerCharacter: string * [<ParamArray>] moreTriggerCharacter: string[] -> Disposable
+            abstract registerOnTypeFormattingEditProvider:
+                selector: DocumentSelector *
+                provider: OnTypeFormattingEditProvider *
+                firstTriggerCharacter: string *
+                [<ParamArray>] moreTriggerCharacter: string[] ->
+                    Disposable
+
             /// <summary>
             /// Register a signature help provider.
             ///
@@ -9604,8 +10528,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="triggerCharacters">Trigger signature help when the user types one of the characters, like <c>,</c> or <c>(</c>.</param>
             /// <param name="metadata">Information about the provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerSignatureHelpProvider: selector: DocumentSelector * provider: SignatureHelpProvider * [<ParamArray>] triggerCharacters: string[] -> Disposable
-            abstract registerSignatureHelpProvider: selector: DocumentSelector * provider: SignatureHelpProvider * metadata: SignatureHelpProviderMetadata -> Disposable
+            abstract registerSignatureHelpProvider:
+                selector: DocumentSelector *
+                provider: SignatureHelpProvider *
+                [<ParamArray>] triggerCharacters: string[] ->
+                    Disposable
+
+            abstract registerSignatureHelpProvider:
+                selector: DocumentSelector * provider: SignatureHelpProvider * metadata: SignatureHelpProviderMetadata ->
+                    Disposable
+
             /// <summary>
             /// Register a document link provider.
             ///
@@ -9616,7 +10548,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">A document link provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerDocumentLinkProvider: selector: DocumentSelector * provider: DocumentLinkProvider -> Disposable
+            abstract registerDocumentLinkProvider:
+                selector: DocumentSelector * provider: DocumentLinkProvider -> Disposable
+
             /// <summary>
             /// Register a color provider.
             ///
@@ -9639,6 +10573,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="provider">An inlay hints provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
             abstract registerInlayHintsProvider: selector: DocumentSelector * provider: InlayHintsProvider -> Disposable
+
             /// <summary>
             /// Register a folding range provider.
             ///
@@ -9653,7 +10588,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">A folding range provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerFoldingRangeProvider: selector: DocumentSelector * provider: FoldingRangeProvider -> Disposable
+            abstract registerFoldingRangeProvider:
+                selector: DocumentSelector * provider: FoldingRangeProvider -> Disposable
+
             /// <summary>
             /// Register a selection range provider.
             ///
@@ -9664,17 +10601,23 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">A selection range provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerSelectionRangeProvider: selector: DocumentSelector * provider: SelectionRangeProvider -> Disposable
+            abstract registerSelectionRangeProvider:
+                selector: DocumentSelector * provider: SelectionRangeProvider -> Disposable
+
             /// <summary>Register a call hierarchy provider.</summary>
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">A call hierarchy provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerCallHierarchyProvider: selector: DocumentSelector * provider: CallHierarchyProvider -> Disposable
+            abstract registerCallHierarchyProvider:
+                selector: DocumentSelector * provider: CallHierarchyProvider -> Disposable
+
             /// <summary>Register a type hierarchy provider.</summary>
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">A type hierarchy provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerTypeHierarchyProvider: selector: DocumentSelector * provider: TypeHierarchyProvider -> Disposable
+            abstract registerTypeHierarchyProvider:
+                selector: DocumentSelector * provider: TypeHierarchyProvider -> Disposable
+
             /// <summary>
             /// Register a linked editing range provider.
             ///
@@ -9685,7 +10628,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">A linked editing range provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerLinkedEditingRangeProvider: selector: DocumentSelector * provider: LinkedEditingRangeProvider -> Disposable
+            abstract registerLinkedEditingRangeProvider:
+                selector: DocumentSelector * provider: LinkedEditingRangeProvider -> Disposable
+
             /// <summary>Set a <see cref="LanguageConfiguration">language configuration</see> for a language.</summary>
             /// <param name="language">A language identifier like <c>typescript</c>.</param>
             /// <param name="configuration">Language configuration.</param>
@@ -9693,7 +10638,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             abstract setLanguageConfiguration: language: string * configuration: LanguageConfiguration -> Disposable
 
     /// A notebook cell kind.
-    type [<RequireQualifiedAccess>] NotebookCellKind =
+    type NotebookCellKind =
         /// A markup-cell is formatted source that is used for display.
         | Markup = 1
         /// <summary>
@@ -9708,7 +10653,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     ///
     /// NotebookCell instances are immutable and are kept in sync for as long as they are part of their notebook.
     /// </summary>
-    type [<AllowNullLiteral>] NotebookCell =
+    [<AllowNullLiteral>]
+    type NotebookCell =
         /// <summary>
         /// The index of this cell in its <see cref="NotebookDocument.cellAt">containing notebook</see>. The
         /// index is updated when a cell is moved within its notebook. The index is <c>-1</c>
@@ -9733,13 +10679,21 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// Additional properties of the NotebookEditor are available in the proposed
     /// API, which will be finalized later.
     /// </summary>
-    type [<AllowNullLiteral>] NotebookEditor =
-        interface end
+    [<AllowNullLiteral>]
+    type NotebookEditor = interface end
 
     /// <summary>Renderer messaging is used to communicate with a single renderer. It's returned from <see cref="notebooks.createRendererMessaging" />.</summary>
-    type [<AllowNullLiteral>] NotebookRendererMessaging =
+    [<AllowNullLiteral>]
+    type NotebookRendererMessaging =
         /// An event that fires when a message is received from a renderer.
-        abstract onDidReceiveMessage: Event<{| editor: NotebookEditor; message: obj option |}>
+        abstract onDidReceiveMessage:
+            Event<
+                {|
+                    editor: NotebookEditor
+                    message: obj option
+                |}
+             >
+
         /// <summary>Send a message to one or all renderer.</summary>
         /// <param name="message">Message to send</param>
         /// <param name="editor">
@@ -9756,7 +10710,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// Represents a notebook which itself is a sequence of <see cref="NotebookCell">code or markup cells</see>. Notebook documents are
     /// created from <see cref="NotebookData">notebook data</see>.
     /// </summary>
-    type [<AllowNullLiteral>] NotebookDocument =
+    [<AllowNullLiteral>]
+    type NotebookDocument =
         /// <summary>
         /// The associated uri for this notebook.
         ///
@@ -9802,7 +10757,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract save: unit -> Thenable<bool>
 
     /// The summary of a notebook cell execution.
-    type [<AllowNullLiteral>] NotebookCellExecutionSummary =
+    [<AllowNullLiteral>]
+    type NotebookCellExecutionSummary =
         /// The order in which the execution happened.
         abstract executionOrder: float option
         /// If the execution finished successfully.
@@ -9812,34 +10768,45 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// A notebook range represents an ordered pair of two cell indices.
     /// It is guaranteed that start is less than or equal to end.
-    type [<AllowNullLiteral>] NotebookRange =
+    [<AllowNullLiteral>]
+    type NotebookRange =
         /// The zero-based start index of this range.
         abstract start: float
         /// The exclusive end index of this range (zero-based).
         abstract ``end``: float
         /// <summary><c>true</c> if <c>start</c> and <c>end</c> are equal.</summary>
         abstract isEmpty: bool
+
         /// <summary>Derive a new range for this range.</summary>
         /// <param name="change">An object that describes a change to this range.</param>
         /// <returns>
         /// A range that reflects the given change. Will return <c>this</c> range if the change
         /// is not changing anything.
         /// </returns>
-        abstract ``with``: change: {| start: float option; ``end``: float option |} -> NotebookRange
+        abstract ``with``:
+            change:
+                {|
+                    start: float option
+                    ``end``: float option
+                |} ->
+                NotebookRange
 
     /// A notebook range represents an ordered pair of two cell indices.
     /// It is guaranteed that start is less than or equal to end.
-    type [<AllowNullLiteral>] NotebookRangeStatic =
+    [<AllowNullLiteral>]
+    type NotebookRangeStatic =
         /// <summary>
         /// Create a new notebook range. If <c>start</c> is not
         /// before or equal to <c>end</c>, the values will be swapped.
         /// </summary>
         /// <param name="start">start index</param>
         /// <param name="end">end index.</param>
-        [<EmitConstructor>] abstract Create: start: float * ``end``: float -> NotebookRange
+        [<EmitConstructor>]
+        abstract Create: start: float * ``end``: float -> NotebookRange
 
     /// <summary>One representation of a <see cref="NotebookCellOutput">notebook output</see>, defined by MIME type and data.</summary>
-    type [<AllowNullLiteral>] NotebookCellOutputItem =
+    [<AllowNullLiteral>]
+    type NotebookCellOutputItem =
         /// The mime type which determines how the {@linkcode NotebookCellOutputItem.data data}-property
         /// is interpreted.
         ///
@@ -9850,7 +10817,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract data: Uint8Array with get, set
 
     /// <summary>One representation of a <see cref="NotebookCellOutput">notebook output</see>, defined by MIME type and data.</summary>
-    type [<AllowNullLiteral>] NotebookCellOutputItemStatic =
+    [<AllowNullLiteral>]
+    type NotebookCellOutputItemStatic =
         /// <summary>
         /// Factory function to create a <c>NotebookCellOutputItem</c> from a string.
         ///
@@ -9893,17 +10861,20 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="value">An error object.</param>
         /// <returns>A new output item object.</returns>
         abstract error: value: Error -> NotebookCellOutputItem
+
         /// <summary>Create a new notebook cell output item.</summary>
         /// <param name="data">The value of the output item.</param>
         /// <param name="mime">The mime type of the output item.</param>
-        [<EmitConstructor>] abstract Create: data: Uint8Array * mime: string -> NotebookCellOutputItem
+        [<EmitConstructor>]
+        abstract Create: data: Uint8Array * mime: string -> NotebookCellOutputItem
 
     /// <summary>
     /// Notebook cell output represents a result of executing a cell. It is a container type for multiple
     /// <see cref="NotebookCellOutputItem">output items</see> where contained items represent the same result but
     /// use different MIME types.
     /// </summary>
-    type [<AllowNullLiteral>] NotebookCellOutput =
+    [<AllowNullLiteral>]
+    type NotebookCellOutput =
         /// The output items of this output. Each item must represent the same result. _Note_ that repeated
         /// MIME types per output is invalid and that the editor will just pick one of them.
         ///
@@ -9924,11 +10895,15 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// <see cref="NotebookCellOutputItem">output items</see> where contained items represent the same result but
     /// use different MIME types.
     /// </summary>
-    type [<AllowNullLiteral>] NotebookCellOutputStatic =
+    [<AllowNullLiteral>]
+    type NotebookCellOutputStatic =
         /// <summary>Create new notebook output.</summary>
         /// <param name="items">Notebook output items.</param>
         /// <param name="metadata">Optional metadata.</param>
-        [<EmitConstructor>] abstract Create: items: ResizeArray<NotebookCellOutputItem> * ?metadata: NotebookCellOutputStaticMetadata -> NotebookCellOutput
+        [<EmitConstructor>]
+        abstract Create:
+            items: ResizeArray<NotebookCellOutputItem> * ?metadata: NotebookCellOutputStaticMetadata ->
+                NotebookCellOutput
 
     /// <summary>
     /// Typescript interface contains an <see href="https://www.typescriptlang.org/docs/handbook/2/objects.html#index-signatures">index signature</see> (like <c>{ [key:string]: string }</c>).
@@ -9949,11 +10924,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// f (!! t)
     /// </code>
     /// </summary>
-    type [<AllowNullLiteral>] NotebookCellOutputStaticMetadata =
-        [<EmitIndexer>] abstract Item: key: string -> obj option with get, set
+    [<AllowNullLiteral>]
+    type NotebookCellOutputStaticMetadata =
+        [<EmitIndexer>]
+        abstract Item: key: string -> obj option with get, set
 
     /// NotebookCellData is the raw representation of notebook cells. Its is part of {@linkcode NotebookData}.
-    type [<AllowNullLiteral>] NotebookCellData =
+    [<AllowNullLiteral>]
+    type NotebookCellData =
         /// <summary>The <see cref="NotebookCellKind">kind</see> of this cell data.</summary>
         abstract kind: NotebookCellKind with get, set
         /// The source value of this cell data - either source code or formatted text.
@@ -9969,7 +10947,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract executionSummary: NotebookCellExecutionSummary option with get, set
 
     /// NotebookCellData is the raw representation of notebook cells. Its is part of {@linkcode NotebookData}.
-    type [<AllowNullLiteral>] NotebookCellDataStatic =
+    [<AllowNullLiteral>]
+    type NotebookCellDataStatic =
         /// <summary>
         /// Create new cell data. Minimal cell data specifies its kind, its source value, and the
         /// language identifier of its source.
@@ -9977,7 +10956,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="kind">The kind.</param>
         /// <param name="value">The source value.</param>
         /// <param name="languageId">The language identifier of the source value.</param>
-        [<EmitConstructor>] abstract Create: kind: NotebookCellKind * value: string * languageId: string -> NotebookCellData
+        [<EmitConstructor>]
+        abstract Create: kind: NotebookCellKind * value: string * languageId: string -> NotebookCellData
 
     /// <summary>
     /// Raw representation of a notebook.
@@ -9986,7 +10966,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// can create a {@linkcode NotebookDocument}.
     /// </summary>
     /// <seealso cref="NotebookSerializer" />
-    type [<AllowNullLiteral>] NotebookData =
+    [<AllowNullLiteral>]
+    type NotebookData =
         /// The cell data of this notebook data.
         abstract cells: ResizeArray<NotebookCellData> with get, set
         /// Arbitrary metadata of notebook data.
@@ -9999,10 +10980,12 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// can create a {@linkcode NotebookDocument}.
     /// </summary>
     /// <seealso cref="NotebookSerializer" />
-    type [<AllowNullLiteral>] NotebookDataStatic =
+    [<AllowNullLiteral>]
+    type NotebookDataStatic =
         /// <summary>Create new notebook data.</summary>
         /// <param name="cells">An array of cell data.</param>
-        [<EmitConstructor>] abstract Create: cells: ResizeArray<NotebookCellData> -> NotebookData
+        [<EmitConstructor>]
+        abstract Create: cells: ResizeArray<NotebookCellData> -> NotebookData
 
     /// <summary>
     /// The notebook serializer enables the editor to open notebook files.
@@ -10012,17 +10995,21 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// notebook serializer bridges this gap by deserializing bytes into notebook data and
     /// vice versa.
     /// </summary>
-    type [<AllowNullLiteral>] NotebookSerializer =
+    [<AllowNullLiteral>]
+    type NotebookSerializer =
         /// <summary>Deserialize contents of a notebook file into the notebook data structure.</summary>
         /// <param name="content">Contents of a notebook file.</param>
         /// <param name="token">A cancellation token.</param>
         /// <returns>Notebook data or a thenable that resolves to such.</returns>
-        abstract deserializeNotebook: content: Uint8Array * token: CancellationToken -> U2<NotebookData, Thenable<NotebookData>>
+        abstract deserializeNotebook:
+            content: Uint8Array * token: CancellationToken -> U2<NotebookData, Thenable<NotebookData>>
+
         /// <summary>Serialize notebook data into file contents.</summary>
         /// <param name="data">A notebook data structure.</param>
         /// <param name="token">A cancellation token.</param>
         /// <returns>An array of bytes or a thenable that resolves to such.</returns>
-        abstract serializeNotebook: data: NotebookData * token: CancellationToken -> U2<Uint8Array, Thenable<Uint8Array>>
+        abstract serializeNotebook:
+            data: NotebookData * token: CancellationToken -> U2<Uint8Array, Thenable<Uint8Array>>
 
     /// <summary>
     /// Notebook content options define what parts of a notebook are persisted. Note
@@ -10030,7 +11017,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// For instance, a notebook serializer can opt-out of saving outputs and in that case the editor doesn't mark a
     /// notebooks as <see cref="NotebookDocument.isDirty">dirty</see> when its output has changed.
     /// </summary>
-    type [<AllowNullLiteral>] NotebookDocumentContentOptions =
+    [<AllowNullLiteral>]
+    type NotebookDocumentContentOptions =
         /// Controls if output change events will trigger notebook document content change events and
         /// if it will be used in the diff editor, defaults to false. If the content provider doesn't
         /// persist the outputs in the file document, this should be set to true.
@@ -10048,7 +11036,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// <summary>Notebook controller affinity for notebook documents.</summary>
     /// <seealso cref="NotebookController.updateNotebookAffinity" />
-    type [<RequireQualifiedAccess>] NotebookControllerAffinity =
+    type NotebookControllerAffinity =
         /// Default affinity.
         | Default = 1
         /// A controller is preferred for a notebook.
@@ -10067,7 +11055,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// is expected to create and finalize a <see cref="NotebookCellExecution">notebook cell execution</see>. However, controllers are also free
     /// to create executions by themselves.
     /// </summary>
-    type [<AllowNullLiteral>] NotebookController =
+    [<AllowNullLiteral>]
+    type NotebookController =
         /// The identifier of this notebook controller.
         ///
         /// _Note_ that controllers are remembered by their identifier and that extensions should use
@@ -10111,11 +11100,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="cell">The notebook cell for which to create the execution.</param>
         /// <returns>A notebook cell execution.</returns>
         abstract createNotebookCellExecution: cell: NotebookCell -> NotebookCellExecution
+
         /// <summary>
         /// The execute handler is invoked when the run gestures in the UI are selected, e.g Run Cell, Run All,
         /// Run Selection etc. The execute handler is responsible for creating and managing <see cref="NotebookCellExecution">execution</see>-objects.
         /// </summary>
-        abstract executeHandler: (ResizeArray<NotebookCell> -> NotebookDocument -> NotebookController -> U2<unit, Thenable<unit>>) with get, set
+        abstract executeHandler:
+            (ResizeArray<NotebookCell> -> NotebookDocument -> NotebookController -> U2<unit, Thenable<unit>>) with get, set
+
         /// <summary>
         /// Optional interrupt handler.
         ///
@@ -10129,6 +11121,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// only be used when tokens cannot be supported.
         /// </summary>
         abstract interruptHandler: (NotebookDocument -> U2<unit, Thenable<unit>>) option with get, set
+
         /// <summary>
         /// An event that fires whenever a controller has been selected or un-selected for a notebook document.
         ///
@@ -10139,7 +11132,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// _Note_ that controller selection is persisted (by the controllers <see cref="NotebookController.id">id</see>) and restored as soon as a
         /// controller is re-created or as a notebook is <see cref="workspace.onDidOpenNotebookDocument">opened</see>.
         /// </summary>
-        abstract onDidChangeSelectedNotebooks: Event<{| notebook: NotebookDocument; selected: bool |}>
+        abstract onDidChangeSelectedNotebooks:
+            Event<
+                {|
+                    notebook: NotebookDocument
+                    selected: bool
+                |}
+             >
+
         /// <summary>
         /// A controller can set affinities for specific notebook documents. This allows a controller
         /// to be presented more prominent for some notebooks.
@@ -10158,7 +11158,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// When {@linkcode NotebookCellExecution.start start(...)} is called on the execution task, it enters the {@linkcode NotebookCellExecutionState.Executing Executing} state. When
     /// {@linkcode NotebookCellExecution.end end(...)} is called, it enters the {@linkcode NotebookCellExecutionState.Idle Idle} state.
     /// </summary>
-    type [<AllowNullLiteral>] NotebookCellExecution =
+    [<AllowNullLiteral>]
+    type NotebookCellExecution =
         /// <summary>The <see cref="NotebookCell">cell</see> for which this execution has been created.</summary>
         abstract cell: NotebookCell
         /// <summary>
@@ -10192,6 +11193,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// </param>
         /// <returns>A thenable that resolves when the operation finished.</returns>
         abstract clearOutput: ?cell: NotebookCell -> Thenable<unit>
+
         /// <summary>Replace the output of the cell that is executing or of another cell that is affected by this execution.</summary>
         /// <param name="out">Output that replaces the current output.</param>
         /// <param name="cell">
@@ -10199,7 +11201,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// this execution.
         /// </param>
         /// <returns>A thenable that resolves when the operation finished.</returns>
-        abstract replaceOutput: out: U2<NotebookCellOutput, ResizeArray<NotebookCellOutput>> * ?cell: NotebookCell -> Thenable<unit>
+        abstract replaceOutput:
+            out: U2<NotebookCellOutput, ResizeArray<NotebookCellOutput>> * ?cell: NotebookCell -> Thenable<unit>
+
         /// <summary>Append to the output of the cell that is executing or to another cell that is affected by this execution.</summary>
         /// <param name="out">Output that is appended to the current output.</param>
         /// <param name="cell">
@@ -10207,27 +11211,35 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// this execution.
         /// </param>
         /// <returns>A thenable that resolves when the operation finished.</returns>
-        abstract appendOutput: out: U2<NotebookCellOutput, ResizeArray<NotebookCellOutput>> * ?cell: NotebookCell -> Thenable<unit>
+        abstract appendOutput:
+            out: U2<NotebookCellOutput, ResizeArray<NotebookCellOutput>> * ?cell: NotebookCell -> Thenable<unit>
+
         /// <summary>Replace all output items of existing cell output.</summary>
         /// <param name="items">Output items that replace the items of existing output.</param>
         /// <param name="output">Output object that already exists.</param>
         /// <returns>A thenable that resolves when the operation finished.</returns>
-        abstract replaceOutputItems: items: U2<NotebookCellOutputItem, ResizeArray<NotebookCellOutputItem>> * output: NotebookCellOutput -> Thenable<unit>
+        abstract replaceOutputItems:
+            items: U2<NotebookCellOutputItem, ResizeArray<NotebookCellOutputItem>> * output: NotebookCellOutput ->
+                Thenable<unit>
+
         /// <summary>Append output items to existing cell output.</summary>
         /// <param name="items">Output items that are append to existing output.</param>
         /// <param name="output">Output object that already exists.</param>
         /// <returns>A thenable that resolves when the operation finished.</returns>
-        abstract appendOutputItems: items: U2<NotebookCellOutputItem, ResizeArray<NotebookCellOutputItem>> * output: NotebookCellOutput -> Thenable<unit>
+        abstract appendOutputItems:
+            items: U2<NotebookCellOutputItem, ResizeArray<NotebookCellOutputItem>> * output: NotebookCellOutput ->
+                Thenable<unit>
 
     /// Represents the alignment of status bar items.
-    type [<RequireQualifiedAccess>] NotebookCellStatusBarAlignment =
+    type NotebookCellStatusBarAlignment =
         /// Aligned to the left side.
         | Left = 1
         /// Aligned to the right side.
         | Right = 2
 
     /// A contribution to a cell's status bar
-    type [<AllowNullLiteral>] NotebookCellStatusBarItem =
+    [<AllowNullLiteral>]
+    type NotebookCellStatusBarItem =
         /// The text to show for the item.
         abstract text: string with get, set
         /// Whether the item is aligned to the left or right.
@@ -10249,21 +11261,27 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract accessibilityInformation: AccessibilityInformation option with get, set
 
     /// A contribution to a cell's status bar
-    type [<AllowNullLiteral>] NotebookCellStatusBarItemStatic =
+    [<AllowNullLiteral>]
+    type NotebookCellStatusBarItemStatic =
         /// <summary>Creates a new NotebookCellStatusBarItem.</summary>
         /// <param name="text">The text to show for the item.</param>
         /// <param name="alignment">Whether the item is aligned to the left or right.</param>
-        [<EmitConstructor>] abstract Create: text: string * alignment: NotebookCellStatusBarAlignment -> NotebookCellStatusBarItem
+        [<EmitConstructor>]
+        abstract Create: text: string * alignment: NotebookCellStatusBarAlignment -> NotebookCellStatusBarItem
 
     /// A provider that can contribute items to the status bar that appears below a cell's editor.
-    type [<AllowNullLiteral>] NotebookCellStatusBarItemProvider =
+    [<AllowNullLiteral>]
+    type NotebookCellStatusBarItemProvider =
         /// An optional event to signal that statusbar items have changed. The provide method will be called again.
         abstract onDidChangeCellStatusBarItems: Event<unit> option with get, set
+
         /// <summary>The provider will be called when the cell scrolls into view, when its content, outputs, language, or metadata change, and when it changes execution state.</summary>
         /// <param name="cell">The cell for which to return items.</param>
         /// <param name="token">A token triggered if this request should be cancelled.</param>
         /// <returns>One or more <see cref="NotebookCellStatusBarItem">cell statusbar items</see></returns>
-        abstract provideCellStatusBarItems: cell: NotebookCell * token: CancellationToken -> ProviderResult<U2<NotebookCellStatusBarItem, ResizeArray<NotebookCellStatusBarItem>>>
+        abstract provideCellStatusBarItems:
+            cell: NotebookCell * token: CancellationToken ->
+                ProviderResult<U2<NotebookCellStatusBarItem, ResizeArray<NotebookCellStatusBarItem>>>
 
     /// <summary>
     /// Namespace for notebooks.
@@ -10276,18 +11294,28 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// </summary>
     module Notebooks =
 
-        type [<AllowNullLiteral>] IExports =
+        [<AllowNullLiteral>]
+        type IExports =
             /// <summary>Creates a new notebook controller.</summary>
             /// <param name="id">Identifier of the controller. Must be unique per extension.</param>
             /// <param name="notebookType">A notebook type for which this controller is for.</param>
             /// <param name="label">The label of the controller.</param>
             /// <param name="handler">The execute-handler of the controller.</param>
-            abstract createNotebookController: id: string * notebookType: string * label: string * ?handler: (ResizeArray<NotebookCell> -> NotebookDocument -> NotebookController -> U2<unit, Thenable<unit>>) -> NotebookController
+            abstract createNotebookController:
+                id: string *
+                notebookType: string *
+                label: string *
+                ?handler:
+                    (ResizeArray<NotebookCell> -> NotebookDocument -> NotebookController -> U2<unit, Thenable<unit>>) ->
+                    NotebookController
+
             /// <summary>Register a <see cref="NotebookCellStatusBarItemProvider">cell statusbar item provider</see> for the given notebook type.</summary>
             /// <param name="notebookType">The notebook type to register for.</param>
             /// <param name="provider">A cell status bar provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerNotebookCellStatusBarItemProvider: notebookType: string * provider: NotebookCellStatusBarItemProvider -> Disposable
+            abstract registerNotebookCellStatusBarItemProvider:
+                notebookType: string * provider: NotebookCellStatusBarItemProvider -> Disposable
+
             /// <summary>
             /// Creates a new messaging instance used to communicate with a specific renderer.
             ///
@@ -10300,7 +11328,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             abstract createRendererMessaging: rendererId: string -> NotebookRendererMessaging
 
     /// Represents the input box in the Source Control viewlet.
-    type [<AllowNullLiteral>] SourceControlInputBox =
+    [<AllowNullLiteral>]
+    type SourceControlInputBox =
         /// Setter and getter for the contents of the input box.
         abstract value: string with get, set
         /// A string to show as placeholder in the input box to guide the user.
@@ -10308,7 +11337,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <summary>Controls whether the input box is visible (default is <c>true</c>).</summary>
         abstract visible: bool with get, set
 
-    type [<AllowNullLiteral>] QuickDiffProvider =
+    [<AllowNullLiteral>]
+    type QuickDiffProvider =
         /// <summary>Provide a <see cref="Uri" /> to the original resource of any given resource uri.</summary>
         /// <param name="uri">The uri of the resource open in a text editor.</param>
         /// <param name="token">A cancellation token.</param>
@@ -10319,7 +11349,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// The theme-aware decorations for a
     /// <see cref="SourceControlResourceState">source control resource state</see>.
     /// </summary>
-    type [<AllowNullLiteral>] SourceControlResourceThemableDecorations =
+    [<AllowNullLiteral>]
+    type SourceControlResourceThemableDecorations =
         /// <summary>
         /// The icon path for a specific
         /// <see cref="SourceControlResourceState">source control resource state</see>.
@@ -10330,7 +11361,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// The decorations for a <see cref="SourceControlResourceState">source control resource state</see>.
     /// Can be independently specified for light and dark themes.
     /// </summary>
-    type [<AllowNullLiteral>] SourceControlResourceDecorations =
+    [<AllowNullLiteral>]
+    type SourceControlResourceDecorations =
         inherit SourceControlResourceThemableDecorations
         /// <summary>
         /// Whether the <see cref="SourceControlResourceState">source control resource state</see> should
@@ -10356,7 +11388,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// An source control resource state represents the state of an underlying workspace
     /// resource within a certain <see cref="SourceControlResourceGroup">source control group</see>.
     /// </summary>
-    type [<AllowNullLiteral>] SourceControlResourceState =
+    [<AllowNullLiteral>]
+    type SourceControlResourceState =
         /// <summary>The <see cref="Uri" /> of the underlying resource inside the workspace.</summary>
         abstract resourceUri: Uri
         /// <summary>
@@ -10393,7 +11426,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// A source control resource group is a collection of
     /// <see cref="SourceControlResourceState">source control resource states</see>.
     /// </summary>
-    type [<AllowNullLiteral>] SourceControlResourceGroup =
+    [<AllowNullLiteral>]
+    type SourceControlResourceGroup =
         /// The id of this source control resource group.
         abstract id: string
         /// The label of this source control resource group.
@@ -10415,7 +11449,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// An source control is able to provide <see cref="SourceControlResourceState">resource states</see>
     /// to the editor and interact with the editor in several source control related ways.
     /// </summary>
-    type [<AllowNullLiteral>] SourceControl =
+    [<AllowNullLiteral>]
+    type SourceControl =
         /// The id of this source control.
         abstract id: string
         /// The human-readable label of this source control.
@@ -10456,13 +11491,15 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     module Scm =
 
-        type [<AllowNullLiteral>] IExports =
+        [<AllowNullLiteral>]
+        type IExports =
             /// <summary>
             /// The <see cref="SourceControlInputBox">input box</see> for the last source control
             /// created by the extension.
             /// </summary>
             [<Obsolete("Use SourceControl.inputBox instead")>]
             abstract inputBox: SourceControlInputBox
+
             /// <summary>Creates a new <see cref="SourceControl">source control</see> instance.</summary>
             /// <param name="id">An <c>id</c> for the source control. Something short, e.g.: <c>git</c>.</param>
             /// <param name="label">A human-readable string for the source control. E.g.: <c>Git</c>.</param>
@@ -10471,30 +11508,34 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             abstract createSourceControl: id: string * label: string * ?rootUri: Uri -> SourceControl
 
     /// <summary>A DebugProtocolMessage is an opaque stand-in type for the <see href="https://microsoft.github.io/debug-adapter-protocol/specification#Base_Protocol_ProtocolMessage">ProtocolMessage</see> type defined in the Debug Adapter Protocol.</summary>
-    type [<AllowNullLiteral>] DebugProtocolMessage =
-        interface end
+    [<AllowNullLiteral>]
+    type DebugProtocolMessage = interface end
 
     /// <summary>A DebugProtocolSource is an opaque stand-in type for the <see href="https://microsoft.github.io/debug-adapter-protocol/specification#Types_Source">Source</see> type defined in the Debug Adapter Protocol.</summary>
-    type [<AllowNullLiteral>] DebugProtocolSource =
-        interface end
+    [<AllowNullLiteral>]
+    type DebugProtocolSource = interface end
 
     /// <summary>A DebugProtocolBreakpoint is an opaque stand-in type for the <see href="https://microsoft.github.io/debug-adapter-protocol/specification#Types_Breakpoint">Breakpoint</see> type defined in the Debug Adapter Protocol.</summary>
-    type [<AllowNullLiteral>] DebugProtocolBreakpoint =
-        interface end
+    [<AllowNullLiteral>]
+    type DebugProtocolBreakpoint = interface end
 
     /// Configuration for a debug session.
-    type [<AllowNullLiteral>] DebugConfiguration =
+    [<AllowNullLiteral>]
+    type DebugConfiguration =
         /// The type of the debug session.
         abstract ``type``: string with get, set
         /// The name of the debug session.
         abstract name: string with get, set
         /// The request type of the debug session.
         abstract request: string with get, set
+
         /// Additional debug type specific properties.
-        [<EmitIndexer>] abstract Item: key: string -> obj option with get, set
+        [<EmitIndexer>]
+        abstract Item: key: string -> obj option with get, set
 
     /// A debug session.
-    type [<AllowNullLiteral>] DebugSession =
+    [<AllowNullLiteral>]
+    type DebugSession =
         /// The unique ID of this debug session.
         abstract id: string
         /// <summary>The debug session's type from the <see cref="DebugConfiguration">debug configuration</see>.</summary>
@@ -10527,7 +11568,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract getDebugProtocolBreakpoint: breakpoint: Breakpoint -> Thenable<DebugProtocolBreakpoint option>
 
     /// <summary>A custom Debug Adapter Protocol event received from a <see cref="DebugSession">debug session</see>.</summary>
-    type [<AllowNullLiteral>] DebugSessionCustomEvent =
+    [<AllowNullLiteral>]
+    type DebugSessionCustomEvent =
         /// <summary>The <see cref="DebugSession">debug session</see> for which the custom event was received.</summary>
         abstract session: DebugSession
         /// Type of event.
@@ -10540,7 +11582,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// and to resolve launch configurations before they are used to start a debug session.
     /// A debug configuration provider is registered via <see cref="debug.registerDebugConfigurationProvider" />.
     /// </summary>
-    type [<AllowNullLiteral>] DebugConfigurationProvider =
+    [<AllowNullLiteral>]
+    type DebugConfigurationProvider =
         /// <summary>
         /// Provides <see cref="DebugConfiguration">debug configuration</see> to the debug service. If more than one debug configuration provider is
         /// registered for the same type, debug configurations are concatenated in arbitrary order.
@@ -10548,7 +11591,10 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="folder">The workspace folder for which the configurations are used or <c>undefined</c> for a folderless setup.</param>
         /// <param name="token">A cancellation token.</param>
         /// <returns>An array of <see cref="DebugConfiguration">debug configurations</see>.</returns>
-        abstract provideDebugConfigurations: folder: WorkspaceFolder option * ?token: CancellationToken -> ProviderResult<ResizeArray<DebugConfiguration>>
+        abstract provideDebugConfigurations:
+            folder: WorkspaceFolder option * ?token: CancellationToken ->
+                ProviderResult<ResizeArray<DebugConfiguration>>
+
         /// <summary>
         /// Resolves a <see cref="DebugConfiguration">debug configuration</see> by filling in missing values or by adding/changing/removing attributes.
         /// If more than one debug configuration provider is registered for the same type, the resolveDebugConfiguration calls are chained
@@ -10560,7 +11606,10 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="debugConfiguration">The <see cref="DebugConfiguration">debug configuration</see> to resolve.</param>
         /// <param name="token">A cancellation token.</param>
         /// <returns>The resolved debug configuration or undefined or null.</returns>
-        abstract resolveDebugConfiguration: folder: WorkspaceFolder option * debugConfiguration: DebugConfiguration * ?token: CancellationToken -> ProviderResult<DebugConfiguration>
+        abstract resolveDebugConfiguration:
+            folder: WorkspaceFolder option * debugConfiguration: DebugConfiguration * ?token: CancellationToken ->
+                ProviderResult<DebugConfiguration>
+
         /// <summary>
         /// This hook is directly called after 'resolveDebugConfiguration' but with all variables substituted.
         /// It can be used to resolve or verify a <see cref="DebugConfiguration">debug configuration</see> by filling in missing values or by adding/changing/removing attributes.
@@ -10573,10 +11622,13 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="debugConfiguration">The <see cref="DebugConfiguration">debug configuration</see> to resolve.</param>
         /// <param name="token">A cancellation token.</param>
         /// <returns>The resolved debug configuration or undefined or null.</returns>
-        abstract resolveDebugConfigurationWithSubstitutedVariables: folder: WorkspaceFolder option * debugConfiguration: DebugConfiguration * ?token: CancellationToken -> ProviderResult<DebugConfiguration>
+        abstract resolveDebugConfigurationWithSubstitutedVariables:
+            folder: WorkspaceFolder option * debugConfiguration: DebugConfiguration * ?token: CancellationToken ->
+                ProviderResult<DebugConfiguration>
 
     /// Represents a debug adapter executable and optional arguments and runtime options passed to it.
-    type [<AllowNullLiteral>] DebugAdapterExecutable =
+    [<AllowNullLiteral>]
+    type DebugAdapterExecutable =
         /// The command or path of the debug adapter executable.
         /// A command must be either an absolute path of an executable or the name of an command to be looked up via the PATH environment variable.
         /// The special value 'node' will be mapped to the editor's built-in Node.js runtime.
@@ -10588,15 +11640,20 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract options: DebugAdapterExecutableOptions option
 
     /// Represents a debug adapter executable and optional arguments and runtime options passed to it.
-    type [<AllowNullLiteral>] DebugAdapterExecutableStatic =
+    [<AllowNullLiteral>]
+    type DebugAdapterExecutableStatic =
         /// <summary>Creates a description for a debug adapter based on an executable program.</summary>
         /// <param name="command">The command or executable path that implements the debug adapter.</param>
         /// <param name="args">Optional arguments to be passed to the command or executable.</param>
         /// <param name="options">Optional options to be used when starting the command or executable.</param>
-        [<EmitConstructor>] abstract Create: command: string * ?args: ResizeArray<string> * ?options: DebugAdapterExecutableOptions -> DebugAdapterExecutable
+        [<EmitConstructor>]
+        abstract Create:
+            command: string * ?args: ResizeArray<string> * ?options: DebugAdapterExecutableOptions ->
+                DebugAdapterExecutable
 
     /// Options for a debug adapter executable.
-    type [<AllowNullLiteral>] DebugAdapterExecutableOptions =
+    [<AllowNullLiteral>]
+    type DebugAdapterExecutableOptions =
         /// The additional environment of the executed program or shell. If omitted
         /// the parent process' environment is used. If provided it is merged with
         /// the parent process' environment.
@@ -10605,29 +11662,36 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract cwd: string option with get, set
 
     /// Represents a debug adapter running as a socket based server.
-    type [<AllowNullLiteral>] DebugAdapterServer =
+    [<AllowNullLiteral>]
+    type DebugAdapterServer =
         /// The port.
         abstract port: float
         /// The host.
         abstract host: string option
 
     /// Represents a debug adapter running as a socket based server.
-    type [<AllowNullLiteral>] DebugAdapterServerStatic =
+    [<AllowNullLiteral>]
+    type DebugAdapterServerStatic =
         /// Create a description for a debug adapter running as a socket based server.
-        [<EmitConstructor>] abstract Create: port: float * ?host: string -> DebugAdapterServer
+        [<EmitConstructor>]
+        abstract Create: port: float * ?host: string -> DebugAdapterServer
 
     /// Represents a debug adapter running as a Named Pipe (on Windows)/UNIX Domain Socket (on non-Windows) based server.
-    type [<AllowNullLiteral>] DebugAdapterNamedPipeServer =
+    [<AllowNullLiteral>]
+    type DebugAdapterNamedPipeServer =
         /// The path to the NamedPipe/UNIX Domain Socket.
         abstract path: string
 
     /// Represents a debug adapter running as a Named Pipe (on Windows)/UNIX Domain Socket (on non-Windows) based server.
-    type [<AllowNullLiteral>] DebugAdapterNamedPipeServerStatic =
+    [<AllowNullLiteral>]
+    type DebugAdapterNamedPipeServerStatic =
         /// Create a description for a debug adapter running as a Named Pipe (on Windows)/UNIX Domain Socket (on non-Windows) based server.
-        [<EmitConstructor>] abstract Create: path: string -> DebugAdapterNamedPipeServer
+        [<EmitConstructor>]
+        abstract Create: path: string -> DebugAdapterNamedPipeServer
 
     /// A debug adapter that implements the Debug Adapter Protocol can be registered with the editor if it implements the DebugAdapter interface.
-    type [<AllowNullLiteral>] DebugAdapter =
+    [<AllowNullLiteral>]
+    type DebugAdapter =
         inherit Disposable
         /// An event which fires after the debug adapter has sent a Debug Adapter Protocol message to the editor.
         /// Messages can be requests, responses, or events.
@@ -10641,18 +11705,21 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract handleMessage: message: DebugProtocolMessage -> unit
 
     /// A debug adapter descriptor for an inline implementation.
-    type [<AllowNullLiteral>] DebugAdapterInlineImplementation =
-        interface end
+    [<AllowNullLiteral>]
+    type DebugAdapterInlineImplementation = interface end
 
     /// A debug adapter descriptor for an inline implementation.
-    type [<AllowNullLiteral>] DebugAdapterInlineImplementationStatic =
+    [<AllowNullLiteral>]
+    type DebugAdapterInlineImplementationStatic =
         /// Create a descriptor for an inline implementation of a debug adapter.
-        [<EmitConstructor>] abstract Create: implementation: DebugAdapter -> DebugAdapterInlineImplementation
+        [<EmitConstructor>]
+        abstract Create: implementation: DebugAdapter -> DebugAdapterInlineImplementation
 
     type DebugAdapterDescriptor =
         U4<DebugAdapterExecutable, DebugAdapterServer, DebugAdapterNamedPipeServer, DebugAdapterInlineImplementation>
 
-    type [<AllowNullLiteral>] DebugAdapterDescriptorFactory =
+    [<AllowNullLiteral>]
+    type DebugAdapterDescriptorFactory =
         /// <summary>
         /// 'createDebugAdapterDescriptor' is called at the start of a debug session to provide details about the debug adapter to use.
         /// These details must be returned as objects of type <see cref="DebugAdapterDescriptor" />.
@@ -10670,10 +11737,12 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="session">The <see cref="DebugSession">debug session</see> for which the debug adapter will be used.</param>
         /// <param name="executable">The debug adapter's executable information as specified in the package.json (or undefined if no such information exists).</param>
         /// <returns>a <see cref="DebugAdapterDescriptor">debug adapter descriptor</see> or undefined.</returns>
-        abstract createDebugAdapterDescriptor: session: DebugSession * executable: DebugAdapterExecutable option -> ProviderResult<DebugAdapterDescriptor>
+        abstract createDebugAdapterDescriptor:
+            session: DebugSession * executable: DebugAdapterExecutable option -> ProviderResult<DebugAdapterDescriptor>
 
     /// A Debug Adapter Tracker is a means to track the communication between the editor and a Debug Adapter.
-    type [<AllowNullLiteral>] DebugAdapterTracker =
+    [<AllowNullLiteral>]
+    type DebugAdapterTracker =
         /// A session with the debug adapter is about to be started.
         abstract onWillStartSession: unit -> unit
         /// The debug adapter is about to receive a Debug Adapter Protocol message from the editor.
@@ -10687,7 +11756,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// The debug adapter has exited with the given exit code or signal.
         abstract onExit: code: float option * signal: string option -> unit
 
-    type [<AllowNullLiteral>] DebugAdapterTrackerFactory =
+    [<AllowNullLiteral>]
+    type DebugAdapterTrackerFactory =
         /// <summary>
         /// The method 'createDebugAdapterTracker' is called at the start of a debug session in order
         /// to return a "tracker" object that provides read-access to the communication between the editor and a debug adapter.
@@ -10697,7 +11767,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract createDebugAdapterTracker: session: DebugSession -> ProviderResult<DebugAdapterTracker>
 
     /// Represents the debug console.
-    type [<AllowNullLiteral>] DebugConsole =
+    [<AllowNullLiteral>]
+    type DebugConsole =
         /// <summary>Append the given value to the debug console.</summary>
         /// <param name="value">A string, falsy values will not be printed.</param>
         abstract append: value: string -> unit
@@ -10709,7 +11780,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract appendLine: value: string -> unit
 
     /// <summary>An event describing the changes to the set of <see cref="Breakpoint">breakpoints</see>.</summary>
-    type [<AllowNullLiteral>] BreakpointsChangeEvent =
+    [<AllowNullLiteral>]
+    type BreakpointsChangeEvent =
         /// Added breakpoints.
         abstract added: ResizeArray<Breakpoint>
         /// Removed breakpoints.
@@ -10718,7 +11790,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract changed: ResizeArray<Breakpoint>
 
     /// The base class of all breakpoint types.
-    type [<AllowNullLiteral>] Breakpoint =
+    [<AllowNullLiteral>]
+    type Breakpoint =
         /// The unique ID of the breakpoint.
         abstract id: string
         /// Is breakpoint enabled.
@@ -10731,33 +11804,45 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract logMessage: string option
 
     /// The base class of all breakpoint types.
-    type [<AllowNullLiteral>] BreakpointStatic =
-        [<EmitConstructor>] abstract Create: ?enabled: bool * ?condition: string * ?hitCondition: string * ?logMessage: string -> Breakpoint
+    [<AllowNullLiteral>]
+    type BreakpointStatic =
+        [<EmitConstructor>]
+        abstract Create: ?enabled: bool * ?condition: string * ?hitCondition: string * ?logMessage: string -> Breakpoint
 
     /// A breakpoint specified by a source location.
-    type [<AllowNullLiteral>] SourceBreakpoint =
+    [<AllowNullLiteral>]
+    type SourceBreakpoint =
         inherit Breakpoint
         /// The source and line position of this breakpoint.
         abstract location: Location
 
     /// A breakpoint specified by a source location.
-    type [<AllowNullLiteral>] SourceBreakpointStatic =
+    [<AllowNullLiteral>]
+    type SourceBreakpointStatic =
         /// Create a new breakpoint for a source location.
-        [<EmitConstructor>] abstract Create: location: Location * ?enabled: bool * ?condition: string * ?hitCondition: string * ?logMessage: string -> SourceBreakpoint
+        [<EmitConstructor>]
+        abstract Create:
+            location: Location * ?enabled: bool * ?condition: string * ?hitCondition: string * ?logMessage: string ->
+                SourceBreakpoint
 
     /// A breakpoint specified by a function name.
-    type [<AllowNullLiteral>] FunctionBreakpoint =
+    [<AllowNullLiteral>]
+    type FunctionBreakpoint =
         inherit Breakpoint
         /// The name of the function to which this breakpoint is attached.
         abstract functionName: string
 
     /// A breakpoint specified by a function name.
-    type [<AllowNullLiteral>] FunctionBreakpointStatic =
+    [<AllowNullLiteral>]
+    type FunctionBreakpointStatic =
         /// Create a new function breakpoint.
-        [<EmitConstructor>] abstract Create: functionName: string * ?enabled: bool * ?condition: string * ?hitCondition: string * ?logMessage: string -> FunctionBreakpoint
+        [<EmitConstructor>]
+        abstract Create:
+            functionName: string * ?enabled: bool * ?condition: string * ?hitCondition: string * ?logMessage: string ->
+                FunctionBreakpoint
 
     /// <summary>Debug console mode used by debug session, see <see cref="DebugSessionOptions">options</see>.</summary>
-    type [<RequireQualifiedAccess>] DebugConsoleMode =
+    type DebugConsoleMode =
         /// Debug session should have a separate debug console.
         | Separate = 0
         /// Debug session should share debug console with its parent session.
@@ -10765,7 +11850,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         | MergeWithParent = 1
 
     /// <summary>Options for <see cref="debug.startDebugging">starting a debug session</see>.</summary>
-    type [<AllowNullLiteral>] DebugSessionOptions =
+    [<AllowNullLiteral>]
+    type DebugSessionOptions =
         /// When specified the newly created debug session is registered as a "child" session of this
         /// "parent" debug session.
         abstract parentSession: DebugSession option with get, set
@@ -10791,7 +11877,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// to provide dynamically generated debug configurations when the user asks for them through the UI (e.g. via the "Select and Start Debugging" command).
     /// A trigger kind is used when registering a <c>DebugConfigurationProvider</c> with <see cref="debug.registerDebugConfigurationProvider" />.
     /// </summary>
-    type [<RequireQualifiedAccess>] DebugConfigurationProviderTriggerKind =
+    type DebugConfigurationProviderTriggerKind =
         /// <summary><c>DebugConfigurationProvider.provideDebugConfigurations</c> is called to provide the initial debug configurations for a newly created launch.json.</summary>
         | Initial = 1
         /// <summary><c>DebugConfigurationProvider.provideDebugConfigurations</c> is called to provide dynamically generated debug configurations when the user asks for them through the UI (e.g. via the "Select and Start Debugging" command).</summary>
@@ -10800,7 +11886,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// Namespace for debug functionality.
     module Debug =
 
-        type [<AllowNullLiteral>] IExports =
+        [<AllowNullLiteral>]
+        type IExports =
             /// <summary>
             /// The currently active <see cref="DebugSession">debug session</see> or <c>undefined</c>. The active debug session is the one
             /// represented by the debug action floating window or the one currently shown in the drop down menu of the debug action floating window.
@@ -10828,6 +11915,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             abstract onDidTerminateDebugSession: Event<DebugSession>
             /// <summary>An <see cref="Event" /> that is emitted when the set of breakpoints is added, removed, or changed.</summary>
             abstract onDidChangeBreakpoints: Event<BreakpointsChangeEvent>
+
             /// <summary>
             /// Register a <see cref="DebugConfigurationProvider">debug configuration provider</see> for a specific debug type.
             /// The optional <see cref="DebugConfigurationProviderTriggerKind">triggerKind</see> can be used to specify when the <c>provideDebugConfigurations</c> method of the provider is triggered.
@@ -10841,7 +11929,12 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="provider">The <see cref="DebugConfigurationProvider">debug configuration provider</see> to register.</param>
             /// <param name="triggerKind">The <see cref="DebugConfigurationProviderTrigger">trigger</see> for which the 'provideDebugConfiguration' method of the provider is registered. If <c>triggerKind</c> is missing, the value <c>DebugConfigurationProviderTriggerKind.Initial</c> is assumed.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerDebugConfigurationProvider: debugType: string * provider: DebugConfigurationProvider * ?triggerKind: DebugConfigurationProviderTriggerKind -> Disposable
+            abstract registerDebugConfigurationProvider:
+                debugType: string *
+                provider: DebugConfigurationProvider *
+                ?triggerKind: DebugConfigurationProviderTriggerKind ->
+                    Disposable
+
             /// <summary>
             /// Register a <see cref="DebugAdapterDescriptorFactory">debug adapter descriptor factory</see> for a specific debug type.
             /// An extension is only allowed to register a DebugAdapterDescriptorFactory for the debug type(s) defined by the extension. Otherwise an error is thrown.
@@ -10850,12 +11943,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="debugType">The debug type for which the factory is registered.</param>
             /// <param name="factory">The <see cref="DebugAdapterDescriptorFactory">debug adapter descriptor factory</see> to register.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this factory when being disposed.</returns>
-            abstract registerDebugAdapterDescriptorFactory: debugType: string * factory: DebugAdapterDescriptorFactory -> Disposable
+            abstract registerDebugAdapterDescriptorFactory:
+                debugType: string * factory: DebugAdapterDescriptorFactory -> Disposable
+
             /// <summary>Register a debug adapter tracker factory for the given debug type.</summary>
             /// <param name="debugType">The debug type for which the factory is registered or '*' for matching all debug types.</param>
             /// <param name="factory">The <see cref="DebugAdapterTrackerFactory">debug adapter tracker factory</see> to register.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this factory when being disposed.</returns>
-            abstract registerDebugAdapterTrackerFactory: debugType: string * factory: DebugAdapterTrackerFactory -> Disposable
+            abstract registerDebugAdapterTrackerFactory:
+                debugType: string * factory: DebugAdapterTrackerFactory -> Disposable
+
             /// <summary>
             /// Start debugging by using either a named launch or named compound configuration,
             /// or by directly passing a <see cref="DebugConfiguration" />.
@@ -10867,7 +11964,12 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="nameOrConfiguration">Either the name of a debug or compound configuration or a <see cref="DebugConfiguration" /> object.</param>
             /// <param name="parentSessionOrOptions">Debug session options. When passed a parent <see cref="DebugSession">debug session</see>, assumes options with just this parent session.</param>
             /// <returns>A thenable that resolves when debugging could be successfully started.</returns>
-            abstract startDebugging: folder: WorkspaceFolder option * nameOrConfiguration: U2<string, DebugConfiguration> * ?parentSessionOrOptions: U2<DebugSession, DebugSessionOptions> -> Thenable<bool>
+            abstract startDebugging:
+                folder: WorkspaceFolder option *
+                nameOrConfiguration: U2<string, DebugConfiguration> *
+                ?parentSessionOrOptions: U2<DebugSession, DebugSessionOptions> ->
+                    Thenable<bool>
+
             /// <summary>Stop the given debug session or stop all debug sessions if session is omitted.</summary>
             /// <param name="session">The <see cref="DebugSession">debug session</see> to stop; if omitted all sessions are stopped.</param>
             abstract stopDebugging: ?session: DebugSession -> Thenable<unit>
@@ -10923,7 +12025,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// </summary>
     module Extensions =
 
-        type [<AllowNullLiteral>] IExports =
+        [<AllowNullLiteral>]
+        type IExports =
             /// <summary>Get an extension by its full identifier in the form of: <c>publisher.name</c>.</summary>
             /// <param name="extensionId">An extension identifier.</param>
             /// <returns>An extension or <c>undefined</c>.</returns>
@@ -10937,21 +12040,22 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             abstract onDidChange: Event<unit>
 
     /// <summary>Collapsible state of a <see cref="CommentThread">comment thread</see></summary>
-    type [<RequireQualifiedAccess>] CommentThreadCollapsibleState =
+    type CommentThreadCollapsibleState =
         /// Determines an item is collapsed
         | Collapsed = 0
         /// Determines an item is expanded
         | Expanded = 1
 
     /// <summary>Comment mode of a <see cref="Comment" /></summary>
-    type [<RequireQualifiedAccess>] CommentMode =
+    type CommentMode =
         /// Displays the comment editor
         | Editing = 0
         /// Displays the preview of the comment
         | Preview = 1
 
     /// <summary>A collection of <see cref="Comment">comments</see> representing a conversation at a particular range in a document.</summary>
-    type [<AllowNullLiteral>] CommentThread =
+    [<AllowNullLiteral>]
+    type CommentThread =
         /// The uri of the document the thread has been created on.
         abstract uri: Uri
         /// The range the comment thread is located within the document. The thread icon will be shown
@@ -10992,14 +12096,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract dispose: unit -> unit
 
     /// <summary>Author information of a <see cref="Comment" /></summary>
-    type [<AllowNullLiteral>] CommentAuthorInformation =
+    [<AllowNullLiteral>]
+    type CommentAuthorInformation =
         /// The display name of the author of the comment
         abstract name: string with get, set
         /// The optional icon path for the author
         abstract iconPath: Uri option with get, set
 
     /// <summary>Reactions of a <see cref="Comment" /></summary>
-    type [<AllowNullLiteral>] CommentReaction =
+    [<AllowNullLiteral>]
+    type CommentReaction =
         /// The human-readable label for the reaction
         abstract label: string
         /// Icon for the reaction shown in UI.
@@ -11010,7 +12116,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract authorHasReacted: bool
 
     /// A comment is displayed within the editor or the Comments Panel, depending on how it is provided.
-    type [<AllowNullLiteral>] Comment =
+    [<AllowNullLiteral>]
+    type Comment =
         /// The human-readable comment body
         abstract body: U2<string, MarkdownString> with get, set
         /// <summary><see cref="CommentMode">Comment mode</see> of the comment</summary>
@@ -11048,19 +12155,23 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract timestamp: DateTime option with get, set
 
     /// <summary>Command argument for actions registered in <c>comments/commentThread/context</c>.</summary>
-    type [<AllowNullLiteral>] CommentReply =
+    [<AllowNullLiteral>]
+    type CommentReply =
         /// <summary>The active <see cref="CommentThread">comment thread</see></summary>
         abstract thread: CommentThread with get, set
         /// The value in the comment editor
         abstract text: string with get, set
 
     /// <summary>Commenting range provider for a <see cref="CommentController">comment controller</see>.</summary>
-    type [<AllowNullLiteral>] CommentingRangeProvider =
+    [<AllowNullLiteral>]
+    type CommentingRangeProvider =
         /// Provide a list of ranges which allow new comment threads creation or null for a given document
-        abstract provideCommentingRanges: document: TextDocument * token: CancellationToken -> ProviderResult<ResizeArray<Range>>
+        abstract provideCommentingRanges:
+            document: TextDocument * token: CancellationToken -> ProviderResult<ResizeArray<Range>>
 
     /// <summary>Represents a <see cref="CommentController">comment controller</see>'s <see cref="CommentController.options">options</see>.</summary>
-    type [<AllowNullLiteral>] CommentOptions =
+    [<AllowNullLiteral>]
+    type CommentOptions =
         /// An optional string to show on the comment input box when it's collapsed.
         abstract prompt: string option with get, set
         /// An optional string to show as placeholder in the comment input box when it's focused.
@@ -11070,7 +12181,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// A comment controller is able to provide <see cref="CommentThread">comments</see> support to the editor and
     /// provide users various ways to interact with comments.
     /// </summary>
-    type [<AllowNullLiteral>] CommentController =
+    [<AllowNullLiteral>]
+    type CommentController =
         /// The id of this comment controller.
         abstract id: string
         /// The human-readable label of this comment controller.
@@ -11103,7 +12215,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     module Comments =
 
-        type [<AllowNullLiteral>] IExports =
+        [<AllowNullLiteral>]
+        type IExports =
             /// <summary>Creates a new <see cref="CommentController">comment controller</see> instance.</summary>
             /// <param name="id">An <c>id</c> for the comment controller.</param>
             /// <param name="label">A human-readable string for the comment controller.</param>
@@ -11111,7 +12224,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             abstract createCommentController: id: string * label: string -> CommentController
 
     /// Represents a session of a currently logged in user.
-    type [<AllowNullLiteral>] AuthenticationSession =
+    [<AllowNullLiteral>]
+    type AuthenticationSession =
         /// The identifier of the authentication session.
         abstract id: string
         /// The access token.
@@ -11125,14 +12239,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract scopes: ResizeArray<string>
 
     /// <summary>The information of an account associated with an <see cref="AuthenticationSession" />.</summary>
-    type [<AllowNullLiteral>] AuthenticationSessionAccountInformation =
+    [<AllowNullLiteral>]
+    type AuthenticationSessionAccountInformation =
         /// The unique identifier of the account.
         abstract id: string
         /// The human-readable name of the account.
         abstract label: string
 
     /// <summary>Options to be used when getting an <see cref="AuthenticationSession" /> from an <see cref="AuthenticationProvider" />.</summary>
-    type [<AllowNullLiteral>] AuthenticationGetSessionOptions =
+    [<AllowNullLiteral>]
+    type AuthenticationGetSessionOptions =
         /// <summary>
         /// Whether the existing user session preference should be cleared.
         ///
@@ -11178,25 +12294,29 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract silent: bool option with get, set
 
     /// <summary>Basic information about an <see cref="AuthenticationProvider" /></summary>
-    type [<AllowNullLiteral>] AuthenticationProviderInformation =
+    [<AllowNullLiteral>]
+    type AuthenticationProviderInformation =
         /// The unique identifier of the authentication provider.
         abstract id: string
         /// The human-readable name of the authentication provider.
         abstract label: string
 
     /// <summary>An <see cref="Event" /> which fires when an <see cref="AuthenticationSession" /> is added, removed, or changed.</summary>
-    type [<AllowNullLiteral>] AuthenticationSessionsChangeEvent =
+    [<AllowNullLiteral>]
+    type AuthenticationSessionsChangeEvent =
         /// <summary>The <see cref="AuthenticationProvider" /> that has had its sessions change.</summary>
         abstract provider: AuthenticationProviderInformation
 
     /// <summary>Options for creating an <see cref="AuthenticationProvider" />.</summary>
-    type [<AllowNullLiteral>] AuthenticationProviderOptions =
+    [<AllowNullLiteral>]
+    type AuthenticationProviderOptions =
         /// Whether it is possible to be signed into multiple accounts at once with this provider.
         /// If not specified, will default to false.
         abstract supportsMultipleAccounts: bool option
 
     /// <summary>An <see cref="Event" /> which fires when an <see cref="AuthenticationSession" /> is added, removed, or changed.</summary>
-    type [<AllowNullLiteral>] AuthenticationProviderAuthenticationSessionsChangeEvent =
+    [<AllowNullLiteral>]
+    type AuthenticationProviderAuthenticationSessionsChangeEvent =
         /// <summary>The <see cref="AuthenticationSession">AuthenticationSessions</see> of the <see cref="AuthenticationProvider" /> that have been added.</summary>
         abstract added: ResizeArray<AuthenticationSession> option
         /// <summary>The <see cref="AuthenticationSession">AuthenticationSessions</see> of the <see cref="AuthenticationProvider" /> that have been removed.</summary>
@@ -11209,7 +12329,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract changed: ResizeArray<AuthenticationSession> option
 
     /// A provider for performing authentication to a service.
-    type [<AllowNullLiteral>] AuthenticationProvider =
+    [<AllowNullLiteral>]
+    type AuthenticationProvider =
         /// <summary>
         /// An <see cref="Event" /> which fires when the array of sessions has changed, or data
         /// within a session has changed.
@@ -11249,7 +12370,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// Namespace for authentication.
     module Authentication =
 
-        type [<AllowNullLiteral>] IExports =
+        [<AllowNullLiteral>]
+        type IExports =
             /// <summary>
             /// Get an authentication session matching the desired scopes. Rejects if a provider with providerId is not
             /// registered, or if the user does not consent to sharing authentication information with
@@ -11263,7 +12385,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="scopes">A list of scopes representing the permissions requested. These are dependent on the authentication provider</param>
             /// <param name="options">The <see cref="AuthenticationGetSessionOptions" /> to use</param>
             /// <returns>A thenable that resolves to an authentication session</returns>
-            abstract getSession: providerId: string * scopes: ResizeArray<string> * options: obj -> Thenable<AuthenticationSession>
+            abstract getSession:
+                providerId: string * scopes: ResizeArray<string> * options: obj -> Thenable<AuthenticationSession>
+
             /// <summary>
             /// Get an authentication session matching the desired scopes. Rejects if a provider with providerId is not
             /// registered, or if the user does not consent to sharing authentication information with
@@ -11277,12 +12401,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="scopes">A list of scopes representing the permissions requested. These are dependent on the authentication provider</param>
             /// <param name="options">The <see cref="AuthenticationGetSessionOptions" /> to use</param>
             /// <returns>A thenable that resolves to an authentication session if available, or undefined if there are no sessions</returns>
-            abstract getSession: providerId: string * scopes: ResizeArray<string> * ?options: AuthenticationGetSessionOptions -> Thenable<AuthenticationSession option>
+            abstract getSession:
+                providerId: string * scopes: ResizeArray<string> * ?options: AuthenticationGetSessionOptions ->
+                    Thenable<AuthenticationSession option>
+
             /// <summary>
             /// An <see cref="Event" /> which fires when the authentication sessions of an authentication provider have
             /// been added, removed, or changed.
             /// </summary>
             abstract onDidChangeSessions: Event<AuthenticationSessionsChangeEvent>
+
             /// <summary>
             /// Register an authentication provider.
             ///
@@ -11293,7 +12421,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="label">The human-readable name of the provider.</param>
             /// <param name="provider">The authentication provider provider.</param>
             /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerAuthenticationProvider: id: string * label: string * provider: AuthenticationProvider * ?options: AuthenticationProviderOptions -> Disposable
+            abstract registerAuthenticationProvider:
+                id: string * label: string * provider: AuthenticationProvider * ?options: AuthenticationProviderOptions ->
+                    Disposable
 
     /// <summary>
     /// Namespace for testing functionality. Tests are published by registering
@@ -11303,7 +12433,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// </summary>
     module Tests =
 
-        type [<AllowNullLiteral>] IExports =
+        [<AllowNullLiteral>]
+        type IExports =
             /// <summary>Creates a new test controller.</summary>
             /// <param name="id">Identifier for the controller, must be globally unique.</param>
             /// <param name="label">A human-readable label for the controller.</param>
@@ -11311,7 +12442,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             abstract createTestController: id: string * label: string -> TestController
 
     /// <summary>The kind of executions that <see cref="TestRunProfile">TestRunProfiles</see> control.</summary>
-    type [<RequireQualifiedAccess>] TestRunProfileKind =
+    type TestRunProfileKind =
         | Run = 1
         | Debug = 2
         | Coverage = 3
@@ -11321,7 +12452,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// <see cref="TestRunProfile">TestRunProfiles</see>. A profile with a tag can only
     /// execute tests that include that tag in their <see cref="TestItem.tags" /> array.
     /// </summary>
-    type [<AllowNullLiteral>] TestTag =
+    [<AllowNullLiteral>]
+    type TestTag =
         /// <summary>
         /// ID of the test tag. <c>TestTag</c> instances with the same ID are considered
         /// to be identical.
@@ -11333,13 +12465,16 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// <see cref="TestRunProfile">TestRunProfiles</see>. A profile with a tag can only
     /// execute tests that include that tag in their <see cref="TestItem.tags" /> array.
     /// </summary>
-    type [<AllowNullLiteral>] TestTagStatic =
+    [<AllowNullLiteral>]
+    type TestTagStatic =
         /// <summary>Creates a new TestTag instance.</summary>
         /// <param name="id">ID of the test tag.</param>
-        [<EmitConstructor>] abstract Create: id: string -> TestTag
+        [<EmitConstructor>]
+        abstract Create: id: string -> TestTag
 
     /// <summary>A TestRunProfile describes one way to execute tests in a <see cref="TestController" />.</summary>
-    type [<AllowNullLiteral>] TestRunProfile =
+    [<AllowNullLiteral>]
+    type TestRunProfile =
         /// <summary>
         /// Label shown to the user in the UI.
         ///
@@ -11394,7 +12529,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// <see cref="TestController.createRunProfile">run profiles</see> to allow
     /// for tests to be executed.
     /// </summary>
-    type [<AllowNullLiteral>] TestController =
+    [<AllowNullLiteral>]
+    type TestController =
         /// <summary>
         /// The id of the controller passed in <see cref="vscode.tests.createTestController" />.
         /// This must be globally unique.
@@ -11415,6 +12551,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <see cref="resolveHandler" /> See the documentation on that method for more details.
         /// </summary>
         abstract items: TestItemCollection
+
         /// <summary>
         /// Creates a profile used for running tests. Extensions must create
         /// at least one profile in order for tests to be run.
@@ -11428,7 +12565,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// An instance of a <see cref="TestRunProfile" />, which is automatically
         /// associated with this controller.
         /// </returns>
-        abstract createRunProfile: label: string * kind: TestRunProfileKind * runHandler: (TestRunRequest -> CancellationToken -> U2<Thenable<unit>, unit>) * ?isDefault: bool * ?tag: TestTag -> TestRunProfile
+        abstract createRunProfile:
+            label: string *
+            kind: TestRunProfileKind *
+            runHandler: (TestRunRequest -> CancellationToken -> U2<Thenable<unit>, unit>) *
+            ?isDefault: bool *
+            ?tag: TestTag ->
+                TestRunProfile
+
         /// <summary>
         /// A function provided by the extension that the editor may call to request
         /// children of a test item, if the <see cref="TestItem.canResolveChildren" /> is
@@ -11515,7 +12659,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// <see cref="TestRunProfile.runHandler" />, however you can also create test
     /// requests and runs outside of the <c>runHandler</c>.
     /// </summary>
-    type [<AllowNullLiteral>] TestRunRequest =
+    [<AllowNullLiteral>]
+    type TestRunRequest =
         /// <summary>
         /// A filter for specific tests to run. If given, the extension should run
         /// all of the included tests and all their children, excluding any tests
@@ -11547,14 +12692,19 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// <see cref="TestRunProfile.runHandler" />, however you can also create test
     /// requests and runs outside of the <c>runHandler</c>.
     /// </summary>
-    type [<AllowNullLiteral>] TestRunRequestStatic =
+    [<AllowNullLiteral>]
+    type TestRunRequestStatic =
         /// <param name="include">Array of specific tests to run, or undefined to run all tests</param>
         /// <param name="exclude">An array of tests to exclude from the run.</param>
         /// <param name="profile">The run profile used for this request.</param>
-        [<EmitConstructor>] abstract Create: ?``include``: ResizeArray<TestItem> * ?exclude: ResizeArray<TestItem> * ?profile: TestRunProfile -> TestRunRequest
+        [<EmitConstructor>]
+        abstract Create:
+            ?``include``: ResizeArray<TestItem> * ?exclude: ResizeArray<TestItem> * ?profile: TestRunProfile ->
+                TestRunRequest
 
     /// <summary>Options given to <see cref="TestController.runTests" /></summary>
-    type [<AllowNullLiteral>] TestRun =
+    [<AllowNullLiteral>]
+    type TestRun =
         /// The human-readable name of the run. This can be used to
         /// disambiguate multiple sets of results in a test run. It is useful if
         /// tests are run across multiple platforms, for example.
@@ -11615,7 +12765,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// Collection of test items, found in <see cref="TestItem.children" /> and
     /// <see cref="TestController.items" />.
     /// </summary>
-    type [<AllowNullLiteral>] TestItemCollection =
+    [<AllowNullLiteral>]
+    type TestItemCollection =
         /// Gets the number of items in the collection.
         abstract size: float
         /// <summary>Replaces the items stored by the collection.</summary>
@@ -11645,7 +12796,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// A <c>TestItem</c> can represent either a test suite or a test itself, since
     /// they both have similar capabilities.
     /// </summary>
-    type [<AllowNullLiteral>] TestItem =
+    [<AllowNullLiteral>]
+    type TestItem =
         /// <summary>
         /// Identifier for the <c>TestItem</c>. This is used to correlate
         /// test results and tests in the document with those in the workspace
@@ -11710,7 +12862,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// Message associated with the test state. Can be linked to a specific
     /// source range -- useful for assertion failures, for example.
-    type [<AllowNullLiteral>] TestMessage =
+    [<AllowNullLiteral>]
+    type TestMessage =
         /// Human-readable message text to display.
         abstract message: U2<string, MarkdownString> with get, set
         /// <summary>Expected test output. If given with <see cref="TestMessage.actualOutput">actualOutput </see>, a diff view will be shown.</summary>
@@ -11722,20 +12875,26 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
 
     /// Message associated with the test state. Can be linked to a specific
     /// source range -- useful for assertion failures, for example.
-    type [<AllowNullLiteral>] TestMessageStatic =
+    [<AllowNullLiteral>]
+    type TestMessageStatic =
         /// <summary>Creates a new TestMessage that will present as a diff in the editor.</summary>
         /// <param name="message">Message to display to the user.</param>
         /// <param name="expected">Expected output.</param>
         /// <param name="actual">Actual output.</param>
         abstract diff: message: U2<string, MarkdownString> * expected: string * actual: string -> TestMessage
+
         /// <summary>Creates a new TestMessage instance.</summary>
         /// <param name="message">The message to show to the user.</param>
-        [<EmitConstructor>] abstract Create: message: U2<string, MarkdownString> -> TestMessage
+        [<EmitConstructor>]
+        abstract Create: message: U2<string, MarkdownString> -> TestMessage
 
-    type [<AllowNullLiteral>] OpenDialogOptionsFilters =
-        [<EmitIndexer>] abstract Item: name: string -> ResizeArray<string> with get, set
+    [<AllowNullLiteral>]
+    type OpenDialogOptionsFilters =
+        [<EmitIndexer>]
+        abstract Item: name: string -> ResizeArray<string> with get, set
 
-    type [<AllowNullLiteral>] WorkspaceConfigurationInspect<'T> =
+    [<AllowNullLiteral>]
+    type WorkspaceConfigurationInspect<'T> =
         abstract key: string with get, set
         abstract defaultValue: 'T option with get, set
         abstract globalValue: 'T option with get, set
@@ -11747,26 +12906,40 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract workspaceFolderLanguageValue: 'T option with get, set
         abstract languageIds: ResizeArray<string> option with get, set
 
-    type [<AllowNullLiteral>] ProcessExecutionOptionsEnv =
-        [<EmitIndexer>] abstract Item: key: string -> string with get, set
+    [<AllowNullLiteral>]
+    type ProcessExecutionOptionsEnv =
+        [<EmitIndexer>]
+        abstract Item: key: string -> string with get, set
 
-    type [<AllowNullLiteral>] TerminalOptionsEnv =
-        [<EmitIndexer>] abstract Item: key: string -> string option with get, set
+    [<AllowNullLiteral>]
+    type TerminalOptionsEnv =
+        [<EmitIndexer>]
+        abstract Item: key: string -> string option with get, set
 
-    type [<AllowNullLiteral>] NotebookCellMetadata =
-        [<EmitIndexer>] abstract Item: key: string -> obj option with get, set
+    [<AllowNullLiteral>]
+    type NotebookCellMetadata =
+        [<EmitIndexer>]
+        abstract Item: key: string -> obj option with get, set
 
-    type [<AllowNullLiteral>] NotebookDocumentContentOptionsTransientCellMetadata =
-        [<EmitIndexer>] abstract Item: key: string -> bool option with get, set
+    [<AllowNullLiteral>]
+    type NotebookDocumentContentOptionsTransientCellMetadata =
+        [<EmitIndexer>]
+        abstract Item: key: string -> bool option with get, set
 
 /// Thenable is a common denominator between ES6 promises, Q, jquery.Deferred, WinJS.Promise,
 /// and others. This API makes no assumption about what promise library is being used which
 /// enables reusing existing code without migrating to a specific promise implementation. Still,
 /// we recommend the use of native promises which are available in this editor.
-type [<AllowNullLiteral>] Thenable<'T> =
+[<AllowNullLiteral>]
+type Thenable<'T> =
     /// <summary>Attaches callbacks for the resolution and/or rejection of the Promise.</summary>
     /// <param name="onfulfilled">The callback to execute when the Promise is resolved.</param>
     /// <param name="onrejected">The callback to execute when the Promise is rejected.</param>
     /// <returns>A Promise for the completion of which ever callback is executed.</returns>
-    abstract ``then``: ?onfulfilled: ('T -> U2<'TResult, Thenable<'TResult>>) * ?onrejected: (obj option -> U2<'TResult, Thenable<'TResult>>) -> Thenable<'TResult>
-    abstract ``then``: ?onfulfilled: ('T -> U2<'TResult, Thenable<'TResult>>) * ?onrejected: (obj option -> unit) -> Thenable<'TResult>
+    abstract ``then``:
+        ?onfulfilled: ('T -> U2<'TResult, Thenable<'TResult>>) *
+        ?onrejected: (obj option -> U2<'TResult, Thenable<'TResult>>) ->
+            Thenable<'TResult>
+
+    abstract ``then``:
+        ?onfulfilled: ('T -> U2<'TResult, Thenable<'TResult>>) * ?onrejected: (obj option -> unit) -> Thenable<'TResult>
