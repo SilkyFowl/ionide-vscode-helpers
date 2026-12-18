@@ -4,7 +4,7 @@ namespace Fable.Import
 open System
 open Fable.Core
 open Fable.Core.JS
-open Fable.Import.VSCode.Vscode
+open Fable.Import.Vscode
 open Node.ChildProcess
 
 module rec LanguageServer =

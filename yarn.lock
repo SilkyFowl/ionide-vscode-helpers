@@ -1476,10 +1476,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/vscode@npm:^1.65.0":
-  version: 1.66.0
-  resolution: "@types/vscode@npm:1.66.0"
-  checksum: 10c0/978af9032114f76e6d484fca52336154f8831f9681ae7fb18d29830a184e1219f5a517d377032345985325daefe5b1f62603ffccb858ead9ceb9f24629e234ae
+"@types/vscode@npm:^1.150.0":
+  version: 1.150.0
+  resolution: "@types/vscode@npm:1.150.0"
+  checksum: 10c0/06749a46da4c8c8ef7f581b70a5073e85379ef02271907b5904497465e204243d7e5e0b7eb40cacfd705b73b319d50fdde1c51dd6a45c8f200020b6132fbca4f
   languageName: node
   linkType: hard
 
@@ -2271,7 +2271,7 @@ __metadata:
     "@babel/preset-env": "npm:^7.11.5"
     "@babel/runtime": "npm:^7.11.2"
     "@types/showdown": "npm:^1.9.4"
-    "@types/vscode": "npm:^1.65.0"
+    "@types/vscode": "npm:^1.150.0"
     "@types/ws": "npm:^8.5.3"
     "@vscode/debugadapter": "npm:^1.54.0"
     "@vscode/debugprotocol": "npm:^1.54.0"
