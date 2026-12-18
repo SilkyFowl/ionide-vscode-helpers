@@ -1,5 +1,24 @@
 ﻿#if FAKE
-#r "paket: groupref build //"
+#r "paket:
+source https://api.nuget.org/v3/index.json
+storage: none
+framework: net6.0
+
+nuget FSharp.Core ~> 8.0.301
+nuget Fake.Core.Target
+nuget Fake.Core.Process
+nuget Fake.Core.ReleaseNotes
+nuget Fake.Core.Environment
+nuget Fake.Core.UserInput
+nuget Fake.DotNet.Cli
+nuget Fake.DotNet.AssemblyInfoFile
+nuget Fake.DotNet.Paket
+nuget Fake.DotNet.MsBuild
+nuget Fake.IO.FileSystem
+nuget Fake.IO.Zip
+nuget Fake.Api.GitHub
+nuget Fake.Tools.Git
+nuget Fake.JavaScript.Yarn //"
 #else
 #load ".fake/build.fsx/intellisense.fsx"
 #endif
