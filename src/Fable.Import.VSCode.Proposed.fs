@@ -7,8 +7,7 @@ module rec Fable.Import.VSCode.Proposed
 open System
 open Fable.Core
 open Fable.Core.JS
-open Fable.Import
-open Fable.Import.Vscode
+open Fable.Import.VSCode.Vscode
 
 type Error = System.Exception
 type ReadonlyArray<'T> = System.Collections.Generic.IReadOnlyList<'T>
@@ -230,7 +229,7 @@ module Vscode =
 
         [<AllowNullLiteral>]
         type IExports =
-            inherit Fable.Import.Vscode.Authentication.IExports
+            inherit Fable.Import.VSCode.Vscode.Workspace.IExports
 
             /// <summary>
             /// Get an authentication session matching the desired scopes. Rejects if a provider with providerId is not
@@ -252,7 +251,7 @@ module Vscode =
 
         [<AllowNullLiteral>]
         type IExports =
-            inherit Fable.Import.Vscode.Workspace.IExports
+            inherit Fable.Import.VSCode.Vscode.Workspace.IExports
             /// <summary>
             /// Forwards a port. If the current resolver implements RemoteAuthorityResolver:forwardPort then that will be used to make the tunnel.
             /// By default, openTunnel only support localhost; however, RemoteAuthorityResolver:tunnelFactory can be used to support other ips.
@@ -393,7 +392,7 @@ module Vscode =
 
         [<AllowNullLiteral>]
         type IExports =
-            inherit Fable.Import.Vscode.Env.IExports
+            inherit Fable.Import.VSCode.Vscode.Env.IExports
             /// <summary>
             /// The authority part of the current opened <c>vscode-remote://</c> URI.
             /// Defined by extensions, e.g. <c>ssh-remote+${host}</c> for remotes using a secure shell.
@@ -420,7 +419,7 @@ module Vscode =
 
         [<AllowNullLiteral>]
         type IExports =
-            inherit Fable.Import.Vscode.Window.IExports
+            inherit Fable.Import.VSCode.Vscode.Window.IExports
 
             abstract createWebviewTextEditorInset:
                 editor: TextEditor * line: float * height: float * ?options: WebviewOptions -> WebviewEditorInset
@@ -749,7 +748,7 @@ module Vscode =
 
         [<AllowNullLiteral>]
         type IExports =
-            inherit Fable.Import.Vscode.Commands.IExports
+            inherit Fable.Import.VSCode.Vscode.Commands.IExports
 
             /// <summary>
             /// Registers a diff information command that can be invoked via a keyboard shortcut,
@@ -1005,7 +1004,7 @@ module Vscode =
 
         [<AllowNullLiteral>]
         type IExports =
-            inherit Fable.Import.Vscode.Notebooks.IExports
+            inherit Fable.Import.VSCode.Vscode.Notebooks.IExports
             /// <summary>An <see cref="Event" /> which fires when the execution state of a cell has changed.</summary>
             abstract onDidChangeNotebookCellExecutionState: Event<NotebookCellExecutionStateChangeEvent>
             abstract onDidSaveNotebookDocument: Event<NotebookDocument>
@@ -1408,7 +1407,7 @@ module Vscode =
 
         [<AllowNullLiteral>]
         type IExports =
-            inherit Fable.Import.Vscode.Languages.IExports
+            inherit Fable.Import.VSCode.Vscode.Languages.IExports
 
             abstract getTokenInformationAtPosition:
                 document: TextDocument * position: Position -> Thenable<TokenInformation>
@@ -2101,7 +2100,7 @@ module Vscode =
 
     [<AllowNullLiteral>]
     type QuickPickItem =
-        inherit Fable.Import.Vscode.QuickPickItem
+        inherit Fable.Import.VSCode.Vscode.QuickPickItem
         abstract buttons: ResizeArray<QuickInputButton> option with get, set
 
     [<AllowNullLiteral>]
@@ -2111,7 +2110,7 @@ module Vscode =
 
     [<AllowNullLiteral>]
     type MarkdownString =
-        inherit Fable.Import.Vscode.MarkdownString
+        inherit Fable.Import.VSCode.Vscode.MarkdownString
         /// <summary>
         /// Indicates that this markdown string can contain raw html tags. Default to false.
         ///

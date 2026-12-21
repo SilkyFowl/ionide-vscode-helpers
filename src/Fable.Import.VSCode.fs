@@ -1,5 +1,5 @@
 // ts2fable 0.9.0-build.729
-namespace Fable.Import
+namespace Fable.Import.VSCode
 
 // #nowarn "3390" // disable warnings for invalid XML comments
 #nowarn "0044" // disable warnings for `Obsolete` usage
@@ -9,11 +9,12 @@ open Fable.Core
 open Fable.Core.JS
 
 /// <summary>
-/// Type Definition for Visual Studio Code 1.150 Extension API
+/// Type Definition for Visual Studio Code 1.100 Extension API
 /// See <see href="https://code.visualstudio.com/api" /> for more information
 /// </summary>
 module rec Vscode =
     type Array<'T> = System.Collections.Generic.IList<'T>
+    type Iterable<'T> = seq<'T>
     type Error = System.Exception
     type PromiseLike<'T> = Fable.Core.JS.Promise<'T>
     type ReadonlyArray<'T> = System.Collections.Generic.IReadOnlyList<'T>
@@ -27,7 +28,7 @@ module rec Vscode =
         abstract member Item: key: 'key -> 'value with get, set
 
     /// <summary>
-    /// Type Definition for Visual Studio Code 1.150 Extension API
+    /// Type Definition for Visual Studio Code 1.100 Extension API
     /// See <see href="https://code.visualstudio.com/api" /> for more information
     /// </summary>
     [<ImportAll("vscode")>]
@@ -549,8 +550,6 @@ module rec Vscode =
         abstract TreeItem: TreeItemStatic
         /// <summary>Predefined buttons for <see cref="QuickPick" /> and <see cref="InputBox" />.</summary>
         abstract QuickInputButtons: QuickInputButtonsStatic
-        /// An entry in a timeline, such as a commit or a saved version of a file.
-        abstract TimelineItem: TimelineItemStatic
         /// A notebook range represents an ordered pair of two cell indices.
         /// It is guaranteed that start is less than or equal to end.
         abstract NotebookRange: NotebookRangeStatic
@@ -663,14 +662,6 @@ module rec Vscode =
         /// will contain the actual error.
         /// </summary>
         abstract LanguageModelError: LanguageModelErrorStatic
-        /// McpStdioServerDefinition represents an MCP server available by running
-        /// a local process and operating on its stdin and stdout streams. The process
-        /// will be spawned as a child process of the extension host and by default
-        /// will not run in a shell environment.
-        abstract McpStdioServerDefinition: McpStdioServerDefinitionStatic
-        /// McpHttpServerDefinition represents an MCP server available using the
-        /// Streamable HTTP transport.
-        abstract McpHttpServerDefinition: McpHttpServerDefinitionStatic
         /// <summary>
         /// A language model response part indicating a tool call, returned from a <see cref="LanguageModelChatResponse" />, and also can be
         /// included as a content part on a <see cref="LanguageModelChatMessage" />, to represent a previous tool call in a chat request.
@@ -688,11 +679,6 @@ module rec Vscode =
         abstract LanguageModelPromptTsxPart: LanguageModelPromptTsxPartStatic
         /// <summary>A result returned from a tool invocation. If using <c>@vscode/prompt-tsx</c>, this result may be rendered using a <c>ToolResult</c>.</summary>
         abstract LanguageModelToolResult: LanguageModelToolResultStatic
-        /// <summary>
-        /// A language model response part containing arbitrary data. Can be used in <see cref="LanguageModelChatResponseresponses" />,
-        /// <see cref="LanguageModelChatMessagechat">messages</see>, <see cref="LanguageModelToolResulttool">results</see>, and other language model interactions.
-        /// </summary>
-        abstract LanguageModelDataPart: LanguageModelDataPartStatic
 
     /// Represents a reference to a command. Provides a title which
     /// will be used to represent a command in the UI and, optionally,
@@ -780,7 +766,7 @@ module rec Vscode =
         /// 'iso88597', 'windows1255', 'iso88598', 'iso885910', 'iso885916', 'windows1254',
         /// 'iso88599', 'windows1258', 'gbk', 'gb18030', 'cp950', 'big5hkscs', 'shiftjis',
         /// 'eucjp', 'euckr', 'windows874', 'iso885911', 'koi8ru', 'koi8t', 'gb2312',
-        /// 'cp865', 'cp850', 'cp857'.
+        /// 'cp865', 'cp850'.
         /// </summary>
         abstract encoding: string
         /// The version number of this document (it will strictly increase after each
@@ -1869,7 +1855,7 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// <summary>Is <c>true</c> when the token has been cancelled, <c>false</c> otherwise.</summary>
         abstract isCancellationRequested: bool with get, set
         /// <summary>An <see cref="Event" /> which fires upon cancellation.</summary>
-        abstract onCancellationRequested: Event<obj option>
+        abstract onCancellationRequested: Event<obj option> with get, set
 
     /// <summary>A cancellation source creates and controls a <see cref="CancellationTokencancellation">token</see>.</summary>
     [<AllowNullLiteral>]
@@ -2013,19 +1999,19 @@ This method shows unexpected behavior and will be removed in the next major upda
         inherit Disposable
         /// true if this file system watcher has been created such that
         /// it ignores creation file system events.
-        abstract ignoreCreateEvents: bool with get, set
+        abstract ignoreCreateEvents: bool
         /// true if this file system watcher has been created such that
         /// it ignores change file system events.
-        abstract ignoreChangeEvents: bool with get, set
+        abstract ignoreChangeEvents: bool
         /// true if this file system watcher has been created such that
         /// it ignores delete file system events.
-        abstract ignoreDeleteEvents: bool with get, set
+        abstract ignoreDeleteEvents: bool
         /// An event which fires on file/folder creation.
-        abstract onDidCreate: Event<Uri> with get, set
+        abstract onDidCreate: Event<Uri>
         /// An event which fires on file/folder change.
-        abstract onDidChange: Event<Uri> with get, set
+        abstract onDidChange: Event<Uri>
         /// An event which fires on file/folder deletion.
-        abstract onDidDelete: Event<Uri> with get, set
+        abstract onDidDelete: Event<Uri>
 
     /// <summary>
     /// A text document content provider allows to add readonly documents
@@ -2055,141 +2041,111 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// <returns>A string or a thenable that resolves to such.</returns>
         abstract provideTextDocumentContent: uri: Uri * token: CancellationToken -> ProviderResult<string>
 
-    /// <summary>Defines the kind of <see cref="QuickPickItemquick">pick item</see>.</summary>
+    /// <summary>The kind of <see cref="QuickPickItemquick">pick item</see>.</summary>
     type QuickPickItemKind =
         /// <summary>
-        /// A separator item that provides a visual grouping.
-        ///
-        /// When a <see cref="QuickPickItem" /> has a kind of <see cref="Separator" />, the item is just a visual separator
-        /// and does not represent a selectable item. The only property that applies is
-        /// <see cref="QuickPickItem.labellabel" />. All other properties on <see cref="QuickPickItem" /> will be ignored
-        /// and have no effect.
+        /// When a <see cref="QuickPickItem" /> has a kind of <see cref="Separator" />, the item is just a visual separator and does not represent a real item.
+        /// The only property that applies is <see cref="QuickPickItem.labellabel" />. All other properties on <see cref="QuickPickItem" /> will be ignored and have no effect.
         /// </summary>
         | Separator = -1
-        /// The default kind for an item that can be selected in the quick pick.
+        /// <summary>The default <see cref="QuickPickItem.kind" /> is an item that can be selected in the quick pick.</summary>
         | Default = 0
 
-    /// Represents an item that can be selected from a list of items.
+    /// Represents an item that can be selected from
+    /// a list of items.
     [<AllowNullLiteral>]
     type QuickPickItem =
         /// <summary>
-        /// A human-readable string which is rendered prominently.
+        /// A human-readable string which is rendered prominent. Supports rendering of <see cref="ThemeIcontheme">icons</see> via
+        /// the <c>$(&lt;name&gt;)</c>-syntax.
         ///
-        /// Supports rendering of <see cref="ThemeIcontheme">icons</see> via the <c>$(&lt;name&gt;)</c>-syntax.
-        ///
-        /// **Note:** When <see cref="QuickPickItem.kindkind" /> is set to <see cref="QuickPickItemKind.Default" /> (so a regular
-        /// item instead of a separator), it supports rendering of <see cref="ThemeIcontheme">icons</see> via the
-        /// <c>$(&lt;name&gt;)</c>-syntax.
+        /// Note: When <see cref="QuickPickItem.kindkind" /> is set to <see cref="QuickPickItemKind.Default" /> (so a regular item
+        /// instead of a separator), it supports rendering of <see cref="ThemeIcontheme">icons</see> via the <c>$(&lt;name&gt;)</c>-syntax.
         /// </summary>
         abstract label: string with get, set
         /// <summary>
-        /// The kind of this item that determines how it is rendered in the quick pick.
-        ///
-        /// When not specified, the default is <see cref="QuickPickItemKind.Default" />.
+        /// The kind of QuickPickItem that will determine how this item is rendered in the quick pick. When not specified,
+        /// the default is <see cref="QuickPickItemKind.Default" />.
         /// </summary>
         abstract kind: QuickPickItemKind option with get, set
-        /// The icon for the item.
+        /// <summary>The icon path or <see cref="ThemeIcon" /> for the QuickPickItem.</summary>
         abstract iconPath: IconPath option with get, set
         /// <summary>
-        /// A human-readable string which is rendered less prominently in the same line.
+        /// A human-readable string which is rendered less prominent in the same line. Supports rendering of
+        /// <see cref="ThemeIcontheme">icons</see> via the <c>$(&lt;name&gt;)</c>-syntax.
         ///
-        /// Supports rendering of <see cref="ThemeIcontheme">icons</see> via the <c>$(&lt;name&gt;)</c>-syntax.
-        ///
-        /// **Note:** This property is ignored when <see cref="QuickPickItem.kindkind" /> is set to
-        /// <see cref="QuickPickItemKind.Separator" />.
+        /// Note: this property is ignored when <see cref="QuickPickItem.kindkind" /> is set to <see cref="QuickPickItemKind.Separator" />
         /// </summary>
         abstract description: string option with get, set
         /// <summary>
-        /// A human-readable string which is rendered less prominently in a separate line.
+        /// A human-readable string which is rendered less prominent in a separate line. Supports rendering of
+        /// <see cref="ThemeIcontheme">icons</see> via the <c>$(&lt;name&gt;)</c>-syntax.
         ///
-        /// Supports rendering of <see cref="ThemeIcontheme">icons</see> via the <c>$(&lt;name&gt;)</c>-syntax.
-        ///
-        /// **Note:** This property is ignored when <see cref="QuickPickItem.kindkind" /> is set to
-        /// <see cref="QuickPickItemKind.Separator" />.
+        /// Note: this property is ignored when <see cref="QuickPickItem.kindkind" /> is set to <see cref="QuickPickItemKind.Separator" />
         /// </summary>
         abstract detail: string option with get, set
         /// <summary>
-        /// A <see cref="Uri" /> representing the resource associated with this item.
-        ///
-        /// When set, this property is used to automatically derive several item properties if they are not explicitly provided:
-        /// - **Label**: Derived from the resource's file name when <see cref="QuickPickItem.labellabel" /> is not provided or is empty.
-        /// - **Description**: Derived from the resource's path when <see cref="QuickPickItem.descriptiondescription" /> is not provided or is empty.
-        /// - **Icon**: Derived from the current file icon theme when <see cref="QuickPickItem.iconPathiconPath" /> is set to
-        ///   <see cref="ThemeIcon.File" /> or <see cref="ThemeIcon.Folder" />.
-        /// </summary>
-        abstract resourceUri: Uri option with get, set
-        /// <summary>
-        /// Optional flag indicating if this item is initially selected.
-        ///
-        /// This is only honored when using the <see cref="window.showQuickPickshowQuickPick" /> API. To do the same
-        /// thing with the <see cref="window.createQuickPickcreateQuickPick" /> API, simply set the
-        /// <see cref="QuickPick.selectedItemsselectedItems" /> to the items you want selected initially.
-        ///
-        /// **Note:** This is only honored when the picker allows multiple selections.
+        /// Optional flag indicating if this item is picked initially. This is only honored when using
+        /// the <see cref="window.showQuickPickshowQuickPick()" /> API. To do the same thing with
+        /// the <see cref="window.createQuickPickcreateQuickPick()" /> API, simply set the <see cref="QuickPick.selectedItems" />
+        /// to the items you want picked initially.
+        /// (*Note:* This is only honored when the picker allows multiple selections.)
         /// </summary>
         /// <seealso cref="QuickPickOptions.canPickMany">
         ///
-        /// **Note:** This property is ignored when <see cref="QuickPickItem.kind">kind</see> is set to
-        /// <see cref="QuickPickItemKind.Separator" />.
+        /// Note: this property is ignored when <see cref="QuickPickItem.kind">kind</see> is set to <see cref="QuickPickItemKind.Separator" />
         /// </seealso>
         abstract picked: bool option with get, set
         /// <summary>
-        /// Determines if this item is always shown, even when filtered out by the user's input.
+        /// Always show this item.
         ///
-        /// **Note:** This property is ignored when <see cref="QuickPickItem.kindkind" /> is set to
-        /// <see cref="QuickPickItemKind.Separator" />.
+        /// Note: this property is ignored when <see cref="QuickPickItem.kindkind" /> is set to <see cref="QuickPickItemKind.Separator" />
         /// </summary>
         abstract alwaysShow: bool option with get, set
         /// <summary>
-        /// Optional buttons that will be rendered on this particular item.
+        /// Optional buttons that will be rendered on this particular item. These buttons will trigger
+        /// an <see cref="QuickPickItemButtonEvent" /> when clicked. Buttons are only rendered when using a quickpick
+        /// created by the <see cref="window.createQuickPickcreateQuickPick()" /> API. Buttons are not rendered when using
+        /// the <see cref="window.showQuickPickshowQuickPick()" /> API.
         ///
-        /// These buttons will trigger an <see cref="QuickPickItemButtonEvent" /> when pressed. Buttons are only rendered
-        /// when using a quick pick created by the <see cref="window.createQuickPickcreateQuickPick" /> API. Buttons are
-        /// not rendered when using the <see cref="window.showQuickPickshowQuickPick" /> API.
-        ///
-        /// **Note:** This property is ignored when <see cref="QuickPickItem.kindkind" /> is set to
-        /// <see cref="QuickPickItemKind.Separator" />.
+        /// Note: this property is ignored when <see cref="QuickPickItem.kindkind" /> is set to <see cref="QuickPickItemKind.Separator" />
         /// </summary>
         abstract buttons: ResizeArray<QuickInputButton> option with get, set
 
     /// Options to configure the behavior of the quick pick UI.
     [<AllowNullLiteral>]
     type QuickPickOptions =
-        /// An optional title for the quick pick.
+        /// An optional string that represents the title of the quick pick.
         abstract title: string option with get, set
-        /// <summary>Determines if the <see cref="QuickPickItem.descriptiondescription" /> should be included when filtering items. Defaults to <c>false</c>.</summary>
+        /// An optional flag to include the description when filtering the picks.
         abstract matchOnDescription: bool option with get, set
-        /// <summary>Determines if the <see cref="QuickPickItem.detaildetail" /> should be included when filtering items. Defaults to <c>false</c>.</summary>
+        /// An optional flag to include the detail when filtering the picks.
         abstract matchOnDetail: bool option with get, set
-        /// An optional string to show as placeholder in the input box to guide the user.
+        /// An optional string to show as placeholder in the input box to guide the user what to pick on.
         abstract placeHolder: string option with get, set
-        /// Optional text that provides instructions or context to the user.
-        ///
-        /// The prompt is displayed below the input box and above the list of items.
-        abstract prompt: string option with get, set
         /// <summary>
         /// Set to <c>true</c> to keep the picker open when focus moves to another part of the editor or to another window.
-        /// This setting is ignored on iPad and is always <c>false</c>.
+        /// This setting is ignored on iPad and is always false.
         /// </summary>
         abstract ignoreFocusOut: bool option with get, set
-        /// <summary>Determines if the picker allows multiple selections. When <c>true</c>, the result is an array of picks.</summary>
+        /// An optional flag to make the picker accept multiple selections, if true the result is an array of picks.
         abstract canPickMany: bool option with get, set
         /// An optional function that is invoked whenever an item is selected.
         abstract onDidSelectItem: item: U2<QuickPickItem, string> -> obj option
 
-    /// <summary>Options to configure the behavior of the <see cref="WorkspaceFolderworkspace">folder</see> pick UI.</summary>
+    /// <summary>Options to configure the behaviour of the <see cref="WorkspaceFolderworkspace">folder</see> pick UI.</summary>
     [<AllowNullLiteral>]
     type WorkspaceFolderPickOptions =
-        /// An optional string to show as placeholder in the input box to guide the user.
+        /// An optional string to show as placeholder in the input box to guide the user what to pick on.
         abstract placeHolder: string option with get, set
         /// <summary>
         /// Set to <c>true</c> to keep the picker open when focus moves to another part of the editor or to another window.
-        /// This setting is ignored on iPad and is always <c>false</c>.
+        /// This setting is ignored on iPad and is always false.
         /// </summary>
         abstract ignoreFocusOut: bool option with get, set
 
     /// <summary>
-    /// Options to configure the behavior of a file open dialog.
+    /// Options to configure the behaviour of a file open dialog.
     ///
     /// * Note 1: On Windows and Linux, a file dialog cannot be both a file selector and a folder selector, so if you
     /// set both <c>canSelectFiles</c> and <c>canSelectFolders</c> to <c>true</c> on these platforms, a folder selector will be shown.
@@ -2277,26 +2233,24 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// </summary>
         abstract detail: string option with get, set
 
-    /// Severity levels for input box validation messages.
+    /// The severity level for input box validation.
     type InputBoxValidationSeverity =
-        /// Indicates an informational message that does not prevent input acceptance.
+        /// Informational severity level.
         | Info = 1
-        /// Indicates a warning message that does not prevent input acceptance.
+        /// Warning severity level.
         | Warning = 2
-        /// Indicates an error message that prevents the user from accepting the input.
+        /// Error severity level.
         | Error = 3
 
-    /// <summary>Represents a validation message for an <see cref="InputBox" />.</summary>
+    /// Object to configure the behavior of the validation message.
     [<AllowNullLiteral>]
     type InputBoxValidationMessage =
-        /// The validation message to display to the user.
+        /// The validation message to display.
         abstract message: string
         /// <summary>
-        /// The severity level of the validation message.
-        ///
-        /// **Note:** When using <see cref="InputBoxValidationSeverity.Error" />, the user will not be able to accept
-        /// the input (e.g., by pressing Enter). <see cref="InputBoxValidationSeverity.InfoInfo" /> and
-        /// <see cref="InputBoxValidationSeverity.WarningWarning" /> severities will still allow the input to be accepted.
+        /// The severity of the validation message.
+        /// NOTE: When using <c>InputBoxValidationSeverity.Error</c>, the user will not be allowed to accept (hit ENTER) the input.
+        /// <c>Info</c> and <c>Warning</c> will still allow the InputBox to accept the input.
         /// </summary>
         abstract severity: InputBoxValidationSeverity
 
@@ -2333,8 +2287,8 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// <param name="value">The current value of the input box.</param>
         /// <returns>Either a human-readable string which is presented as an error message or an <see cref="InputBoxValidationMessage" />which can provide a specific message severity. Return <c>undefined</c>, <c>null</c>, or the empty string when 'value' is valid.</returns>
         abstract validateInput:
-            (string
-                -> U3<string, InputBoxValidationMessage, Thenable<U2<string, InputBoxValidationMessage> option>> option) option with get, set
+            value: string ->
+                U3<string, InputBoxValidationMessage, Thenable<U2<string, InputBoxValidationMessage> option>> option
 
     /// <summary>
     /// A relative pattern is a helper to construct glob patterns that are matched
@@ -3150,9 +3104,7 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// In this case the range is still used to highlight the range in the document.
     [<AllowNullLiteral>]
     type EvaluatableExpression =
-        /// The range is used to extract the evaluatable expression from the underlying document and to highlight it.
         abstract range: Range
-        /// If specified the expression overrides the extracted expression.
         abstract expression: string option
 
     /// An EvaluatableExpression represents an expression in a document that can be evaluated by an active debugger or runtime.
@@ -3555,7 +3507,7 @@ This method shows unexpected behavior and will be removed in the next major upda
     [<AllowNullLiteral>]
     type ReferenceContext =
         /// Include the declaration of the current symbol.
-        abstract includeDeclaration: bool with get, set
+        abstract includeDeclaration: bool
 
     /// <summary>
     /// The reference provider interface defines the contract between extensions and
@@ -4253,9 +4205,6 @@ This method shows unexpected behavior and will be removed in the next major upda
     /// semantic tokens.
     [<AllowNullLiteral>]
     type DocumentRangeSemanticTokensProvider =
-        /// An optional event to signal that the semantic tokens from this provider have changed.
-        abstract onDidChangeSemanticTokens: Event<unit> option with get, set
-
         /// <seealso cref="DocumentSemanticTokensProvider.provideDocumentSemanticTokens">provideDocumentSemanticTokens .</seealso>
         abstract provideDocumentRangeSemanticTokens:
             document: TextDocument * range: Range * token: CancellationToken -> ProviderResult<SemanticTokens>
@@ -4556,10 +4505,10 @@ This method shows unexpected behavior and will be removed in the next major upda
         | Snippet = 14
         /// <summary>The <c>Color</c> completion item kind.</summary>
         | Color = 15
-        /// <summary>The <c>File</c> completion item kind.</summary>
-        | File = 16
         /// <summary>The <c>Reference</c> completion item kind.</summary>
         | Reference = 17
+        /// <summary>The <c>File</c> completion item kind.</summary>
+        | File = 16
         /// <summary>The <c>Folder</c> completion item kind.</summary>
         | Folder = 18
         /// <summary>The <c>EnumMember</c> completion item kind.</summary>
@@ -5181,9 +5130,6 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     [<AllowNullLiteral>]
     type InlayHint =
         /// The position of this hint.
-        ///
-        /// If multiple hints have the same position, they will be shown in the order
-        /// they appear in the results.
         abstract position: Position with get, set
         /// <summary>
         /// The label of this hint. A human readable string or an array of <see cref="InlayHintLabelPartlabel">parts</see>.
@@ -5894,20 +5840,11 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// opening and closing brackets.
     type CharacterPair = string * string
 
-    /// Configuration for line comments.
-    [<AllowNullLiteral>]
-    type LineCommentRule =
-        /// <summary>The line comment token, like <c>//</c></summary>
-        abstract comment: string with get, set
-        /// Whether the comment token should not be indented and placed at the first column.
-        /// Defaults to false.
-        abstract noIndent: bool option with get, set
-
     /// Describes how comments for a language work.
     [<AllowNullLiteral>]
     type CommentRule =
         /// <summary>The line comment token, like <c>// this is a comment</c></summary>
-        abstract lineComment: U2<string, LineCommentRule> option with get, set
+        abstract lineComment: string option with get, set
         /// <summary>The block comment character pair, like <c>/* block comment *&amp;#47;</c></summary>
         abstract blockComment: CharacterPair option with get, set
 
@@ -6329,6 +6266,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// </summary>
     [<AllowNullLiteral>]
     type DiagnosticCollection =
+        inherit Iterable<obj * obj>
         /// <summary>
         /// The name of this diagnostic collection, for instance <c>typescript</c>. Every diagnostic
         /// from this collection will be associated with this name. Also, the task framework uses this
@@ -6771,7 +6709,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         ///
         /// Note that the possible values are currently defined as any of the following:
         /// 'bash', 'cmd', 'csh', 'fish', 'gitbash', 'julia', 'ksh', 'node', 'nu', 'pwsh', 'python',
-        /// 'sh', 'wsl', 'xonsh', 'zsh'.
+        /// 'sh', 'wsl', 'zsh'.
         /// </summary>
         abstract shell: string option
 
@@ -6789,7 +6727,6 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// The command line to execute, this is the exact text that will be sent
         /// to the terminal.
         /// </param>
-        /// <exception cref="">When run on a terminal doesn't support this API, such as task terminals.</exception>
         /// <example>
         /// // Execute a command in a terminal immediately after being created
         /// const myTerm = window.createTerminal();
@@ -7396,8 +7333,6 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// machines.
     [<AllowNullLiteral>]
     type SecretStorage =
-        /// Retrieve the keys of all the secrets stored by this extension.
-        abstract keys: unit -> Thenable<ResizeArray<string>>
         /// <summary>
         /// Retrieve a secret that was stored with key. Returns undefined if there
         /// is no password matching that key.
@@ -7413,7 +7348,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="key">The key the secret was stored under.</param>
         abstract delete: key: string -> Thenable<unit>
         /// Fires when a secret is stored or deleted.
-        abstract onDidChange: Event<SecretStorageChangeEvent>
+        abstract onDidChange: Event<SecretStorageChangeEvent> with get, set
 
     /// Represents a color theme kind.
     type ColorThemeKind =
@@ -7648,7 +7583,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <summary>The shell command. Is <c>undefined</c> if created with a full command line.</summary>
         abstract command: U2<string, ShellQuotedString> option with get, set
         /// <summary>The shell args. Is <c>undefined</c> if created with a full command line.</summary>
-        abstract args: ResizeArray<U2<string, ShellQuotedString>> option with get, set
+        abstract args: Array<U2<string, ShellQuotedString>> option with get, set
         /// The shell options used when the command line is executed in a shell.
         /// Defaults to undefined.
         abstract options: ShellExecutionOptions option with get, set
@@ -7674,7 +7609,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         [<EmitConstructor>]
         abstract Create:
             command: U2<string, ShellQuotedString> *
-            args: ResizeArray<U2<string, ShellQuotedString>> *
+            args: Array<U2<string, ShellQuotedString>> *
             ?options: ShellExecutionOptions ->
                 ShellExecution
 
@@ -8099,10 +8034,6 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// - a relative path to exclude (for example <c>build/output</c>)
         /// - a simple glob pattern (for example <c>**​/build</c>, <c>output/**</c>)
         ///
-        /// *Note* that case-sensitivity of the <see cref="excludes" /> patterns for built-in file system providers
-        /// will depend on the underlying file system: on Windows and macOS the matching will be case-insensitive and
-        /// on Linux it will be case-sensitive.
-        ///
         /// It is the file system provider's job to call {@linkcode FileSystemProvider.onDidChangeFileonDidChangeFile}
         /// for every change given these rules. No event should be emitted for files that match any of the provided
         /// excludes.
@@ -8128,50 +8059,50 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// </summary>
         /// <param name="uri">The uri of the file to retrieve metadata about.</param>
         /// <returns>The file metadata about the file.</returns>
-        /// <exception cref="FileSystemErrorStatic.FileNotFound">when `uri` doesn't exist.</exception>
+        /// <exception cref="" />
         abstract stat: uri: Uri -> U2<FileStat, Thenable<FileStat>>
         /// <summary>Retrieve all entries of a <see cref="FileType.Directorydirectory" />.</summary>
         /// <param name="uri">The uri of the folder.</param>
         /// <returns>An array of name/type-tuples or a thenable that resolves to such.</returns>
-        /// <exception cref="FileSystemErrorStatic.FileNotFound">when `uri` doesn't exist.</exception>
+        /// <exception cref="" />
         abstract readDirectory: uri: Uri -> U2<ResizeArray<string * FileType>, Thenable<ResizeArray<string * FileType>>>
         /// <summary>Create a new directory (Note, that new files are created via <c>write</c>-calls).</summary>
         /// <param name="uri">The uri of the new folder.</param>
-        /// <exception cref="FileSystemErrorStatic.FileNotFound" >when the parent of `uri` doesn't exist, e.g. no mkdirp-logic required.</exception>
-        /// <exception cref="FileSystemErrorStatic.FileExists" >when `uri` already exists.</exception>
-        /// <exception cref="FileSystemErrorStatic.NoPermissions" >when permissions aren't sufficient.</exception>
+        /// <exception cref="" />
+        /// <exception cref="" />
+        /// <exception cref="" />
         abstract createDirectory: uri: Uri -> U2<unit, Thenable<unit>>
         /// <summary>Read the entire contents of a file.</summary>
         /// <param name="uri">The uri of the file.</param>
         /// <returns>An array of bytes or a thenable that resolves to such.</returns>
-        /// <exception cref="FileSystemErrorStatic.FileNotFound">when `uri` doesn't exist.</exception>
+        /// <exception cref="" />
         abstract readFile: uri: Uri -> U2<Uint8Array, Thenable<Uint8Array>>
 
         /// <summary>Write data to a file, replacing its entire contents.</summary>
         /// <param name="uri">The uri of the file.</param>
         /// <param name="content">The new content of the file.</param>
         /// <param name="options">Defines if missing files should or must be created.</param>
-        /// <exception cref="FileSystemErrorStatic.FileNotFound">when `uri` doesn't exist and `create` is not set.</exception>
-        /// <exception cref="FileSystemErrorStatic.FileNotFound">when the parent of `uri` doesn't exist and `create` is set, e.g. no mkdirp-logic required.</exception>
-        /// <exception cref="FileSystemErrorStatic.FileExists">when `uri` already exists, `create` is set but `overwrite` is not set.</exception>
-        /// <exception cref="FileSystemErrorStatic.NoPermissions">when permissions aren't sufficient.</exception>
+        /// <exception cref="" />
+        /// <exception cref="" />
+        /// <exception cref="" />
+        /// <exception cref="" />
         abstract writeFile:
             uri: Uri * content: Uint8Array * options: {| create: bool; overwrite: bool |} -> U2<unit, Thenable<unit>>
 
         /// <summary>Delete a file.</summary>
         /// <param name="uri">The resource that is to be deleted.</param>
         /// <param name="options">Defines if deletion of folders is recursive.</param>
-        /// <exception cref="FileSystemErrorStatic.FileNotFound" >when `uri` doesn't exist.</exception>
-        /// <exception cref="FileSystemErrorStatic.NoPermissions" >when permissions aren't sufficient.</exception>
+        /// <exception cref="" />
+        /// <exception cref="" />
         abstract delete: uri: Uri * options: {| recursive: bool |} -> U2<unit, Thenable<unit>>
         /// <summary>Rename a file or folder.</summary>
         /// <param name="oldUri">The existing file.</param>
         /// <param name="newUri">The new location.</param>
         /// <param name="options">Defines if existing files should be overwritten.</param>
-        /// <exception cref="FileSystemErrorStatic.FileNotFound" >when `oldUri` doesn't exist.</exception>
-        /// <exception cref="FileSystemErrorStatic.FileNotFound" >when parent of `newUri` doesn't exist, e.g. no mkdirp-logic required.</exception>
-        /// <exception cref="FileSystemErrorStatic.FileExists" >when `newUri` exists and when the `overwrite` option is not `true`.</exception>
-        /// <exception cref="FileSystemErrorStatic.NoPermissions" >when permissions aren't sufficient.</exception>
+        /// <exception cref="" />
+        /// <exception cref="" />
+        /// <exception cref="" />
+        /// <exception cref="" />
         abstract rename: oldUri: Uri * newUri: Uri * options: {| overwrite: bool |} -> U2<unit, Thenable<unit>>
         /// <summary>
         /// Copy files or folders. Implementing this function is optional but it will speedup
@@ -8180,10 +8111,10 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="source">The existing file.</param>
         /// <param name="destination">The destination location.</param>
         /// <param name="options">Defines if existing files should be overwritten.</param>
-        /// <exception cref="FileSystemErrorStatic.FileNotFound" >when `source` doesn't exist.</exception>
-        /// <exception cref="FileSystemErrorStatic.FileNotFound" >when parent of `destination` doesn't exist, e.g. no mkdirp-logic required.</exception>
-        /// <exception cref="FileSystemErrorStatic.FileExists" >when `destination` exists and when the `overwrite` option is not `true`.</exception>
-        /// <exception cref="FileSystemErrorStatic.NoPermissions" >when permissions aren't sufficient.</exception>
+        /// <exception cref="" />
+        /// <exception cref="" />
+        /// <exception cref="" />
+        /// <exception cref="" />
         abstract copy: source: Uri * destination: Uri * options: {| overwrite: bool |} -> U2<unit, Thenable<unit>>
 
     /// <summary>
@@ -8432,7 +8363,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// </summary>
         abstract retainContextWhenHidden: bool option
 
-    /// A panel that contains a {@linkcode Webview}.
+    /// A panel that contains a webview.
     [<AllowNullLiteral>]
     type WebviewPanel =
         /// <summary>Identifies the type of the webview panel, such as <c>'markdown.preview'</c>.</summary>
@@ -8440,7 +8371,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// Title of the panel shown in UI.
         abstract title: string with get, set
         /// Icon for the panel shown in UI.
-        abstract iconPath: IconPath option with get, set
+        abstract iconPath: U2<Uri, {| light: Uri; dark: Uri |}> option with get, set
         /// {@linkcode Webview} belonging to the panel.
         abstract webview: Webview
         /// Content settings for the webview panel.
@@ -8454,12 +8385,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract visible: bool
         /// Fired when the panel's view state changes.
         abstract onDidChangeViewState: Event<WebviewPanelOnDidChangeViewStateEvent>
+        /// <summary>
         /// Fired when the panel is disposed.
         ///
-        /// This may be because the user closed the panel or because {@linkcode WebviewPanel.disposedispose} was
+        /// This may be because the user closed the panel or because <c>.dispose()</c> was
         /// called on it.
         ///
         /// Trying to use the panel after it has been disposed throws an exception.
+        /// </summary>
         abstract onDidDispose: Event<unit>
         /// <summary>
         /// Show the webview panel in a given column.
@@ -8467,20 +8400,22 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// A webview panel may only show in a single column at a time. If it is already showing, this
         /// method moves it to a new column.
         /// </summary>
-        /// <param name="viewColumn">View column to show the panel in. Shows in the current {@linkcode WebviewPanel.viewColumn } if undefined.</param>
+        /// <param name="viewColumn">View column to show the panel in. Shows in the current <c>viewColumn</c> if undefined.</param>
         /// <param name="preserveFocus">When <c>true</c>, the webview will not take focus.</param>
         abstract reveal: ?viewColumn: ViewColumn * ?preserveFocus: bool -> unit
+        /// <summary>
         /// Dispose of the webview panel.
         ///
         /// This closes the panel if it showing and disposes of the resources owned by the webview.
         /// Webview panels are also disposed when the user closes the webview panel. Both cases
-        /// fire the {@linkcode onDidDispose} event.
+        /// fire the <c>onDispose</c> event.
+        /// </summary>
         abstract dispose: unit -> obj option
 
-    /// Event fired when a {@linkcode WebviewPanelwebview panel's} view state changes.
+    /// Event fired when a webview panel's view state changes.
     [<AllowNullLiteral>]
     type WebviewPanelOnDidChangeViewStateEvent =
-        /// {@linkcode WebviewPanel} whose view state changed.
+        /// Webview panel whose view state changed.
         abstract webviewPanel: WebviewPanel
 
     /// <summary>
@@ -8625,12 +8560,12 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         ///
         /// To save resources, the editor normally deallocates webview documents (the iframe content) that are not visible.
         /// For example, when the user collapse a view or switches to another top level activity in the sidebar, the
-        /// {@linkcode WebviewView} itself is kept alive but the webview's underlying document is deallocated. It is recreated when
+        /// <c>WebviewView</c> itself is kept alive but the webview's underlying document is deallocated. It is recreated when
         /// the view becomes visible again.
         ///
-        /// You can prevent this behavior by setting {@linkcode WebviewOptions.retainContextWhenHidden retainContextWhenHidden} in the {@linkcode WebviewOptions}.
-        /// However this increases resource usage and should be avoided wherever possible. Instead, you can use
-        /// persisted state to save off a webview's state so that it can be quickly recreated as needed.
+        /// You can prevent this behavior by setting <c>retainContextWhenHidden</c> in the <c>WebviewOptions</c>. However this
+        /// increases resource usage and should be avoided wherever possible. Instead, you can use persisted state to
+        /// save off a webview's state so that it can be quickly recreated as needed.
         ///
         /// To save off a persisted state, inside the webview call <c>acquireVsCodeApi().setState()</c> with
         /// any json serializable object. To restore the state again, call <c>getState()</c>. For example:
@@ -8651,7 +8586,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// </summary>
         abstract state: 'T option
 
-    /// Provider for creating {@linkcode WebviewView} elements.
+    /// <summary>Provider for creating <c>WebviewView</c> elements.</summary>
     [<AllowNullLiteral>]
     type WebviewViewProvider =
         /// <summary>
@@ -8671,11 +8606,13 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             webviewView: WebviewView * context: WebviewViewResolveContext * token: CancellationToken ->
                 U2<Thenable<unit>, unit>
 
+    /// <summary>
     /// Provider for text based custom editors.
     ///
     /// Text based custom editors use a {@linkcode TextDocument} as their data model. This considerably simplifies
     /// implementing a custom editor as it allows the editor to handle many common operations such as
-    /// undo and backup. The provider is responsible for synchronizing text changes between the webview and the {@linkcode TextDocument}.
+    /// undo and backup. The provider is responsible for synchronizing text changes between the webview and the <c>TextDocument</c>.
+    /// </summary>
     [<AllowNullLiteral>]
     type CustomTextEditorProvider =
         /// <summary>
@@ -8689,7 +8626,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// The webview panel used to display the editor UI for this resource.
         ///
         /// During resolve, the provider must fill in the initial html for the content webview panel and hook up all
-        /// the event listeners on it that it is interested in. The provider can also hold onto the {@linkcode WebviewPanel } to
+        /// the event listeners on it that it is interested in. The provider can also hold onto the <c>WebviewPanel</c> to
         /// use later for example in a command. See {@linkcode WebviewPanel } for additional details.
         /// </param>
         /// <param name="token">A cancellation token that indicates the result is no longer needed.</param>
@@ -8730,7 +8667,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         ///
         /// This is invoked by the editor when the user undoes this edit. To implement <c>undo</c>, your
         /// extension should restore the document and editor to the state they were in just before this
-        /// edit was added to the editor's internal edit stack by {@linkcode CustomEditorProvider.onDidChangeCustomDocument}.
+        /// edit was added to the editor's internal edit stack by <c>onDidChangeCustomDocument</c>.
         /// </summary>
         abstract undo: unit -> U2<Thenable<unit>, unit>
         /// <summary>
@@ -8738,7 +8675,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         ///
         /// This is invoked by the editor when the user redoes this edit. To implement <c>redo</c>, your
         /// extension should restore the document and editor to the state they were in just after this
-        /// edit was added to the editor's internal edit stack by {@linkcode CustomEditorProvider.onDidChangeCustomDocument}.
+        /// edit was added to the editor's internal edit stack by <c>onDidChangeCustomDocument</c>.
         /// </summary>
         abstract redo: unit -> U2<Thenable<unit>, unit>
         /// Display name describing the edit.
@@ -8766,9 +8703,11 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// A backup for an {@linkcode CustomDocument}.
     [<AllowNullLiteral>]
     type CustomDocumentBackup =
+        /// <summary>
         /// Unique identifier for the backup.
         ///
-        /// This id is passed back to your extension in {@linkcode CustomReadonlyEditorProvider.openCustomDocumentopenCustomDocument} when opening a custom editor from a backup.
+        /// This id is passed back to your extension in <c>openCustomDocument</c> when opening a custom editor from a backup.
+        /// </summary>
         abstract id: string
         /// Delete the current backup.
         ///
@@ -8831,10 +8770,10 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// Create a new document for a given resource.
         ///
         /// <c>openCustomDocument</c> is called when the first time an editor for a given resource is opened. The opened
-        /// document is then passed to <see cref="resolveCustomEditor" /> so that the editor can be shown to the user.
+        /// document is then passed to <c>resolveCustomEditor</c> so that the editor can be shown to the user.
         ///
-        /// Already opened {@linkcode CustomDocumentCustomDocuments} are re-used if the user opened additional editors. When all editors for a
-        /// given resource are closed, the {@linkcode CustomDocumentCustomDocuments} is disposed of. Opening an editor at this point will
+        /// Already opened <c>CustomDocument</c> are re-used if the user opened additional editors. When all editors for a
+        /// given resource are closed, the <c>CustomDocument</c> is disposed of. Opening an editor at this point will
         /// trigger another call to <c>openCustomDocument</c>.
         /// </summary>
         /// <param name="uri">Uri of the document to open.</param>
@@ -8895,18 +8834,18 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// anything from changing some text, to cropping an image, to reordering a list. Your extension is free to
         /// define what an edit is and what data is stored on each edit.
         ///
-        /// Firing {@linkcode CustomEditorProvider.onDidChangeCustomDocumentonDidChangeCustomDocument} causes the
-        /// editors to be marked as being dirty. This is cleared when the user either saves or reverts the file.
+        /// Firing <c>onDidChange</c> causes the editors to be marked as being dirty. This is cleared when the user either
+        /// saves or reverts the file.
         ///
-        /// Editors that support undo/redo must fire a {@linkcode CustomDocumentEditEvent} whenever an edit happens. This allows
+        /// Editors that support undo/redo must fire a <c>CustomDocumentEditEvent</c> whenever an edit happens. This allows
         /// users to undo and redo the edit using the editor's standard keyboard shortcuts. The editor will also mark
         /// the editor as no longer being dirty if the user undoes all edits to the last saved state.
         ///
-        /// Editors that support editing but cannot use the editor's standard undo/redo mechanism must fire a {@linkcode CustomDocumentContentChangeEvent}.
+        /// Editors that support editing but cannot use the editor's standard undo/redo mechanism must fire a <c>CustomDocumentContentChangeEvent</c>.
         /// The only way for a user to clear the dirty state of an editor that does not support undo/redo is to either
         /// <c>save</c> or <c>revert</c> the file.
         ///
-        /// An editor should only ever fire {@linkcode CustomDocumentEditEvent} events, or only ever fire {@linkcode CustomDocumentContentChangeEvent} events.
+        /// An editor should only ever fire <c>CustomDocumentEditEvent</c> events, or only ever fire <c>CustomDocumentContentChangeEvent</c> events.
         /// </summary>
         abstract onDidChangeCustomDocument:
             U2<Event<CustomDocumentEditEvent<'T>>, Event<CustomDocumentContentChangeEvent<'T>>>
@@ -8917,27 +8856,27 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// This method is invoked by the editor when the user saves a custom editor. This can happen when the user
         /// triggers save while the custom editor is active, by commands such as <c>save all</c>, or by auto save if enabled.
         ///
-        /// The implementer must persist the custom editor. This usually means writing the
-        /// file data for the custom document to disk. After {@linkcode saveCustomDocument} completes, any associated
-        /// editor instances will no longer be marked as dirty.
+        /// To implement <c>save</c>, the implementer must persist the custom editor. This usually means writing the
+        /// file data for the custom document to disk. After <c>save</c> completes, any associated editor instances will
+        /// no longer be marked as dirty.
         /// </summary>
         /// <param name="document">Document to save.</param>
         /// <param name="cancellation">Token that signals the save is no longer required (for example, if another save was triggered).</param>
-        /// <returns>A {@linkcode Thenable } that saving has completed.</returns>
+        /// <returns>Thenable signaling that saving has completed.</returns>
         abstract saveCustomDocument: document: 'T * cancellation: CancellationToken -> Thenable<unit>
 
         /// <summary>
         /// Save a custom document to a different location.
         ///
         /// This method is invoked by the editor when the user triggers 'save as' on a custom editor. The implementer must
-        /// persist the custom editor to {@linkcode destination}.
+        /// persist the custom editor to <c>destination</c>.
         ///
         /// When the user accepts save as, the current editor is be replaced by an non-dirty editor for the newly saved file.
         /// </summary>
         /// <param name="document">Document to save.</param>
         /// <param name="destination">Location to save to.</param>
         /// <param name="cancellation">Token that signals the save is no longer required.</param>
-        /// <returns>A {@linkcode Thenable } signaling that saving has completed.</returns>
+        /// <returns>Thenable signaling that saving has completed.</returns>
         abstract saveCustomDocumentAs:
             document: 'T * destination: Uri * cancellation: CancellationToken -> Thenable<unit>
 
@@ -8947,28 +8886,28 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// This method is invoked by the editor when the user triggers <c>File: Revert File</c> in a custom editor. (Note that
         /// this is only used using the editor's <c>File: Revert File</c> command and not on a <c>git revert</c> of the file).
         ///
-        /// The implementer must make sure all editor instances (webviews) for {@linkcode document}
+        /// To implement <c>revert</c>, the implementer must make sure all editor instances (webviews) for <c>document</c>
         /// are displaying the document in the same state is saved in. This usually means reloading the file from the
         /// workspace.
         /// </summary>
         /// <param name="document">Document to revert.</param>
         /// <param name="cancellation">Token that signals the revert is no longer required.</param>
-        /// <returns>A {@linkcode Thenable } signaling that the revert has completed.</returns>
+        /// <returns>Thenable signaling that the change has completed.</returns>
         abstract revertCustomDocument: document: 'T * cancellation: CancellationToken -> Thenable<unit>
 
         /// <summary>
         /// Back up a dirty custom document.
         ///
-        /// Backups are used for hot exit and to prevent data loss. Your {@linkcode backupCustomDocument} method should persist the resource in
+        /// Backups are used for hot exit and to prevent data loss. Your <c>backup</c> method should persist the resource in
         /// its current state, i.e. with the edits applied. Most commonly this means saving the resource to disk in
         /// the <c>ExtensionContext.storagePath</c>. When the editor reloads and your custom editor is opened for a resource,
         /// your extension should first check to see if any backups exist for the resource. If there is a backup, your
         /// extension should load the file contents from there instead of from the resource in the workspace.
         ///
-        /// {@linkcode backupCustomDocument} is triggered approximately one second after the user stops editing the document. If the user
-        /// rapidly edits the document, {@linkcode backupCustomDocument} will not be invoked until the editing stops.
+        /// <c>backup</c> is triggered approximately one second after the user stops editing the document. If the user
+        /// rapidly edits the document, <c>backup</c> will not be invoked until the editing stops.
         ///
-        /// {@linkcode backupCustomDocument} is not invoked when <c>auto save</c> is enabled (since auto save already persists the resource).
+        /// <c>backup</c> is not invoked when <c>auto save</c> is enabled (since auto save already persists the resource).
         /// </summary>
         /// <param name="document">Document to backup.</param>
         /// <param name="context">Information that can be used to backup the document.</param>
@@ -8978,7 +8917,6 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// in an operation that takes time to complete, your extension may decide to finish the ongoing backup rather
         /// than cancelling it to ensure that the editor has some valid backup.
         /// </param>
-        /// <returns>A {@linkcode Thenable } signaling that the backup has completed.</returns>
         abstract backupCustomDocument:
             document: 'T * context: CustomDocumentBackupContext * cancellation: CancellationToken ->
                 Thenable<CustomDocumentBackup>
@@ -9048,15 +8986,6 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <c>true</c> if within the first day of installation otherwise <c>false</c>.
             /// </summary>
             abstract isNewAppInstall: bool
-            /// <summary>
-            /// Indicates whether the application is running in portable mode.
-            ///
-            /// Portable mode is enabled when the application is run from a folder that contains
-            /// a <c>data</c> directory, allowing for self-contained installations.
-            ///
-            /// Learn more about <see href="https://code.visualstudio.com/docs/editor/portable">Portable Mode</see>.
-            /// </summary>
-            abstract isAppPortable: bool
             /// Indicates whether the users has telemetry enabled.
             /// Can be observed to determine if the extension should send telemetry.
             abstract isTelemetryEnabled: bool
@@ -9435,7 +9364,6 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="options">Rendering options for the decoration type.</param>
             /// <returns>A new decoration type instance.</returns>
             abstract createTextEditorDecorationType: options: DecorationRenderOptions -> TextEditorDecorationType
-
             /// <summary>
             /// Show an information message to users. Optionally provide an array of items which will be presented as
             /// clickable buttons.
@@ -9546,7 +9474,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="items">An array of strings, or a promise that resolves to an array of strings.</param>
             /// <param name="options">Configures the behavior of the selection list.</param>
             /// <param name="token">A token that can be used to signal cancellation.</param>
-            /// <returns>A thenable that resolves to the selected items or <c>undefined</c>.</returns>
+            /// <returns>A promise that resolves to the selected items or <c>undefined</c>.</returns>
             abstract showQuickPick:
                 items: U2<ResizeArray<string>, Thenable<ResizeArray<string>>> * options: obj * ?token: CancellationToken ->
                     Thenable<ResizeArray<string> option>
@@ -9555,7 +9483,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="items">An array of strings, or a promise that resolves to an array of strings.</param>
             /// <param name="options">Configures the behavior of the selection list.</param>
             /// <param name="token">A token that can be used to signal cancellation.</param>
-            /// <returns>A thenable that resolves to the selected string or <c>undefined</c>.</returns>
+            /// <returns>A promise that resolves to the selection or <c>undefined</c>.</returns>
             abstract showQuickPick:
                 items: U2<ResizeArray<string>, Thenable<ResizeArray<string>>> *
                 ?options: QuickPickOptions *
@@ -9566,7 +9494,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="items">An array of items, or a promise that resolves to an array of items.</param>
             /// <param name="options">Configures the behavior of the selection list.</param>
             /// <param name="token">A token that can be used to signal cancellation.</param>
-            /// <returns>A thenable that resolves to the selected items or <c>undefined</c>.</returns>
+            /// <returns>A promise that resolves to the selected items or <c>undefined</c>.</returns>
             abstract showQuickPick:
                 items: U2<ResizeArray<'T>, Thenable<ResizeArray<'T>>> * options: obj * ?token: CancellationToken ->
                     Thenable<ResizeArray<'T> option>
@@ -9576,7 +9504,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="items">An array of items, or a promise that resolves to an array of items.</param>
             /// <param name="options">Configures the behavior of the selection list.</param>
             /// <param name="token">A token that can be used to signal cancellation.</param>
-            /// <returns>A thenable that resolves to the selected item or <c>undefined</c>.</returns>
+            /// <returns>A promise that resolves to the selected item or <c>undefined</c>.</returns>
             abstract showQuickPick:
                 items: U2<ResizeArray<'T>, Thenable<ResizeArray<'T>>> *
                 ?options: QuickPickOptions *
@@ -9608,29 +9536,30 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <summary>
             /// Opens an input box to ask the user for input.
             ///
-            /// The returned value will be <c>undefined</c> if the input box was canceled (e.g., pressing ESC). Otherwise the
+            /// The returned value will be <c>undefined</c> if the input box was canceled (e.g. pressing ESC). Otherwise the
             /// returned value will be the string typed by the user or an empty string if the user did not type
             /// anything but dismissed the input box with OK.
             /// </summary>
             /// <param name="options">Configures the behavior of the input box.</param>
             /// <param name="token">A token that can be used to signal cancellation.</param>
-            /// <returns>A thenable that resolves to a string the user provided or to <c>undefined</c> in case of dismissal.</returns>
+            /// <returns>A promise that resolves to a string the user provided or to <c>undefined</c> in case of dismissal.</returns>
             abstract showInputBox: ?options: InputBoxOptions * ?token: CancellationToken -> Thenable<string option>
             /// <summary>
-            /// Creates a <see cref="QuickPick" /> to let the user pick an item from a list of items of type <c>T</c>.
+            /// Creates a <see cref="QuickPick" /> to let the user pick an item from a list
+            /// of items of type T.
             ///
-            /// Note that in many cases the more convenient <see cref="window.showQuickPick" /> is easier to use.
-            /// <see cref="window.createQuickPick" /> should be used when <see cref="window.showQuickPick" /> does not offer
-            /// the required flexibility.
+            /// Note that in many cases the more convenient <see cref="window.showQuickPick" />
+            /// is easier to use. <see cref="window.createQuickPick" /> should be used
+            /// when <see cref="window.showQuickPick" /> does not offer the required flexibility.
             /// </summary>
             /// <returns>A new <see cref="QuickPick" />.</returns>
             abstract createQuickPick: unit -> QuickPick<'T> when 'T :> QuickPickItem
             /// <summary>
             /// Creates a <see cref="InputBox" /> to let the user enter some text input.
             ///
-            /// Note that in many cases the more convenient <see cref="window.showInputBox" /> is easier to use.
-            /// <see cref="window.createInputBox" /> should be used when <see cref="window.showInputBox" /> does not offer
-            /// the required flexibility.
+            /// Note that in many cases the more convenient <see cref="window.showInputBox" />
+            /// is easier to use. <see cref="window.createInputBox" /> should be used
+            /// when <see cref="window.showInputBox" /> does not offer the required flexibility.
             /// </summary>
             /// <returns>A new <see cref="InputBox" />.</returns>
             abstract createInputBox: unit -> InputBox
@@ -10026,6 +9955,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// </summary>
     [<AllowNullLiteral>]
     type DataTransfer =
+        inherit Iterable<obj * obj>
         /// <summary>Retrieves the data transfer item for a given mime type.</summary>
         /// <param name="mimeType">
         /// The mime type to get the data transfer item for, such as <c>text/plain</c> or <c>image/png</c>.
@@ -10197,11 +10127,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="element">The element for which <see cref="TreeItem" /> representation is asked for.</param>
         /// <returns>TreeItem representation of the element.</returns>
         abstract getTreeItem: element: 'T -> U2<TreeItem, Thenable<TreeItem>>
-        /// <summary>
-        /// Get the children of <c>element</c> or root if no element is passed.
-        ///
-        /// *Note:* The result is not mutated by the API consumer; readonly arrays may be cast to <c>T[]</c>.
-        /// </summary>
+        /// <summary>Get the children of <c>element</c> or root if no element is passed.</summary>
         /// <param name="element">The element from which the provider gets children. Can be <c>undefined</c>.</param>
         /// <returns>Children of <c>element</c> or root if no element is passed.</returns>
         abstract getChildren: ?element: 'T -> ProviderResult<ResizeArray<'T>>
@@ -10259,13 +10185,10 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// </summary>
         abstract description: U2<string, bool> option with get, set
         /// <summary>
-        /// A <see cref="Uri" /> representing the resource associated with this item.
+        /// The <see cref="Uri" /> of the resource representing this item.
         ///
-        /// When set, this property is used to automatically derive several item properties if they are not explicitly provided:
-        /// - **Label**: Derived from the resource's file name when <see cref="TreeItem.labellabel" /> is not provided.
-        /// - **Description**: Derived from the resource's path when <see cref="TreeItem.descriptiondescription" /> is set to <c>true</c>.
-        /// - **Icon**: Derived from the current file icon theme when <see cref="TreeItem.iconPathiconPath" /> is set to
-        ///   <see cref="ThemeIcon.File" /> or <see cref="ThemeIcon.Folder" />.
+        /// Will be used to derive the <see cref="TreeItem.labellabel" />, when it is not provided.
+        /// Will be used to derive the icon from current file icon theme, when <see cref="TreeItem.iconPathiconPath" /> has <see cref="ThemeIcon" /> value.
         /// </summary>
         abstract resourceUri: Uri option with get, set
         /// The tooltip text when you hover over this item.
@@ -10409,19 +10332,6 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// This will only take effect when <c>terminal.integrated.enablePersistentSessions</c> is enabled.
         /// </summary>
         abstract isTransient: bool option with get, set
-        /// <summary>
-        /// The nonce to use to verify shell integration sequences are coming from a trusted source.
-        /// An example impact of UX of this is if the command line is reported with a nonce, it will
-        /// not need to verify with the user that the command line is correct before rerunning it
-        /// via the <see href="https://code.visualstudio.com/docs/terminal/shell-integration#_command-decorations-and-the-overview-ruler">shell integration command decoration</see>.
-        ///
-        /// This should be used if the terminal includes <see href="https://code.visualstudio.com/docs/terminal/shell-integration#_supported-escape-sequences">custom shell integration support</see>.
-        /// It should be set to a random GUID which will then set the <c>VSCODE_NONCE</c> environment
-        /// variable. Inside the shell, this should then be removed from the environment so as to
-        /// protect it from general access. Once that is done it can be passed through in the
-        /// relevant sequences to make them trusted.
-        /// </summary>
-        abstract shellIntegrationNonce: string option with get, set
 
     /// Value-object describing what options a virtual process terminal should use.
     [<AllowNullLiteral>]
@@ -10448,17 +10358,6 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// This will only take effect when <c>terminal.integrated.enablePersistentSessions</c> is enabled.
         /// </summary>
         abstract isTransient: bool option with get, set
-        /// <summary>
-        /// The nonce to use to verify shell integration sequences are coming from a trusted source.
-        /// An example impact of UX of this is if the command line is reported with a nonce, it will
-        /// not need to verify with the user that the command line is correct before rerunning it
-        /// via the <see href="https://code.visualstudio.com/docs/terminal/shell-integration#_command-decorations-and-the-overview-ruler">shell integration command decoration</see>.
-        ///
-        /// This should be used if the terminal includes <see href="https://code.visualstudio.com/docs/terminal/shell-integration#_supported-escape-sequences">custom shell integration support</see>.
-        /// It should be set to a random GUID. Inside the <see cref="Pseudoterminal" /> implementation, this value
-        /// can be passed through in the relevant sequences to make them trusted.
-        /// </summary>
-        abstract shellIntegrationNonce: string option with get, set
 
     /// Defines the interface of a terminal pty, enabling extensions to control a terminal.
     [<AllowNullLiteral>]
@@ -10679,6 +10578,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// A collection of mutations that an extension can apply to a process environment.
     [<AllowNullLiteral>]
     type EnvironmentVariableCollection =
+        inherit Iterable<obj * obj>
         /// Whether the collection should be cached for the workspace and applied to the terminal
         /// across window reloads. When true the collection will be active immediately such when the
         /// window reloads. Additionally, this API will return the cached version if it exists. The
@@ -10806,99 +10706,89 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract cancellable: bool option with get, set
 
     /// <summary>
-    /// The base interface for all quick input types.
+    /// A light-weight user input UI that is initially not visible. After
+    /// configuring it through its properties the extension can make it
+    /// visible by calling <see cref="QuickInput.show" />.
     ///
-    /// Quick input provides a unified way for extensions to interact with users through simple UI elements.
-    /// A quick input UI is initially not visible. After configuring it through its properties the extension
-    /// can make it visible by calling <see cref="QuickInput.showshow" />.
+    /// There are several reasons why this UI might have to be hidden and
+    /// the extension will be notified through <see cref="QuickInput.onDidHide" />.
+    /// (Examples include: an explicit call to <see cref="QuickInput.hide" />,
+    /// the user pressing Esc, some other input UI opening, etc.)
     ///
-    /// There are several reasons why this UI might have to be hidden and the extension will be notified
-    /// through <see cref="QuickInput.onDidHideonDidHide" />. Examples include: an explicit call to
-    /// <see cref="QuickInput.hidehide" />, the user pressing Esc, some other input UI opening, etc.
+    /// A user pressing Enter or some other gesture implying acceptance
+    /// of the current state does not automatically hide this UI component.
+    /// It is up to the extension to decide whether to accept the user's input
+    /// and if the UI should indeed be hidden through a call to <see cref="QuickInput.hide" />.
     ///
-    /// A user pressing Enter or some other gesture implying acceptance of the current state does not
-    /// automatically hide this UI component. It is up to the extension to decide whether to accept the
-    /// user's input and if the UI should indeed be hidden through a call to <see cref="QuickInput.hidehide" />.
-    ///
-    /// When the extension no longer needs this input UI, it should <see cref="QuickInput.disposedispose" /> it
-    /// to allow for freeing up any resources associated with it.
+    /// When the extension no longer needs this input UI, it should
+    /// <see cref="QuickInput.dispose" /> it to allow for freeing up
+    /// any resources associated with it.
     ///
     /// See <see cref="QuickPick" /> and <see cref="InputBox" /> for concrete UIs.
     /// </summary>
     [<AllowNullLiteral>]
     type QuickInput =
-        /// An optional title for the input UI.
+        /// An optional title.
         abstract title: string option with get, set
-        /// An optional current step count for multi-step input flows.
+        /// An optional current step count.
         abstract step: float option with get, set
-        /// An optional total step count for multi-step input flows.
+        /// An optional total step count.
         abstract totalSteps: float option with get, set
-        /// <summary>
-        /// Determines if the UI should allow for user input. Defaults to <c>true</c>.
+        /// If the UI should allow for user input. Defaults to true.
         ///
-        /// Change this to <c>false</c>, for example, while validating user input or loading data for the next
-        /// step in user input.
-        /// </summary>
+        /// Change this to false, e.g., while validating user input or
+        /// loading data for the next step in user input.
         abstract enabled: bool with get, set
-        /// <summary>
-        /// Determines if the UI should show a progress indicator. Defaults to <c>false</c>.
+        /// If the UI should show a progress indicator. Defaults to false.
         ///
-        /// Change this to <c>true</c>, for example, while loading more data or validating user input.
-        /// </summary>
+        /// Change this to true, e.g., while loading more data or validating
+        /// user input.
         abstract busy: bool with get, set
-        /// <summary>
-        /// Determines if the UI should stay open even when losing UI focus. Defaults to <c>false</c>.
-        /// This setting is ignored on iPad and is always <c>false</c>.
-        /// </summary>
+        /// If the UI should stay open even when loosing UI focus. Defaults to false.
+        /// This setting is ignored on iPad and is always false.
         abstract ignoreFocusOut: bool with get, set
         /// <summary>
-        /// Makes the input UI visible in its current configuration.
-        ///
-        /// Any other input UI will first fire an <see cref="QuickInput.onDidHideonDidHide" /> event.
+        /// Makes the input UI visible in its current configuration. Any other input
+        /// UI will first fire an <see cref="QuickInput.onDidHide" /> event.
         /// </summary>
         abstract show: unit -> unit
         /// <summary>
-        /// Hides this input UI.
-        ///
-        /// This will also fire an <see cref="QuickInput.onDidHideonDidHide" /> event.
+        /// Hides this input UI. This will also fire an <see cref="QuickInput.onDidHide" />
+        /// event.
         /// </summary>
         abstract hide: unit -> unit
         /// <summary>
         /// An event signaling when this input UI is hidden.
         ///
-        /// There are several reasons why this UI might have to be hidden and the extension will be notified
-        /// through <see cref="QuickInput.onDidHideonDidHide" />. Examples include: an explicit call to
-        /// <see cref="QuickInput.hidehide" />, the user pressing Esc, some other input UI opening, etc.
+        /// There are several reasons why this UI might have to be hidden and
+        /// the extension will be notified through <see cref="QuickInput.onDidHide" />.
+        /// (Examples include: an explicit call to <see cref="QuickInput.hide" />,
+        /// the user pressing Esc, some other input UI opening, etc.)
         /// </summary>
-        abstract onDidHide: Event<unit>
-        /// Dispose of this input UI and any associated resources.
-        ///
-        /// If it is still visible, it is first hidden. After this call the input UI is no longer functional
-        /// and no additional methods or properties on it should be accessed. Instead a new input UI should
-        /// be created.
+        abstract onDidHide: Event<unit> with get, set
+        /// Dispose of this input UI and any associated resources. If it is still
+        /// visible, it is first hidden. After this call the input UI is no longer
+        /// functional and no additional methods or properties on it should be
+        /// accessed. Instead a new input UI should be created.
         abstract dispose: unit -> unit
 
     /// <summary>
-    /// A concrete <see cref="QuickInput" /> to let the user pick an item from a list of items of type <c>T</c>.
+    /// A concrete <see cref="QuickInput" /> to let the user pick an item from a
+    /// list of items of type T. The items can be filtered through a filter text field and
+    /// there is an option <see cref="QuickPick.canSelectManycanSelectMany" /> to allow for
+    /// selecting multiple items.
     ///
-    /// The items can be filtered through a filter text field and there is an option
-    /// <see cref="QuickPick.canSelectManycanSelectMany" /> to allow for selecting multiple items.
-    ///
-    /// Note that in many cases the more convenient <see cref="window.showQuickPick" /> is easier to use.
-    /// <see cref="window.createQuickPick" /> should be used when <see cref="window.showQuickPick" /> does not offer
-    /// the required flexibility.
+    /// Note that in many cases the more convenient <see cref="window.showQuickPick" />
+    /// is easier to use. <see cref="window.createQuickPick" /> should be used
+    /// when <see cref="window.showQuickPick" /> does not offer the required flexibility.
     /// </summary>
     [<AllowNullLiteral>]
     type QuickPick<'T when 'T :> QuickPickItem> =
         inherit QuickInput
-        /// The current value of the filter text.
+        /// Current value of the filter text.
         abstract value: string with get, set
-        /// Optional placeholder text displayed in the filter text box when no value has been entered.
+        /// Optional placeholder shown in the filter textbox when no filter has been entered.
         abstract placeholder: string option with get, set
-        /// Optional text that provides instructions or context to the user.
-        ///
-        /// The prompt is displayed below the input box and above the list of items.
-        abstract prompt: string option with get, set
         /// An event signaling when the value of the filter text has changed.
         abstract onDidChangeValue: Event<string>
         /// An event signaling when the user indicated acceptance of the selected item(s).
@@ -10906,27 +10796,24 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// Buttons for actions in the UI.
         abstract buttons: ResizeArray<QuickInputButton> with get, set
         /// <summary>
-        /// An event signaling when a button was triggered.
-        ///
-        /// This event fires for buttons stored in the <see cref="QuickPick.buttonsbuttons" /> array. This event does
-        /// not fire for buttons on a <see cref="QuickPickItem" />.
+        /// An event signaling when a top level button (buttons stored in <see cref="buttons" />) was triggered.
+        /// This event does not fire for buttons on a <see cref="QuickPickItem" />.
         /// </summary>
         abstract onDidTriggerButton: Event<QuickInputButton>
         /// <summary>
         /// An event signaling when a button in a particular <see cref="QuickPickItem" /> was triggered.
-        ///
-        /// This event does not fire for buttons in the title bar which are part of <see cref="QuickPick.buttonsbuttons" />.
+        /// This event does not fire for buttons in the title bar.
         /// </summary>
         abstract onDidTriggerItemButton: Event<QuickPickItemButtonEvent<'T>>
         /// Items to pick from. This can be read and updated by the extension.
         abstract items: ResizeArray<'T> with get, set
-        /// <summary>Determines if multiple items can be selected at the same time. Defaults to <c>false</c>.</summary>
+        /// If multiple items can be selected at the same time. Defaults to false.
         abstract canSelectMany: bool with get, set
-        /// <summary>Determines if the filter text should also be matched against the <see cref="QuickPickItem.descriptiondescription" /> of the items. Defaults to <c>false</c>.</summary>
+        /// If the filter text should also be matched against the description of the items. Defaults to false.
         abstract matchOnDescription: bool with get, set
-        /// <summary>Determines if the filter text should also be matched against the <see cref="QuickPickItem.detaildetail" /> of the items. Defaults to <c>false</c>.</summary>
+        /// If the filter text should also be matched against the detail of the items. Defaults to false.
         abstract matchOnDetail: bool with get, set
-        /// <summary>Determines if the scroll position is maintained when the quick pick items are updated. Defaults to <c>false</c>.</summary>
+        /// An optional flag to maintain the scroll position of the quick pick when the quick pick items are updated. Defaults to false.
         abstract keepScrollPosition: bool option with get, set
         /// Active items. This can be read and updated by the extension.
         abstract activeItems: ResizeArray<'T> with get, set
@@ -10940,29 +10827,28 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// <summary>
     /// A concrete <see cref="QuickInput" /> to let the user input a text value.
     ///
-    /// Note that in many cases the more convenient <see cref="window.showInputBox" /> is easier to use.
-    /// <see cref="window.createInputBox" /> should be used when <see cref="window.showInputBox" /> does not offer
-    /// the required flexibility.
+    /// Note that in many cases the more convenient <see cref="window.showInputBox" />
+    /// is easier to use. <see cref="window.createInputBox" /> should be used
+    /// when <see cref="window.showInputBox" /> does not offer the required flexibility.
     /// </summary>
     [<AllowNullLiteral>]
     type InputBox =
         inherit QuickInput
-        /// The current input value.
+        /// Current input value.
         abstract value: string with get, set
         /// <summary>
-        /// Selection range in the input value.
+        /// Selection range in the input value. Defined as tuple of two number where the
+        /// first is the inclusive start index and the second the exclusive end index. When <c>undefined</c> the whole
+        /// pre-filled value will be selected, when empty (start equals end) only the cursor will be set,
+        /// otherwise the defined range will be selected.
         ///
-        /// Defined as tuple of two numbers where the first is the inclusive start index and the second the
-        /// exclusive end index. When <c>undefined</c> the whole pre-filled value will be selected, when empty
-        /// (start equals end) only the cursor will be set, otherwise the defined range will be selected.
-        ///
-        /// This property does not get updated when the user types or makes a selection, but it can be updated
-        /// by the extension.
+        /// This property does not get updated when the user types or makes a selection,
+        /// but it can be updated by the extension.
         /// </summary>
         abstract valueSelection: float * float option with get, set
-        /// Optional placeholder text shown when no value has been input.
+        /// Optional placeholder shown when no value has been input.
         abstract placeholder: string option with get, set
-        /// <summary>Determines if the input value should be hidden. Defaults to <c>false</c>.</summary>
+        /// If the input value should be hidden. Defaults to false.
         abstract password: bool with get, set
         /// An event signaling when the value has changed.
         abstract onDidChangeValue: Event<string>
@@ -10976,38 +10862,18 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract prompt: string option with get, set
         /// <summary>
         /// An optional validation message indicating a problem with the current input value.
-        ///
-        /// By setting a string, the InputBox will use a default <see cref="InputBoxValidationSeverity" /> of Error.
-        /// Returning <c>undefined</c> clears the validation message.
+        /// By returning a string, the InputBox will use a default <see cref="InputBoxValidationSeverity" /> of Error.
+        /// Returning undefined clears the validation message.
         /// </summary>
         abstract validationMessage: U2<string, InputBoxValidationMessage> option with get, set
 
-    /// <summary>Specifies the location where a <see cref="QuickInputButton" /> should be rendered.</summary>
-    type QuickInputButtonLocation =
-        /// The button is rendered in the title bar.
-        | Title = 1
-        /// The button is rendered inline to the right of the input box.
-        | Inline = 2
-        /// The button is rendered at the far end inside the input box.
-        | Input = 3
-
-    /// <summary>A button for an action in a <see cref="QuickPick" /> or <see cref="InputBox" />.</summary>
+    /// <summary>Button for an action in a <see cref="QuickPick" /> or <see cref="InputBox" />.</summary>
     [<AllowNullLiteral>]
     type QuickInputButton =
-        /// The icon for the button.
+        /// Icon for the button.
         abstract iconPath: IconPath
-        /// An optional tooltip displayed when hovering over the button.
+        /// An optional tooltip.
         abstract tooltip: string option
-        /// <summary>
-        /// The location where the button should be rendered.
-        ///
-        /// Defaults to <see cref="QuickInputButtonLocation.Title" />.
-        ///
-        /// **Note:** This property is ignored if the button was added to a <see cref="QuickPickItem" />.
-        /// </summary>
-        abstract location: QuickInputButtonLocation option with get, set
-        /// When present, indicates that the button is a toggle button that can be checked or unchecked.
-        abstract toggle: {| ``checked``: bool |} option
 
     /// <summary>Predefined buttons for <see cref="QuickPick" /> and <see cref="InputBox" />.</summary>
     [<AllowNullLiteral>]
@@ -11017,17 +10883,20 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     [<AllowNullLiteral>]
     type QuickInputButtonsStatic =
         /// <summary>
-        /// A predefined back button for <see cref="QuickPick" /> and <see cref="InputBox" />.
+        /// A back button for <see cref="QuickPick" /> and <see cref="InputBox" />.
         ///
-        /// This button should be used for consistency when a navigation back button is needed. It comes
-        /// with a predefined icon, tooltip, and location.
+        /// When a navigation 'back' button is needed this one should be used for consistency.
+        /// It comes with a predefined icon, tooltip and location.
         /// </summary>
         abstract Back: QuickInputButton
 
-    /// <summary>An event describing a button that was pressed on a <see cref="QuickPickItem" />.</summary>
+    /// <summary>
+    /// An event signaling when a button in a particular <see cref="QuickPickItem" /> was triggered.
+    /// This event does not fire for buttons in the title bar.
+    /// </summary>
     [<AllowNullLiteral>]
     type QuickPickItemButtonEvent<'T when 'T :> QuickPickItem> =
-        /// The button that was pressed.
+        /// The button that was clicked.
         abstract button: QuickInputButton
         /// The item that the button belongs to.
         abstract item: 'T
@@ -11277,190 +11146,6 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// The ordinal number of this workspace folder.
         abstract index: float
 
-    /// An entry in a timeline, such as a commit or a saved version of a file.
-    [<AllowNullLiteral>]
-    type TimelineItem =
-        /// When the item occurred, in milliseconds since 1 January 1970 00:00:00 UTC.
-        abstract timestamp: float with get, set
-        /// <summary>A human-readable string describing the timeline item. When <c>falsy</c>, it is derived from <see cref="TimelineItem.resourceUriresourceUri" />.</summary>
-        abstract label: string option with get, set
-        /// Optional id for the timeline item. It must be unique across all the timeline items provided by its provider.
-        ///
-        /// If not provided, the item is identified by its timestamp. Set an id when two items can have the same timestamp.
-        abstract id: string option with get, set
-        /// <summary>
-        /// The icon path or <see cref="ThemeIcon" /> for the timeline item.
-        ///
-        /// When <see cref="TimelineItem.labellabel" /> is <c>falsy</c> and <see cref="TimelineItem.resourceUriresourceUri" /> is set,
-        /// the icon is derived from the current file icon theme when <c>iconPath</c> is <c>falsy</c> or set to
-        /// <see cref="ThemeIcon.File" /> or <see cref="ThemeIcon.Folder" />.
-        /// </summary>
-        abstract iconPath: IconPath option with get, set
-        /// A human-readable string describing less prominent details of the timeline item.
-        abstract description: string option with get, set
-        /// The tooltip text when you hover over the timeline item.
-        abstract tooltip: U2<string, MarkdownString> option with get, set
-        /// <summary>
-        /// The <see cref="Command" /> that should be executed when the timeline item is opened.
-        ///
-        /// For an item that changes multiple resources, such as a commit in a folder or workspace timeline,
-        /// use the <c>vscode.changes</c> command to show all of its changes.
-        /// </summary>
-        abstract command: Command option with get, set
-        /// <summary>
-        /// The <see cref="Uri" /> of the resource's content as of this item, for example a <c>git:</c> uri for a commit
-        /// or the uri of a saved version of a file.
-        ///
-        /// When set, two selected items can be compared, including items from different providers.
-        /// Leave it <c>undefined</c> when the item does not represent a single version of a resource, for example
-        /// a commit in a folder or workspace timeline.
-        ///
-        /// When <see cref="TimelineItem.labellabel" /> is <c>falsy</c>, the item represents the resource itself, and all of
-        /// the following are derived from this property:
-        /// - **Label**: Derived from the resource's file name.
-        /// - **Icon**: Derived from the current file icon theme when <see cref="TimelineItem.iconPathiconPath" /> is <c>falsy</c>
-        ///   or set to <see cref="ThemeIcon.File" /> or <see cref="ThemeIcon.Folder" />.
-        /// - **Decorations**: The resource's <see cref="FileDecorationfile">decorations</see> are shown.
-        ///
-        /// When <c>label</c> is set, the label, icon, and decorations are not derived from this property.
-        /// </summary>
-        abstract resourceUri: Uri option with get, set
-        /// <summary>
-        /// Context value of the timeline item. This can be used to contribute specific actions to the item.
-        /// For example, a timeline item is given a context value as <c>commit</c>. When contributing actions to <c>timeline/item/context</c>
-        /// using <c>menus</c> extension point, you can specify context value for key <c>timelineItem</c> in <c>when</c> expression like <c>timelineItem == commit</c>.
-        /// <code>
-        /// "contributes": {
-        /// 	"menus": {
-        /// 		"timeline/item/context": [
-        /// 			{
-        /// 				"command": "extension.copyCommitId",
-        /// 				"when": "timelineItem == commit &amp;&amp; !listMultiSelection"
-        /// 			}
-        /// 		]
-        /// 	}
-        /// }
-        /// </code>
-        /// This will show the <c>extension.copyCommitId</c> action only for items where <c>contextValue</c> is <c>commit</c>,
-        /// and only when a single item is selected.
-        ///
-        /// Commands contributed to <c>timeline/item/context</c> are run with the following arguments:
-        /// 1. The <see cref="TimelineItem" /> the command was run on.
-        /// 2. The <see cref="Uri" /> of the file or folder whose timeline is shown, or <c>undefined</c> for the workspace timeline.
-        /// 3. The id that the provider of the item was registered with, see <see cref="workspace.registerTimelineProvider" />.
-        /// 4. If the item is part of a multi-selection, all selected items from the same provider, including the
-        ///    first argument. Otherwise <c>undefined</c>.
-        ///
-        /// Commands contributed by other extensions receive read-only copies of the items, with all properties
-        /// except <see cref="TimelineItem.commandcommand" />. The extension that provided the items receives the
-        /// original objects.
-        /// </summary>
-        abstract contextValue: string option with get, set
-        /// Accessibility information used when screen reader interacts with this timeline item.
-        abstract accessibilityInformation: AccessibilityInformation option with get, set
-
-    /// An entry in a timeline, such as a commit or a saved version of a file.
-    [<AllowNullLiteral>]
-    type TimelineItemStatic =
-        /// <param name="label">A human-readable string describing the timeline item.</param>
-        /// <param name="timestamp">When the item occurred, in milliseconds since 1 January 1970 00:00:00 UTC.</param>
-        [<EmitConstructor>]
-        abstract Create: label: string * timestamp: float -> TimelineItem
-
-        /// <param name="resourceUri">The <see cref="Uri" /> of the resource's content as of this item, see <see cref="P:Fable.Import.VSCode.Vscode.TimelineItem.resourceUri" />.</param>
-        /// <param name="timestamp">When the item occurred, in milliseconds since 1 January 1970 00:00:00 UTC.</param>
-        [<EmitConstructor>]
-        abstract Create: resourceUri: Uri * timestamp: float -> TimelineItem
-
-    /// <summary>A set of timeline items returned by a <see cref="TimelineProvider" /> or a <see cref="WorkspaceTimelineProvider" />.</summary>
-    [<AllowNullLiteral>]
-    type Timeline =
-        /// The timeline items, ordered from newest to oldest.
-        abstract items: ResizeArray<TimelineItem>
-        /// <summary>
-        /// A provider-defined cursor for requesting the items that come after the ones returned, see
-        /// <see cref="TimelineOptions.cursor" />. Omit when there are no more items.
-        /// </summary>
-        abstract cursor: string option
-
-    /// The reason a timeline is requested.
-    type TimelineTriggerKind =
-        /// The user explicitly refreshed the timeline. Providers that cache results should fetch fresh data.
-        | Invoke = 1
-        /// The timeline was requested automatically, for example because the active editor changed,
-        /// the provider signaled a change, or the user loaded more items.
-        | Automatic = 2
-
-    /// Options for a timeline request.
-    [<AllowNullLiteral>]
-    type TimelineOptions =
-        /// <summary>
-        /// A <see cref="Timeline.cursorcursor" /> from a previous result, to request the items that come after it.
-        /// <c>undefined</c> requests the newest items.
-        /// </summary>
-        abstract cursor: string option
-        /// <summary>
-        /// The number of items requested. Returning more or fewer items is allowed; return a
-        /// <see cref="Timeline.cursorcursor" /> when there are more. <c>undefined</c> requests all items.
-        ///
-        /// When a timeline changes, the newest items are requested again, with a <c>limit</c> of at least the
-        /// number of items already loaded.
-        /// </summary>
-        abstract limit: float option
-        /// Why the timeline is requested.
-        abstract triggerKind: TimelineTriggerKind
-
-    /// <summary>
-    /// Provides the timelines of files and folders.
-    ///
-    /// Commands contributed to the <c>timeline/title</c> menu are run with the <see cref="Uri" /> of the file or folder whose
-    /// timeline is shown, or <c>undefined</c> for the workspace timeline. Use the <c>timelineForWorkspace</c> context key in
-    /// their <c>when</c> clauses to tell whether the workspace timeline is shown.
-    /// </summary>
-    [<AllowNullLiteral>]
-    type TimelineProvider =
-        /// <summary>
-        /// An optional event to signal that timelines from this provider have changed. Fire the <see cref="Uriuris" />
-        /// of the files or folders whose timelines changed, or <c>undefined</c> to signal that all of them changed.
-        ///
-        /// Items that are already shown are requested again, so changed and removed items are updated.
-        /// </summary>
-        abstract onDidChangeTimeline: Event<U2<Uri, ResizeArray<Uri>> option> option
-
-        /// <summary>Provide <see cref="TimelineItemtimeline">items</see> for a file or folder.</summary>
-        /// <param name="uri">The <see cref="Uri" /> of the file or folder to provide the timeline for.</param>
-        /// <param name="options">Options for this request.</param>
-        /// <param name="token">A cancellation token.</param>
-        /// <returns>
-        /// A <see cref="Timeline" /> or a thenable that resolves to such. The lack of a result can be
-        /// signaled by returning <c>undefined</c> or <c>null</c>.
-        /// </returns>
-        abstract provideTimeline:
-            uri: Uri * options: TimelineOptions * token: CancellationToken -> ProviderResult<Timeline>
-
-    /// <summary>
-    /// Provides the timeline of the whole workspace, for example the history of the workspace's repositories.
-    /// In a multi-root workspace, the timeline covers all workspace folders.
-    ///
-    /// While the workspace timeline is shown, the <c>timelineForWorkspace</c> context key is <c>true</c>.
-    /// </summary>
-    [<AllowNullLiteral>]
-    type WorkspaceTimelineProvider =
-        /// An optional event to signal that the workspace timeline from this provider has changed.
-        ///
-        /// Items that are already shown are requested again, so changed and removed items are updated.
-        abstract onDidChangeWorkspaceTimeline: Event<unit> option
-
-        /// <summary>Provide <see cref="TimelineItemtimeline">items</see> for the whole workspace.</summary>
-        /// <param name="options">Options for this request.</param>
-        /// <param name="token">A cancellation token.</param>
-        /// <returns>
-        /// A <see cref="Timeline" /> or a thenable that resolves to such. The lack of a result can be
-        /// signaled by returning <c>undefined</c> or <c>null</c>.
-        /// </returns>
-        abstract provideWorkspaceTimeline:
-            options: TimelineOptions * token: CancellationToken -> ProviderResult<Timeline>
-
     /// <summary>
     /// Namespace for dealing with the current workspace. A workspace is the collection of one
     /// or more folders that are opened in an editor window (instance).
@@ -11548,15 +11233,6 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// well as an untitled or saved workspace.
             /// </summary>
             abstract workspaceFile: Uri option
-            /// Whether the editor manages the workspace for agent sessions, rather than the user
-            /// opening it. A workspace that the user opened is not agent-managed, even when agents
-            /// work in it.
-            ///
-            /// The {@linkcode workspace.workspaceFoldersworkspace folders} of an agent-managed
-            /// workspace follow the active agent session and can change when the user switches
-            /// sessions. Sessions can span projects, so resources outside the current folders can
-            /// still be part of the user's work.
-            abstract isAgentManaged: bool
             /// <summary>
             /// An event that is emitted when a workspace folder is added or removed.
             ///
@@ -11663,21 +11339,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// all opened workspace folders. It cannot be used to add more folders for file watching, nor will
             /// it report any file events from folders that are not part of the opened workspace folders.
             ///
-            /// *Note* that case-sensitivity of the <see cref="globPattern" /> parameter will depend on the file system
-            /// where the watcher is running: on Windows and macOS the matching will be case-insensitive and
-            /// on Linux it will be case-sensitive.
-            ///
             /// Optionally, flags to ignore certain kinds of events can be provided.
             ///
             /// To stop listening to events the watcher must be disposed.
-            ///
-            /// *Note* that file events from deleting a folder may not include events for the contained files.
-            /// For example, when a folder is moved to the trash, only one event is reported because technically
-            /// this is a rename/move operation and not a delete operation for each files within.
-            /// On top of that, performance optimizations are in place to fold multiple events that all belong
-            /// to the same parent operation (e.g. delete folder) into one event for that parent. As such, if
-            /// you need to know about all deleted files, you have to watch with <c>**</c> and deal with all file
-            /// events yourself.
             ///
             /// *Note* that file events from recursive file watchers may be excluded based on user configuration.
             /// The setting <c>files.watcherExclude</c> helps to reduce the overhead of file events from folders
@@ -12089,51 +11753,6 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
                     |} ->
                     Disposable
 
-            /// <summary>
-            /// Register a provider for the timelines of files and folders.
-            ///
-            /// Multiple providers can be registered. In that case, providers are asked in parallel and the results
-            /// are merged. A failing provider (rejected promise or exception) will not cause a failure of the whole
-            /// operation.
-            ///
-            /// To activate your extension when the Timeline view is shown, use the <c>onView:timeline</c> activation event.
-            /// </summary>
-            /// <param name="id">
-            /// A unique identifier for this provider. It is passed to commands and used to filter the Timeline view.
-            /// Registering two timeline providers with the same id fails. A <see cref="WorkspaceTimelineProvider" /> registered by
-            /// the same extension can use the same id, in which case both are shown as one source of the Timeline view.
-            /// </param>
-            /// <param name="label">A human-readable name for this provider, shown when filtering the Timeline view.</param>
-            /// <param name="scheme">
-            /// A scheme or schemes of the resources this provider provides timelines for. Use <c>*</c> to
-            /// target all resources.
-            /// </param>
-            /// <param name="provider">A timeline provider.</param>
-            /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerTimelineProvider:
-                id: string * label: string * scheme: U2<string, ResizeArray<string>> * provider: TimelineProvider ->
-                    Disposable
-
-            /// <summary>
-            /// Register a provider for the workspace timeline.
-            ///
-            /// Multiple providers can be registered. In that case, providers are asked in parallel and the results
-            /// are merged. A failing provider (rejected promise or exception) will not cause a failure of the whole
-            /// operation.
-            ///
-            /// To activate your extension when the Timeline view is shown, use the <c>onView:timeline</c> activation event.
-            /// </summary>
-            /// <param name="id">
-            /// A unique identifier for this provider. It is passed to commands and used to filter the Timeline view.
-            /// Registering two workspace timeline providers with the same id fails. A <see cref="TimelineProvider" /> registered by
-            /// the same extension can use the same id, in which case both are shown as one source of the Timeline view.
-            /// </param>
-            /// <param name="label">A human-readable name for this provider, shown when filtering the Timeline view.</param>
-            /// <param name="provider">A workspace timeline provider.</param>
-            /// <returns>A <see cref="Disposable" /> that unregisters this provider when being disposed.</returns>
-            abstract registerWorkspaceTimelineProvider:
-                id: string * label: string * provider: WorkspaceTimelineProvider -> Disposable
-
             /// When true, the user has explicitly trusted the contents of the workspace.
             abstract isTrusted: bool
             /// Event that fires when the current workspace has been trusted.
@@ -12516,11 +12135,9 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <summary>
             /// Register a document highlight provider.
             ///
-            /// By default, multiple providers can be registered for a language. In that case providers are sorted
+            /// Multiple providers can be registered for a language. In that case providers are sorted
             /// by their <see cref="languages.matchscore" /> and groups sequentially asked for document highlights.
             /// The process stops when a provider returns a <c>non-falsy</c> or <c>non-failure</c> result.
-            /// When <c>editor.occurrencesHighlightFromAllProviders</c> is enabled, matching providers are asked in parallel
-            /// and their results are merged, preserving the highest-priority provider's kind for duplicate ranges.
             /// </summary>
             /// <param name="selector">A selector that defines the documents this provider is applicable to.</param>
             /// <param name="provider">A document highlight provider.</param>
@@ -14640,10 +14257,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     type AuthenticationSession =
         /// The identifier of the authentication session.
         abstract id: string
-        /// <summary>The access token. This token should be used to authenticate requests to a service. Popularized by OAuth.</summary>
+        /// The access token.
         abstract accessToken: string
-        /// <summary>The ID token. This token contains identity information about the user. Popularized by OpenID Connect.</summary>
-        abstract idToken: string option
         /// The account associated with the session.
         abstract account: AuthenticationSessionAccountInformation
         /// <summary>
@@ -14738,26 +14353,6 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract silent: bool option with get, set
         /// The account that you would like to get a session for. This is passed down to the Authentication Provider to be used for creating the correct session.
         abstract account: AuthenticationSessionAccountInformation option with get, set
-
-    /// <summary>
-    /// Represents parameters for creating a session based on a WWW-Authenticate header value.
-    /// This is used when an API returns a 401 with a WWW-Authenticate header indicating
-    /// that additional authentication is required. The details of which will be passed down
-    /// to the authentication provider to create a session.
-    /// </summary>
-    /// <remarks>
-    /// The authorization provider must support handling challenges and specifically
-    /// the challenges in this WWW-Authenticate value.
-    /// </remarks>
-    /// <remarks>For more information on WWW-Authenticate please see <see href="https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/WWW-Authenticate" /></remarks>
-    [<AllowNullLiteral>]
-    type AuthenticationWwwAuthenticateRequest =
-        /// The raw WWW-Authenticate header value that triggered this challenge.
-        /// This will be parsed by the authentication provider to extract the necessary
-        /// challenge information.
-        abstract wwwAuthenticate: string
-        /// The fallback scopes to use if no scopes are found in the WWW-Authenticate header.
-        abstract fallbackScopes: ResizeArray<string> option
 
     /// <summary>Basic information about an <see cref="AuthenticationProvider" /></summary>
     [<AllowNullLiteral>]
@@ -14858,46 +14453,36 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         [<AllowNullLiteral>]
         type IExports =
             /// <summary>
-            /// Get an authentication session matching the desired scopes or satisfying the WWW-Authenticate request. Rejects if
-            /// a provider with providerId is not registered, or if the user does not consent to sharing authentication information
-            /// with the extension. If there are multiple sessions with the same scopes, the user will be shown a quickpick to
-            /// select which account they would like to use.
+            /// Get an authentication session matching the desired scopes. Rejects if a provider with providerId is not
+            /// registered, or if the user does not consent to sharing authentication information with
+            /// the extension. If there are multiple sessions with the same scopes, the user will be shown a
+            /// quickpick to select which account they would like to use.
             ///
-            /// Built-in auth providers include:
-            /// * 'github' - For GitHub.com
-            /// * 'microsoft' For both personal &amp; organizational Microsoft accounts
-            /// * (less common) 'github-enterprise' - for alternative GitHub hostings, GHE.com, GitHub Enterprise Server
-            /// * (less common) 'microsoft-sovereign-cloud' - for alternative Microsoft clouds
+            /// Currently, there are only two authentication providers that are contributed from built in extensions
+            /// to the editor that implement GitHub and Microsoft authentication: their providerId's are 'github' and 'microsoft'.
             /// </summary>
             /// <param name="providerId">The id of the provider to use</param>
-            /// <param name="scopeListOrRequest">A scope list of permissions requested or a WWW-Authenticate request. These are dependent on the authentication provider.</param>
+            /// <param name="scopes">A list of scopes representing the permissions requested. These are dependent on the authentication provider</param>
             /// <param name="options">The <see cref="AuthenticationGetSessionOptions" /> to use</param>
             /// <returns>A thenable that resolves to an authentication session</returns>
             abstract getSession:
-                providerId: string *
-                scopeListOrRequest: U2<ResizeArray<string>, AuthenticationWwwAuthenticateRequest> *
-                options: obj ->
-                    Thenable<AuthenticationSession>
+                providerId: string * scopes: ResizeArray<string> * options: obj -> Thenable<AuthenticationSession>
 
             /// <summary>
-            /// Get an authentication session matching the desired scopes or request. Rejects if a provider with providerId is not
-            /// registered, or if the user does not consent to sharing authentication information with the extension. If there
-            /// are multiple sessions with the same scopes, the user will be shown a quickpick to select which account they would like to use.
+            /// Get an authentication session matching the desired scopes. Rejects if a provider with providerId is not
+            /// registered, or if the user does not consent to sharing authentication information with
+            /// the extension. If there are multiple sessions with the same scopes, the user will be shown a
+            /// quickpick to select which account they would like to use.
             ///
-            /// Built-in auth providers include:
-            /// * 'github' - For GitHub.com
-            /// * 'microsoft' For both personal &amp; organizational Microsoft accounts
-            /// * (less common) 'github-enterprise' - for alternative GitHub hostings, GHE.com, GitHub Enterprise Server
-            /// * (less common) 'microsoft-sovereign-cloud' - for alternative Microsoft clouds
+            /// Currently, there are only two authentication providers that are contributed from built in extensions
+            /// to the editor that implement GitHub and Microsoft authentication: their providerId's are 'github' and 'microsoft'.
             /// </summary>
             /// <param name="providerId">The id of the provider to use</param>
-            /// <param name="scopeListOrRequest">A scope list of permissions requested or a WWW-Authenticate request. These are dependent on the authentication provider.</param>
+            /// <param name="scopes">A list of scopes representing the permissions requested. These are dependent on the authentication provider</param>
             /// <param name="options">The <see cref="AuthenticationGetSessionOptions" /> to use</param>
-            /// <returns>A thenable that resolves to an authentication session or undefined if a silent flow was used and no session was found</returns>
+            /// <returns>A thenable that resolves to an authentication session if available, or undefined if there are no sessions</returns>
             abstract getSession:
-                providerId: string *
-                scopeListOrRequest: U2<ResizeArray<string>, AuthenticationWwwAuthenticateRequest> *
-                ?options: AuthenticationGetSessionOptions ->
+                providerId: string * scopes: ResizeArray<string> * ?options: AuthenticationGetSessionOptions ->
                     Thenable<AuthenticationSession option>
 
             /// <summary>
@@ -14962,7 +14547,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// </param>
             /// <returns>localized string with injected arguments.</returns>
             /// <example>l10n.t('Hello {0}!', 'World');</example>
-            abstract t: message: string * [<ParamArray>] args: U3<string, float, bool>[] -> string
+            abstract t: message: string * [<ParamArray>] args: Array<U3<string, float, bool>> -> string
             /// <summary>
             /// Marks a string for localization. If a localized bundle is available for the language specified by
             /// <see cref="env.language" /> and the bundle has a localized value for this message, then that localized
@@ -14978,7 +14563,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// </param>
             /// <returns>localized string with injected arguments.</returns>
             /// <example>l10n.t('Hello {name}', { name: 'Erich' });</example>
-            abstract t: message: string * args: Record<string, U3<string, float, bool>> -> string
+            abstract t: message: string * args: Record<string, obj option> -> string
 
             /// <summary>
             /// Marks a string for localization. If a localized bundle is available for the language specified by
@@ -14991,7 +14576,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
                 options:
                     {|
                         message: string
-                        args: U2<Array<U3<string, float, bool>>, Record<string, U3<string, float, bool>>> option
+                        args: U2<Array<U3<string, float, bool>>, Record<string, obj option>> option
                         comment: U2<string, ResizeArray<string>>
                     |} ->
                     string
@@ -15091,7 +14676,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// Fired when a user has changed whether this is a default profile. The
         /// event contains the new value of <see cref="isDefault" />
         /// </summary>
-        abstract onDidChangeDefault: Event<bool>
+        abstract onDidChangeDefault: Event<bool> with get, set
         /// <summary>
         /// Whether this profile supports continuous running of requests. If so,
         /// then <see cref="TestRunRequest.continuous" /> may be set to <c>true</c>. Defaults
@@ -15120,7 +14705,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// until the cancellation is requested on the <c>token</c>.
         /// </summary>
         /// <param name="request">Request information for the test run.</param>
-        /// <param name="token">
+        /// <param name="cancellationToken">
         /// Token that signals the used asked to abort the
         /// test run. If cancellation is requested on this token, all <see cref="TestRun" />instances associated with the request will be
         /// automatically cancelled as well.
@@ -15190,7 +14775,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// fires in order for decorations for tests within a file to be visible.
         ///
         /// However, the editor may sometimes explicitly request children using the
-        /// <see cref="P:Fable.Import.VSCode.Vscode.TestController.resolveHandler" >resolveHandler</see> See the documentation on that method for more details.
+        /// <see cref="resolveHandler" /> See the documentation on that method for more details.
         /// </summary>
         abstract items: TestItemCollection
 
@@ -15442,7 +15027,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract ``end``: unit -> unit
         /// An event fired when the editor is no longer interested in data
         /// associated with the test run.
-        abstract onDidDispose: Event<unit>
+        abstract onDidDispose: Event<unit> with get, set
 
     /// <summary>
     /// Collection of test items, found in <see cref="TestItem.children" /> and
@@ -15450,7 +15035,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     /// </summary>
     [<AllowNullLiteral>]
     type TestItemCollection =
-        inherit seq<obj * obj>
+        inherit Iterable<obj * obj>
         /// Gets the number of items in the collection.
         abstract size: float
         /// <summary>Replaces the items stored by the collection.</summary>
@@ -15670,7 +15255,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// the coverage details.
         /// </summary>
         /// <param name="uri">Covered file URI</param>
-        /// <param name="details">Detailed coverage information</param>
+        /// <param name="detailed">Detailed coverage information</param>
         abstract fromDetails: uri: Uri * details: ResizeArray<FileCoverageDetail> -> FileCoverage
 
         /// <param name="uri">Covered file URI</param>
@@ -16256,7 +15841,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// The passed <see cref="ChatResultFeedback.resultresult" /> is guaranteed to have the same properties as the result that was
         /// previously returned from this chat participant's handler.
         /// </summary>
-        abstract onDidReceiveFeedback: Event<ChatResultFeedback>
+        abstract onDidReceiveFeedback: Event<ChatResultFeedback> with get, set
         /// Dispose this participant and free resources.
         abstract dispose: unit -> unit
 
@@ -16514,7 +16099,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract role: LanguageModelChatMessageRole with get, set
         /// A string or heterogeneous array of things that a message can contain as content. Some parts may be message-type
         /// specific for some models.
-        abstract content: Array<LanguageModelInputPart> with get, set
+        abstract content: Array<U3<LanguageModelTextPart, LanguageModelToolResultPart, LanguageModelToolCallPart>> with get, set
         /// The optional name of a user for this message.
         abstract name: string option with get, set
 
@@ -16525,16 +16110,14 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="content">The content of the message.</param>
         /// <param name="name">The optional name of a user for the message.</param>
         abstract User:
-            content: U2<string, Array<U3<LanguageModelTextPart, LanguageModelToolResultPart, LanguageModelDataPart>>> *
-            ?name: string ->
+            content: U2<string, Array<U2<LanguageModelTextPart, LanguageModelToolResultPart>>> * ?name: string ->
                 LanguageModelChatMessage
 
         /// <summary>Utility to create a new assistant message.</summary>
         /// <param name="content">The content of the message.</param>
         /// <param name="name">The optional name of a user for the message.</param>
         abstract Assistant:
-            content: U2<string, Array<U3<LanguageModelTextPart, LanguageModelToolCallPart, LanguageModelDataPart>>> *
-            ?name: string ->
+            content: U2<string, Array<U2<LanguageModelTextPart, LanguageModelToolCallPart>>> * ?name: string ->
                 LanguageModelChatMessage
 
         /// <summary>Create a new user message.</summary>
@@ -16543,7 +16126,10 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="name">The optional name of a user for the message.</param>
         [<EmitConstructor>]
         abstract Create:
-            role: LanguageModelChatMessageRole * content: U2<string, Array<LanguageModelInputPart>> * ?name: string ->
+            role: LanguageModelChatMessageRole *
+            content:
+                U2<string, Array<U3<LanguageModelTextPart, LanguageModelToolResultPart, LanguageModelToolCallPart>>> *
+            ?name: string ->
                 LanguageModelChatMessage
 
     /// <summary>Represents a language model response.</summary>
@@ -16581,7 +16167,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// }
         /// </code>
         /// </example>
-        abstract stream: AsyncIterable<U4<LanguageModelTextPart, LanguageModelToolCallPart, LanguageModelDataPart, obj>> with get, set
+        abstract stream: AsyncIterable<U3<LanguageModelTextPart, LanguageModelToolCallPart, obj>> with get, set
         /// <summary>This is equivalent to filtering everything except for text parts from a <see cref="LanguageModelChatResponse.stream" />.</summary>
         /// <seealso cref="LanguageModelChatResponse.stream" />
         abstract text: AsyncIterable<string> with get, set
@@ -16711,7 +16297,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// A human-readable message that explains why access to a language model is needed and what feature is enabled by it.
         abstract justification: string option with get, set
         /// A set of options that control the behavior of the language model. These options are specific to the language model
-        /// and need to be looked up in the respective documentation.
+        /// and need to be lookup in the respective documentation.
         abstract modelOptions: LanguageModelChatRequestOptionsModelOptions option with get, set
         /// <summary>
         /// An optional list of tools that are available to the language model. These could be registered tools available via
@@ -16727,250 +16313,6 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         abstract tools: ResizeArray<LanguageModelChatTool> option with get, set
         /// <summary>The tool-selecting mode to use. <see cref="LanguageModelChatToolMode.Auto" /> by default.</summary>
         abstract toolMode: LanguageModelChatToolMode option with get, set
-
-    /// McpStdioServerDefinition represents an MCP server available by running
-    /// a local process and operating on its stdin and stdout streams. The process
-    /// will be spawned as a child process of the extension host and by default
-    /// will not run in a shell environment.
-    [<AllowNullLiteral>]
-    type McpStdioServerDefinition =
-        /// The human-readable name of the server.
-        abstract label: string
-        /// The working directory used to start the server.
-        abstract cwd: Uri option with get, set
-        /// <summary>
-        /// The command used to start the server. Node.js-based servers may use
-        /// <c>process.execPath</c> to use the editor's version of Node.js to run the script.
-        /// </summary>
-        abstract command: string with get, set
-        /// Additional command-line arguments passed to the server.
-        abstract args: ResizeArray<string> with get, set
-        /// Optional additional environment information for the server. Variables
-        /// in this environment will overwrite or remove (if null) the default
-        /// environment variables of the editor's extension host.
-        abstract env: Record<string, U2<string, float> option> with get, set
-        /// Optional version identification for the server. If this changes, the
-        /// editor will indicate that tools have changed and prompt to refresh them.
-        abstract version: string option with get, set
-
-    /// McpStdioServerDefinition represents an MCP server available by running
-    /// a local process and operating on its stdin and stdout streams. The process
-    /// will be spawned as a child process of the extension host and by default
-    /// will not run in a shell environment.
-    [<AllowNullLiteral>]
-    type McpStdioServerDefinitionStatic =
-        /// <param name="label">The human-readable name of the server.</param>
-        /// <param name="command">The command used to start the server.</param>
-        /// <param name="args">Additional command-line arguments passed to the server.</param>
-        /// <param name="env">Optional additional environment information for the server.</param>
-        /// <param name="version">Optional version identification for the server.</param>
-        [<EmitConstructor>]
-        abstract Create:
-            label: string *
-            command: string *
-            ?args: ResizeArray<string> *
-            ?env: Record<string, U2<string, float> option> *
-            ?version: string ->
-                McpStdioServerDefinition
-
-    /// McpHttpServerDefinition represents an MCP server available using the
-    /// Streamable HTTP transport.
-    [<AllowNullLiteral>]
-    type McpHttpServerDefinition =
-        /// The human-readable name of the server.
-        abstract label: string
-        /// The URI of the server. The editor will make a POST request to this URI
-        /// to begin each session.
-        abstract uri: Uri with get, set
-        /// Optional additional headers included with requests to the server's origin.
-        /// These headers are not sent to a different origin, including across redirects.
-        abstract headers: Record<string, string> with get, set
-        /// Optional version identification for the server. If this changes, the
-        /// editor will indicate that tools have changed and prompt to refresh them.
-        abstract version: string option with get, set
-
-    /// McpHttpServerDefinition represents an MCP server available using the
-    /// Streamable HTTP transport.
-    [<AllowNullLiteral>]
-    type McpHttpServerDefinitionStatic =
-        /// <param name="label">The human-readable name of the server.</param>
-        /// <param name="uri">The URI of the server.</param>
-        /// <param name="headers">Optional additional headers included with requests to the server's origin.</param>
-        [<EmitConstructor>]
-        abstract Create:
-            label: string * uri: Uri * ?headers: Record<string, string> * ?version: string -> McpHttpServerDefinition
-
-    /// <summary>
-    /// Definitions that describe different types of Model Context Protocol servers,
-    /// which can be returned from the <see cref="McpServerDefinitionProvider" />.
-    /// </summary>
-    type McpServerDefinition = U2<McpStdioServerDefinition, McpHttpServerDefinition>
-
-    /// <summary>
-    /// A type that can provide Model Context Protocol server definitions. This
-    /// should be registered using <see cref="lm.registerMcpServerDefinitionProvider" />
-    /// during extension activation.
-    /// </summary>
-    [<AllowNullLiteral; Interface>]
-    type McpServerDefinitionProvider =
-        /// Optional event fired to signal that the set of available servers has changed.
-        abstract onDidChangeMcpServerDefinitions: Event<unit> option
-
-        /// <summary>
-        /// Provides available MCP servers. The editor will call this method eagerly
-        /// to ensure the availability of servers for the language model, and so
-        /// extensions should not take actions which would require user
-        /// interaction, such as authentication.
-        /// </summary>
-        /// <param name="token">A cancellation token.</param>
-        /// <returns>An array of MCP available MCP servers</returns>
-        abstract provideMcpServerDefinitions:
-            token: CancellationToken -> ProviderResult<ResizeArray<McpServerDefinition>>
-
-        /// <summary>
-        /// This function will be called when the editor needs to start a MCP server.
-        /// At this point, the extension may take any actions which may require user
-        /// interaction, such as authentication. Any non-<c>readonly</c> property of the
-        /// server may be modified, and the extension should return the resolved server.
-        ///
-        /// The extension may return undefined to indicate that the server
-        /// should not be started, or throw an error. If there is a pending tool
-        /// call, the editor will cancel it and return an error message to the
-        /// language model.
-        /// </summary>
-        /// <param name="server">The MCP server to resolve</param>
-        /// <param name="token">A cancellation token.</param>
-        /// <returns>
-        /// The resolved server or thenable that resolves to such. This may
-        /// be the given <c>server</c> definition with non-readonly properties filled in.
-        /// </returns>
-        abstract resolveMcpServerDefinition:
-            server: McpServerDefinition * token: CancellationToken -> ProviderResult<McpServerDefinition>
-
-    /// The provider version of {@linkcode LanguageModelChatRequestOptions}
-    [<AllowNullLiteral>]
-    type ProvideLanguageModelChatResponseOptions =
-        /// A set of options that control the behavior of the language model. These options are specific to the language model.
-        abstract modelOptions: ProvideLanguageModelChatResponseOptionsModelOptions option
-        /// <summary>
-        /// An optional list of tools that are available to the language model. These could be registered tools available via
-        /// <see cref="lm.tools" />, or private tools that are just implemented within the calling extension.
-        ///
-        /// If the LLM requests to call one of these tools, it will return a <see cref="LanguageModelToolCallPart" /> in
-        /// <see cref="LanguageModelChatResponse.stream" />. It's the caller's responsibility to invoke the tool. If it's a tool
-        /// registered in <see cref="lm.tools" />, that means calling <see cref="lm.invokeTool" />.
-        ///
-        /// Then, the tool result can be provided to the LLM by creating an Assistant-type <see cref="LanguageModelChatMessage" /> with a
-        /// <see cref="LanguageModelToolCallPart" />, followed by a User-type message with a <see cref="LanguageModelToolResultPart" />.
-        /// </summary>
-        abstract tools: ResizeArray<LanguageModelChatTool> option
-        /// The tool-selecting mode to use. The provider must implement respecting this.
-        abstract toolMode: LanguageModelChatToolMode
-
-    /// Represents a language model provided by a {@linkcode LanguageModelChatProvider}.
-    [<AllowNullLiteral>]
-    type LanguageModelChatInformation =
-        /// Unique identifier for the language model. Must be unique per provider, but not required to be globally unique.
-        abstract id: string
-        /// Human-readable name of the language model.
-        abstract name: string
-        /// <summary>Opaque family-name of the language model. Values might be <c>gpt-3.5-turbo</c>, <c>gpt4</c>, <c>phi2</c>, or <c>llama</c></summary>
-        abstract family: string
-        /// The tooltip to render when hovering the model. Used to provide more information about the model.
-        abstract tooltip: string option
-        /// An optional, human-readable string which will be rendered alongside the model.
-        /// Useful for distinguishing models of the same name in the UI.
-        abstract detail: string option
-        /// Opaque version string of the model.
-        /// This is used as a lookup value in {@linkcode LanguageModelChatSelector.version}
-        /// An example is how GPT 4o has multiple versions like 2024-11-20 and 2024-08-06
-        abstract version: string
-        /// The maximum number of tokens the model can accept as input.
-        abstract maxInputTokens: float
-        /// The maximum number of tokens the model is capable of producing.
-        abstract maxOutputTokens: float
-        /// Various features that the model supports such as tool calling or image input.
-        abstract capabilities: LanguageModelChatCapabilities
-
-    /// <summary>Various features that the <see cref="LanguageModelChatInformation" /> supports such as tool calling or image input.</summary>
-    [<AllowNullLiteral>]
-    type LanguageModelChatCapabilities =
-        /// Whether image input is supported by the model.
-        /// Common supported images are jpg and png, but each model will vary in supported mimetypes.
-        abstract imageInput: bool option
-        /// Whether tool calling is supported by the model.
-        /// If a number is provided, that is the maximum number of tools that can be provided in a request to the model.
-        abstract toolCalling: U2<bool, float> option
-
-    /// The provider version of {@linkcode LanguageModelChatMessage}.
-    [<AllowNullLiteral>]
-    type LanguageModelChatRequestMessage =
-        /// The role of this message.
-        abstract role: LanguageModelChatMessageRole
-        /// A heterogeneous array of things that a message can contain as content. Some parts may be message-type
-        /// specific for some models.
-        abstract content: ReadonlyArray<U2<LanguageModelInputPart, obj>>
-        /// The optional name of a user for this message.
-        abstract name: string option
-
-    /// The various message types which a {@linkcode LanguageModelChatProvider} can emit in the chat response stream
-    type LanguageModelResponsePart =
-        U4<LanguageModelTextPart, LanguageModelToolResultPart, LanguageModelToolCallPart, LanguageModelDataPart>
-
-    /// The various message types which can be sent via {@linkcode LanguageModelChat.sendRequest} and processed by a {@linkcode LanguageModelChatProvider}
-    type LanguageModelInputPart =
-        U4<LanguageModelTextPart, LanguageModelToolResultPart, LanguageModelToolCallPart, LanguageModelDataPart>
-
-    /// A LanguageModelChatProvider implements access to language models, which users can then use through the chat view, or through extension API by acquiring a LanguageModelChat.
-    /// An example of this would be an OpenAI provider that provides models like gpt-5, o3, etc.
-    type LanguageModelChatProvider = LanguageModelChatProvider<LanguageModelChatInformation>
-
-    /// A LanguageModelChatProvider implements access to language models, which users can then use through the chat view, or through extension API by acquiring a LanguageModelChat.
-    /// An example of this would be an OpenAI provider that provides models like gpt-5, o3, etc.
-    [<AllowNullLiteral>]
-    type LanguageModelChatProvider<'T when 'T :> LanguageModelChatInformation> =
-        /// An optional event fired when the available set of language models changes.
-        abstract onDidChangeLanguageModelChatInformation: Event<unit> option
-
-        /// <summary>Get the list of available language models provided by this provider</summary>
-        /// <param name="options">Options which specify the calling context of this function</param>
-        /// <param name="token">A cancellation token</param>
-        /// <returns>The list of available language models</returns>
-        abstract provideLanguageModelChatInformation:
-            options: PrepareLanguageModelChatModelOptions * token: CancellationToken -> ProviderResult<ResizeArray<'T>>
-
-        /// <summary>
-        /// Returns the response for a chat request, passing the results to the progress callback.
-        /// The {@linkcode LanguageModelChatProvider} must emit the response parts to the progress callback as they are received from the language model.
-        /// </summary>
-        /// <param name="model">The language model to use</param>
-        /// <param name="messages">The messages to include in the request</param>
-        /// <param name="options">Options for the request</param>
-        /// <param name="progress">The progress to emit the streamed response chunks to</param>
-        /// <param name="token">A cancellation token</param>
-        /// <returns>A promise that resolves when the response is complete. Results are actually passed to the progress callback.</returns>
-        abstract provideLanguageModelChatResponse:
-            model: 'T *
-            messages: ResizeArray<LanguageModelChatRequestMessage> *
-            options: ProvideLanguageModelChatResponseOptions *
-            progress: Progress<LanguageModelResponsePart> *
-            token: CancellationToken ->
-                Thenable<unit>
-
-        /// <summary>Returns the number of tokens for a given text using the model-specific tokenizer logic</summary>
-        /// <param name="model">The language model to use</param>
-        /// <param name="text">The text to count tokens for</param>
-        /// <param name="token">A cancellation token</param>
-        /// <returns>The number of tokens</returns>
-        abstract provideTokenCount:
-            model: 'T * text: U2<string, LanguageModelChatRequestMessage> * token: CancellationToken -> Thenable<float>
-
-    /// The list of options passed into {@linkcode LanguageModelChatProvider.provideLanguageModelChatInformation}
-    [<AllowNullLiteral>]
-    type PrepareLanguageModelChatModelOptions =
-        /// Whether or not the user should be prompted via some UI flow, or if models should be attempted to be resolved silently.
-        /// If silent is true, all models may not be resolved due to lack of info such as API keys.
-        abstract silent: bool
 
     /// Namespace for language model related functionality.
     module Lm =
@@ -17025,7 +16367,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// any custom flow.
             ///
             /// In the former case, the caller shall pass the
-            /// <see cref="LanguageModelToolInvocationOptions.toolInvocationTokentoolInvocationToken" />, which comes from a
+            /// <see cref="LanguageModelToolInvocationOptions.toolInvocationTokentoolInvocationToken" />, which comes with the a
             /// <see cref="ChatRequest.toolInvocationTokenchat">request</see>. This makes sure the chat UI shows the tool invocation for the
             /// correct conversation.
             ///
@@ -17046,51 +16388,11 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
                 name: string * options: LanguageModelToolInvocationOptions<obj> * ?token: CancellationToken ->
                     Thenable<LanguageModelToolResult>
 
-            /// <summary>
-            /// Registers a provider that publishes Model Context Protocol servers for the editor to
-            /// consume. This allows MCP servers to be dynamically provided to the editor in
-            /// addition to those the user creates in their configuration files.
-            ///
-            /// Before calling this method, extensions must register the <c>contributes.mcpServerDefinitionProviders</c>
-            /// extension point with the corresponding <see cref="id" />, for example:
-            ///
-            /// <code lang="js">
-            /// 	"contributes": {
-            /// 		"mcpServerDefinitionProviders": [
-            /// 			{
-            /// 				"id": "cool-cloud-registry.mcp-servers",
-            /// 				"label": "Cool Cloud Registry",
-            /// 			}
-            /// 		]
-            /// 	}
-            /// </code>
-            ///
-            /// When a new McpServerDefinitionProvider is available, the editor will, by default,
-            /// automatically invoke it to discover new servers and tools when a chat message is
-            /// submitted. To enable this flow, extensions should call
-            /// <c>registerMcpServerDefinitionProvider</c> during activation.
-            /// </summary>
-            /// <param name="id">The ID of the provider, which is unique to the extension.</param>
-            /// <param name="provider">The provider to register</param>
-            /// <returns>A disposable that unregisters the provider when disposed.</returns>
-            abstract registerMcpServerDefinitionProvider:
-                id: string * provider: McpServerDefinitionProvider -> Disposable
-
-            /// <summary>
-            /// Registers a {@linkcode LanguageModelChatProvider}
-            /// Note: You must also define the language model chat provider via the <c>languageModelChatProviders</c> contribution point in package.json
-            /// </summary>
-            /// <param name="vendor">The vendor for this provider. Must be globally unique. An example is <c>copilot</c> or <c>openai</c>.</param>
-            /// <param name="provider">The provider to register</param>
-            /// <returns>A disposable that unregisters the provider when disposed</returns>
-            abstract registerLanguageModelChatProvider:
-                vendor: string * provider: LanguageModelChatProvider -> Disposable
-
     /// Represents extension specific information about the access to language models.
     [<AllowNullLiteral>]
     type LanguageModelAccessInformation =
         /// An event that fires when access information changes.
-        abstract onDidChange: Event<unit>
+        abstract onDidChange: Event<unit> with get, set
         /// <summary>
         /// Checks if a request can be made to a language model.
         ///
@@ -17163,7 +16465,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// </summary>
         abstract callId: string with get, set
         /// The value of the tool result.
-        abstract content: Array<U4<LanguageModelTextPart, LanguageModelPromptTsxPart, LanguageModelDataPart, obj>> with get, set
+        abstract content: Array<U3<LanguageModelTextPart, LanguageModelPromptTsxPart, obj>> with get, set
 
     /// <summary>
     /// The result of a tool call. This is the counterpart of a <see cref="LanguageModelToolCallParttool">call</see> and
@@ -17175,8 +16477,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="content">The content of the tool result.</param>
         [<EmitConstructor>]
         abstract Create:
-            callId: string *
-            content: Array<U4<LanguageModelTextPart, LanguageModelPromptTsxPart, LanguageModelDataPart, obj>> ->
+            callId: string * content: Array<U3<LanguageModelTextPart, LanguageModelPromptTsxPart, obj>> ->
                 LanguageModelToolResultPart
 
     /// <summary>A language model response part containing a piece of text, returned from a <see cref="LanguageModelChatResponse" />.</summary>
@@ -17205,7 +16506,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     [<AllowNullLiteral>]
     type LanguageModelPromptTsxPartStatic =
         /// <summary>Construct a prompt-tsx part with the given content.</summary>
-        /// <param name="value">The value of the part, the result of <c>renderElementJSON</c> from <c>@vscode/prompt-tsx</c>.</param>
+        /// <param name="value">The value of the part, the result of <c>renderPromptElementJSON</c> from <c>@vscode/prompt-tsx</c>.</param>
         [<EmitConstructor>]
         abstract Create: value: obj -> LanguageModelPromptTsxPart
 
@@ -17217,7 +16518,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// the future.
         /// </summary>
         /// <seealso cref="lm.invokeTool">.</seealso>
-        abstract content: Array<U4<LanguageModelTextPart, LanguageModelPromptTsxPart, LanguageModelDataPart, obj>> with get, set
+        abstract content: Array<U3<LanguageModelTextPart, LanguageModelPromptTsxPart, obj>> with get, set
 
     /// <summary>A result returned from a tool invocation. If using <c>@vscode/prompt-tsx</c>, this result may be rendered using a <c>ToolResult</c>.</summary>
     [<AllowNullLiteral>]
@@ -17226,54 +16527,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
         /// <param name="content">A list of tool result content parts</param>
         [<EmitConstructor>]
         abstract Create:
-            content: Array<U4<LanguageModelTextPart, LanguageModelPromptTsxPart, LanguageModelDataPart, obj>> ->
-                LanguageModelToolResult
-
-    /// <summary>
-    /// A language model response part containing arbitrary data. Can be used in <see cref="LanguageModelChatResponseresponses" />,
-    /// <see cref="LanguageModelChatMessagechat">messages</see>, <see cref="LanguageModelToolResulttool">results</see>, and other language model interactions.
-    /// </summary>
-    [<AllowNullLiteral>]
-    type LanguageModelDataPart =
-        /// The mime type which determines how the data property is interpreted.
-        abstract mimeType: string with get, set
-        /// The byte data for this part.
-        abstract data: Uint8Array with get, set
-
-    /// <summary>
-    /// A language model response part containing arbitrary data. Can be used in <see cref="LanguageModelChatResponseresponses" />,
-    /// <see cref="LanguageModelChatMessagechat">messages</see>, <see cref="LanguageModelToolResulttool">results</see>, and other language model interactions.
-    /// </summary>
-    [<AllowNullLiteral>]
-    type LanguageModelDataPartStatic =
-        /// <summary>Create a new {@linkcode LanguageModelDataPart} for an image.</summary>
-        /// <param name="data">Binary image data</param>
-        /// <param name="mime">The MIME type of the image. Common values are <c>image/png</c> and <c>image/jpeg</c>.</param>
-        abstract image: data: Uint8Array * mime: string -> LanguageModelDataPart
-        /// <summary>
-        /// Create a new {@linkcode LanguageModelDataPart} for a json.
-        ///
-        /// *Note* that this function is not expecting "stringified JSON" but
-        /// an object that can be stringified. This function will throw an error
-        /// when the passed value cannot be JSON-stringified.
-        /// </summary>
-        /// <param name="value">A JSON-stringifyable value.</param>
-        /// <param name="mime">Optional MIME type, defaults to <c>application/json</c></param>
-        abstract json: value: obj option * ?mime: string -> LanguageModelDataPart
-        /// <summary>
-        /// Create a new {@linkcode LanguageModelDataPart} for text.
-        ///
-        /// *Note* that an UTF-8 encoder is used to create bytes for the string.
-        /// </summary>
-        /// <param name="value">Text data</param>
-        /// <param name="mime">The MIME type if any. Common values are <c>text/plain</c> and <c>text/markdown</c>.</param>
-        abstract text: value: string * ?mime: string -> LanguageModelDataPart
-
-        /// <summary>Construct a generic data part with the given content.</summary>
-        /// <param name="data">The byte data for this part.</param>
-        /// <param name="mimeType">The mime type of the data.</param>
-        [<EmitConstructor>]
-        abstract Create: data: Uint8Array * mimeType: string -> LanguageModelDataPart
+            content: Array<U2<LanguageModelTextPart, LanguageModelPromptTsxPart>> -> LanguageModelToolResult
 
     /// <summary>A token that can be passed to <see cref="lm.invokeTool" /> when invoking a tool inside the context of handling a chat request.</summary>
     type ChatParticipantToolToken = obj
@@ -17451,11 +16705,6 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
     type LanguageModelChatRequestOptionsModelOptions =
         [<EmitIndexer>]
         abstract Item: name: string -> obj option with get, set
-
-    [<AllowNullLiteral>]
-    type ProvideLanguageModelChatResponseOptionsModelOptions =
-        [<EmitIndexer>]
-        abstract Item: name: string -> obj option
 
     /// Thenable is a common denominator between ES6 promises, Q, jquery.Deferred, WinJS.Promise,
     /// and others. This API makes no assumption about what promise library is being used which

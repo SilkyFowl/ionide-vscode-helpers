@@ -13,13 +13,13 @@ module JS =
 //VS Code Helpers
 //---------------------------------------------------
 module VSCode =
-    open Fable.Import.Vscode
+    open Fable.Import.VSCode.Vscode
 
     let getPluginPath pluginName =
         extensions.getExtension pluginName |> Option.map (fun e -> e.extensionPath)
 
 module VscodeExtensions =
-    open Fable.Import.Vscode
+    open Fable.Import.VSCode.Vscode
 
     type DocumentFilter with
         [<ParamObject; Emit("$0")>]
@@ -62,7 +62,7 @@ module Process =
 
     open Node
     open Node.ChildProcess
-    open Fable.Import.Vscode
+    open Fable.Import.VSCode.Vscode
     open Fable.Core.JsInterop
     open CrossSpawn
 
@@ -194,7 +194,7 @@ module Process =
 //Settings Helpers
 //---------------------------------------------------
 module Settings =
-    open Fable.Import.Vscode
+    open Fable.Import.VSCode.Vscode
     open Node
 
     module node = Node.Api
