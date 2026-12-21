@@ -18,6 +18,32 @@ module VSCode =
     let getPluginPath pluginName =
         extensions.getExtension pluginName |> Option.map (fun e -> e.extensionPath)
 
+module VscodeExtensions =
+    open Fable.Import.Vscode
+
+    type DocumentFilter with
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (?language: string, ?notebookType: string, ?scheme: string, ?pattern: GlobPattern)
+            : DocumentFilter =
+            jsNative
+
+    type InputBoxOptions with
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                ?title: string,
+                ?value: string,
+                ?valueSelection: (float * float),
+                ?prompt: string,
+                ?placeHolder: string,
+                ?password: bool,
+                ?ignoreFocusOut: bool,
+                ?validateInput:
+                    (string
+                        -> U3<string, InputBoxValidationMessage, Thenable<U2<string, InputBoxValidationMessage> option>> option)
+            ) : InputBoxOptions =
+            jsNative
 
 module CrossSpawn =
     open Node.ChildProcess

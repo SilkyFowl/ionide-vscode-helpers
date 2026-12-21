@@ -2333,8 +2333,8 @@ This method shows unexpected behavior and will be removed in the next major upda
         /// <param name="value">The current value of the input box.</param>
         /// <returns>Either a human-readable string which is presented as an error message or an <see cref="InputBoxValidationMessage" />which can provide a specific message severity. Return <c>undefined</c>, <c>null</c>, or the empty string when 'value' is valid.</returns>
         abstract validateInput:
-            value: string ->
-                U3<string, InputBoxValidationMessage, Thenable<U2<string, InputBoxValidationMessage> option>> option
+            (string
+                -> U3<string, InputBoxValidationMessage, Thenable<U2<string, InputBoxValidationMessage> option>> option) option with get, set
 
     /// <summary>
     /// A relative pattern is a helper to construct glob patterns that are matched
@@ -9435,6 +9435,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="options">Rendering options for the decoration type.</param>
             /// <returns>A new decoration type instance.</returns>
             abstract createTextEditorDecorationType: options: DecorationRenderOptions -> TextEditorDecorationType
+
             /// <summary>
             /// Show an information message to users. Optionally provide an array of items which will be presented as
             /// clickable buttons.
@@ -9442,7 +9443,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="message">The message to show.</param>
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
-            abstract showInformationMessage: message: string * [<ParamArray>] items: 'T[] -> Thenable<'T option>
+            abstract showInformationMessage: message: string * [<ParamArray>] items: string[] -> Thenable<string option>
 
             /// <summary>
             /// Show an information message to users. Optionally provide an array of items which will be presented as
@@ -9453,7 +9454,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
             abstract showInformationMessage:
-                message: string * options: MessageOptions * [<ParamArray>] items: 'T[] -> Thenable<'T option>
+                message: string * options: MessageOptions * [<ParamArray>] items: string[] -> Thenable<string option>
 
             /// <summary>Show an information message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
@@ -9470,33 +9471,15 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
             abstract showInformationMessage:
-                message: string * options: MessageOptions * [<ParamArray>] items: MessageItem[] ->
-                    Thenable<MessageItem option>
-
-
-            /// <summary>Show a warning message.</summary>
-            /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
-            /// <param name="message">The message to show.</param>
-            /// <param name="items">A set of items that will be rendered as actions in the message.</param>
-            /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
-            abstract showWarningMessage: message: string * [<ParamArray>] items: 'T[] -> Thenable<'T option>
-
-            /// <summary>Show a warning message.</summary>
-            /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
-            /// <param name="message">The message to show.</param>
-            /// <param name="options">Configures the behaviour of the message.</param>
-            /// <param name="items">A set of items that will be rendered as actions in the message.</param>
-            /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
-            abstract showWarningMessage:
-                message: string * options: MessageOptions * [<ParamArray>] items: 'T[] -> Thenable<'T option>
+                message: string * options: MessageOptions * [<ParamArray>] items: #MessageItem[] ->
+                    Thenable<#MessageItem option>
 
             /// <summary>Show a warning message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
             /// <param name="message">The message to show.</param>
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
-            abstract showWarningMessage:
-                message: string * [<ParamArray>] items: MessageItem[] -> Thenable<MessageItem option>
+            abstract showWarningMessage: message: string * [<ParamArray>] items: string[] -> Thenable<string option>
 
             /// <summary>Show a warning message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
@@ -9505,16 +9488,32 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
             abstract showWarningMessage:
-                message: string * options: MessageOptions * [<ParamArray>] items: MessageItem[] ->
-                    Thenable<MessageItem option>
+                message: string * options: MessageOptions * [<ParamArray>] items: string[] -> Thenable<string option>
 
+            /// <summary>Show a warning message.</summary>
+            /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
+            /// <param name="message">The message to show.</param>
+            /// <param name="items">A set of items that will be rendered as actions in the message.</param>
+            /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
+            abstract showWarningMessage:
+                message: string * [<ParamArray>] items: #MessageItem[] -> Thenable<#MessageItem option>
+
+            /// <summary>Show a warning message.</summary>
+            /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
+            /// <param name="message">The message to show.</param>
+            /// <param name="options">Configures the behaviour of the message.</param>
+            /// <param name="items">A set of items that will be rendered as actions in the message.</param>
+            /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
+            abstract showWarningMessage:
+                message: string * options: MessageOptions * [<ParamArray>] items: #MessageItem[] ->
+                    Thenable<#MessageItem option>
 
             /// <summary>Show an error message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
             /// <param name="message">The message to show.</param>
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
-            abstract showErrorMessage: message: string * [<ParamArray>] items: 'T[] -> Thenable<'T option>
+            abstract showErrorMessage: message: string * [<ParamArray>] items: string[] -> Thenable<string option>
 
             /// <summary>Show an error message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
@@ -9523,7 +9522,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
             abstract showErrorMessage:
-                message: string * options: MessageOptions * [<ParamArray>] items: 'T[] -> Thenable<'T option>
+                message: string * options: MessageOptions * [<ParamArray>] items: string[] -> Thenable<string option>
 
             /// <summary>Show an error message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
@@ -9531,7 +9530,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
             abstract showErrorMessage:
-                message: string * [<ParamArray>] items: MessageItem[] -> Thenable<MessageItem option>
+                message: string * [<ParamArray>] items: #MessageItem[] -> Thenable<#MessageItem option>
 
             /// <summary>Show an error message.</summary>
             /// <seealso cref="window.showInformationMessage">showInformationMessage</seealso>
@@ -9540,8 +9539,8 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// <param name="items">A set of items that will be rendered as actions in the message.</param>
             /// <returns>A thenable that resolves to the selected item or <c>undefined</c> when being dismissed.</returns>
             abstract showErrorMessage:
-                message: string * options: MessageOptions * [<ParamArray>] items: MessageItem[] ->
-                    Thenable<MessageItem option>
+                message: string * options: MessageOptions * [<ParamArray>] items: #MessageItem[] ->
+                    Thenable<#MessageItem option>
 
             /// <summary>Shows a selection list allowing multiple selections.</summary>
             /// <param name="items">An array of strings, or a promise that resolves to an array of strings.</param>
@@ -14963,7 +14962,7 @@ line completions were {@link CompletionItemProvider.provideCompletionItems reque
             /// </param>
             /// <returns>localized string with injected arguments.</returns>
             /// <example>l10n.t('Hello {0}!', 'World');</example>
-            abstract t: message: string * [<ParamArray>] args: Array<U3<string, float, bool>> -> string
+            abstract t: message: string * [<ParamArray>] args: U3<string, float, bool>[] -> string
             /// <summary>
             /// Marks a string for localization. If a localized bundle is available for the language specified by
             /// <see cref="env.language" /> and the bundle has a localized value for this message, then that localized
